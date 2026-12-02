@@ -172,6 +172,24 @@ window.firebasePush = push;
 window.firebaseRunTransaction = runTransaction;
 window.firebaseGet = get;
 
+// ============ TELEGRAM NOTIFICATION SETUP ============
+// Yahan apna Bot Token aur Chat ID dalein
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; 
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';     
+
+async function sendTelegramNotification(message) {
+    if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+    try {
+        const url = `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`;
+        await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: message, parse_mode: 'HTML' })
+        });
+    } catch(e) { console.error("Telegram error", e); }
+}
+// ========================================================
+
 // ============ FULL 100 OBJECTIVE QUESTIONS ============
 const questions = [
     {id:1, q:"Copper is ...... useful metal. (Choose the correct article)", o:["a","an","the","No Article"], a:"A"},
@@ -306,7 +324,6 @@ let deviceDetails = {};
 let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
 let globalAdminData = [];
 
-// Dark Mode Setup
 if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark');
 }
@@ -331,7 +348,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join('');
 });
 
-// ============ HARDWARE & FORENSICS (ROBUST) ============
+// ============ HARDWARE & FORENSICS (FIXED MODEL ISSUE) ============
 function getCanvasFingerprint() {
     try {
         const canvas = document.createElement('canvas');
@@ -363,29 +380,37 @@ async function getAudioFingerprint() {
 }
 
 async function getHardwareDetails() {
-    const ua = navigator.userAgent;
     let model = '';
+    let ua = navigator.userAgent;
 
-    // Robust Model Extraction
-    if (/iPhone/i.test(ua)) model = "Apple iPhone";
-    else if (/iPad/i.test(ua)) model = "Apple iPad";
-    else if (/Macintosh/i.test(ua)) model = "Apple Mac";
-    else if (/Android/i.test(ua)) {
-        const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
-        if (m1 && m1[1] && !m1[1].includes("wv")) model = m1[1].trim();
-        else {
-            const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/);
-            if (m2) model = m2[1].trim();
-            else model = "Android Device";
-        }
-    } else if (/Windows NT/i.test(ua)) model = "Windows PC";
-    else if (/Linux/i.test(ua)) model = "Linux Device";
-    
-    // Modern UserAgentData fallback
-    if (navigator.userAgentData && navigator.userAgentData.platform) {
-        model = model || navigator.userAgentData.platform;
+    // 1. HIGH ENTROPY CLIENT HINTS (Modern Browsers - Exact Model)
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+        try {
+            const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
+            if (hints.model && hints.model.trim() !== "") {
+                model = hints.model; // Example: "SM-G998B", "V2111", "176B"
+            }
+        } catch (e) { console.log("Hints blocked:", e); }
     }
-    model = model || "Unknown Device";
+
+    // 2. FALLBACK TO USER AGENT (Old Browsers / Safari)
+    if (!model || model === "K" || model === "Unknown") {
+        if (/iPhone/i.test(ua)) model = "Apple iPhone";
+        else if (/iPad/i.test(ua)) model = "Apple iPad";
+        else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+        else if (/Android/i.test(ua)) {
+            const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+            if (m1 && m1[1] && m1[1] !== "K" && !m1[1].includes("wv")) {
+                model = m1[1].trim();
+            } else {
+                const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/);
+                if (m2 && m2[1] !== "K") model = m2[1].trim();
+            }
+        } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+        else if (/Linux/i.test(ua)) model = "Linux Device";
+    }
+    
+    if (!model || model === "K") model = "Privacy Blocked (Unknown Model)";
 
     let battery = "API Blocked";
     try {
@@ -468,6 +493,10 @@ getIPAndLocation().then(getHardwareDetails).then(async () => {
       timestamp: new Date().toLocaleString(), ts: Date.now(),
       answers: {}, clickHistory: {}
     });
+
+    // TELEGRAM NOTIFICATION ON VISIT
+    sendTelegramNotification(`🚨 <b>New Visitor!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}\n\n<i>Kisi ne website open ki hai.</i>`);
+
   } catch(e) { console.error("Visit log error", e); }
 });
 
@@ -611,10 +640,13 @@ window.submitQuiz = function(force) {
     totalClicks,
     ip: userIP, ipSource, location: userLocation,
     deviceModel: deviceDetails.model || 'Unknown',
-    deviceDetails, behavioralData, // Attached here too
+    deviceDetails, behavioralData,
     timestamp: new Date().toLocaleString(), ts: Date.now(),
     answers: userAnswers, clickHistory
   }).catch(e => console.error("Save error:", e));
+
+  // TELEGRAM NOTIFICATION ON TEST SUBMIT
+  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n⏱️ <b>Time:</b> ${tTaken}\n\n<i>Admin panel check karein.</i>`);
 
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
