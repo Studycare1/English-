@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - English Class XII Model Paper 2</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Poppins', 'sans-serif'] },
+        colors: {
+          primary: '#8b5cf6', /* Violet Theme for English Paper 2 */
+          primaryDark: '#7e22ce',
+          correct: '#10b981',
+          wrong: '#ef4444',
+          unattempted: '#94a3b8'
+        }
+      }
+    }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.15), transparent 40%), linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); min-height: 100vh; }
+  .dark body { background: radial-gradient(circle at 15% 20%, rgba(139, 92, 246, 0.3), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56, 189, 248, 0.2), transparent 40%), linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+  .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.8); }
+  .dark .glass { background: rgba(30, 41, 59, 0.85); border: 1px solid rgba(255,255,255,0.1); }
+  .option-radio { display: none; }
+  .option-radio:checked + .option-label { background-color: #ede9fe; border-color: #8b5cf6; font-weight: 600; transform: scale(0.99); }
+  .dark .option-radio:checked + .option-label { background-color: #4c1d95; border-color: #8b5cf6; }
+  .option-radio:checked + .option-label .letter-box { background-color: #8b5cf6; color: white; border-color: #8b5cf6; }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
+  .hl { background: #fef08a; color: #854d0e; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-correct { background: #d1fae5; color: #065f46; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .hl-wrong { background: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
+  .dark .hl-correct { background: #064e3b; color: #d1fae5; }
+  .dark .hl-wrong { background: #7f1d1d; color: #fee2e2; }
+  
+  /* Custom Tables */
+  table.custom-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+  table.custom-table th, table.custom-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  .dark table.custom-table th, .dark table.custom-table td { border-color: #475569; }
+  table.custom-table th { background: #f1f5f9; }
+  .dark table.custom-table th { background: #334155; }
+</style>
+</head>
+<body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
+
+<!-- Header -->
+<div class="text-center pt-6 pb-2 relative">
+  <button onclick="toggleDarkMode()" class="absolute right-4 top-6 text-2xl hover:scale-110 transition-transform">🌓</button>
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700 dark:text-gray-300">English : XII (Model Paper - 2)</p>
+</div>
+
+<!-- START SCREEN -->
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-purple-50 dark:bg-purple-900/30 p-4 rounded-xl mb-6 border border-purple-200 dark:border-purple-800">
+    <h4 class="text-purple-700 dark:text-purple-400 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700 dark:text-gray-300">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 3 Hours 15 Mins</b></li>
+      <li>Section-B: Descriptive (Essay, Letters, Explanations, etc.)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">English Paper 2 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">3:15:00</div>
+  </div>
+  
+  <!-- Tabs -->
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
+  </div>
+
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  
+  <!-- Subjective Content -->
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+
+  <div class="text-center my-8">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="submitQuiz(false)">Submit Test</button>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div class="glass hidden max-w-4xl mx-auto my-6 p-6 rounded-2xl shadow-xl" id="result-screen">
+  <h2 class="text-2xl font-bold text-center mb-4 text-gray-800 dark:text-gray-100">Test Result</h2>
+  <div class="text-center bg-white/70 dark:bg-gray-800/70 p-6 rounded-xl shadow-sm mb-6 border border-white dark:border-gray-700">
+    <h3 id="final-score" class="text-4xl font-bold text-primary mb-1">0</h3>
+    <p class="text-gray-600 dark:text-gray-400 mb-4">Total Objective Score (Out of 50)</p>
+    <div class="flex justify-center flex-wrap gap-4 font-bold text-sm md:text-base">
+      <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="stat-correct">✅ Correct: 0</span>
+      <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="stat-wrong">❌ Wrong: 0</span>
+      <span class="text-unattempted bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="stat-e">⚪ Left: 0</span>
+    </div>
+    <p id="time-taken-display" class="mt-4 text-sm font-semibold text-gray-500 dark:text-gray-400"></p>
+  </div>
+  <h3 class="text-lg font-bold mb-3 text-center">Objective Review</h3>
+  <div id="review-container" class="max-h-[500px] overflow-y-auto pr-2 space-y-3"></div>
+  <div class="text-center mt-6">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all" onclick="location.reload()">Take Test Again</button>
+  </div>
+</div>
+
+<!-- ADMIN SCREEN -->
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name or IP..." class="px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600 outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white dark:bg-gray-800">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white">
+        <tr>
+          <th class="p-3">Date & Time</th>
+          <th class="p-3">Event</th>
+          <th class="p-3">Name</th>
+          <th class="p-3">Score</th>
+          <th class="p-3">Right</th>
+          <th class="p-3">Wrong</th>
+          <th class="p-3">Skip</th>
+          <th class="p-3">Clicks</th>
+          <th class="p-3">Time</th>
+          <th class="p-3">Device</th>
+        </tr>
+      </thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200 dark:divide-gray-700"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Details</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 overflow-y-auto space-y-4 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database;
+window.firebaseRef = ref;
+window.firebasePush = push;
+window.firebaseRunTransaction = runTransaction;
+window.firebaseGet = get;
+
+// ============ ENGLISH MODEL PAPER-2 OBJECTIVE QUESTIONS ============
+const questions = [
+    {id:1, q:"Copper is ...... useful metal. (Choose the correct article)", o:["a","an","the","No Article"], a:"A"},
+    {id:2, q:"She jumped ....... the well. (Choose the correct preposition)", o:["in","into","by","on"], a:"B"},
+    {id:3, q:"You must beware ....... tigers. (Choose the correct preposition)", o:["of","in","at","to"], a:"A"},
+    {id:4, q:"He is tired of play. He wants to rest. (Choose the correct option of combination)", o:["Being tired of play, he wants to rest.","He is tired so can rest.","He is tired of play so want rest.","None of these"], a:"A"},
+    {id:5, q:"The train ....... just arrived. (Choose the best option)", o:["do","does","have","has"], a:"D"},
+    {id:6, q:"His two sons ....... still very young. (Choose the best auxiliary verb)", o:["is","are","both (A) and (B)","none of these"], a:"B"},
+    {id:7, q:"Choose the correct sentence.", o:["He gave me thank.","He gave I thank.","He gave me thanks.","He gave I thanks."], a:"C"},
+    {id:8, q:"Choose the correct sentence.", o:["He thinks he is Nepolean.","He thinks he is a Napoleon.","He think he is Napoleon.","None of these"], a:"B"},
+    {id:9, q:"The antonym of 'Catch'—", o:["Drop","Pick","Give","Throw"], a:"D"},
+    {id:10, q:"He quarrelled ....... my brother. (Choose the correct preposition)", o:["in","by","with","of"], a:"C"},
+    {id:11, q:"The thieves broke ....... his house. (Choose the correct preposition)", o:["in","into","by","with"], a:"B"},
+    {id:12, q:"Don't walk on the grass. (Change into passive voice)", o:["You are forbidden to walk on the grass.","You are requested to don't walk on the grass.","Let's don't walk on the grass.","None of the above."], a:"A"},
+    {id:13, q:"The synonym of 'Journey'—", o:["trip","mountain","road","bus"], a:"A"},
+    {id:14, q:"Alex shouted, \"Let me go.\" (Choose the correct indirect narration)", o:["Alex shouted to let me go.","Alex shouted for let him go.","Alex shouted at them to let him go.","Alex shouted at let him go."], a:"C"},
+    {id:15, q:"A clever mouse said to all, \"Let's bell the cat.\" (Choose the correct indirect narration)", o:["A clever mouse proposed all that they should bell the cat.","A clever mouse proposed to all that they should bell the cat.","A clever mouse suggested that they must bell the cat.","A clever mouse suggested all that they would bell the cat."], a:"B"},
+    {id:16, q:"Choose the Correct Sentence.", o:["My son looks like I.","My son looks like me.","My son looks like your.","My son looks like they."], a:"C"}, 
+    {id:17, q:"Choose the Correct Sentence.", o:["He requested I to go there","He requested I to go there","He requested I go there","He requested me go there"], a:"C"},
+    {id:18, q:"'Bad blood' means—", o:["Shooting","Anaemia","Enmity","Mourning"], a:"B"},
+    {id:19, q:"Choose the correctly spelt word.", o:["Narsary","Nersery","Nirsary","Nursery"], a:"D"},
+    {id:20, q:"'Land on the edge of the sea' called—", o:["City","Island","Coast","Iceland"], a:"C"},
+    {id:21, q:"He told the boy not to sit there. (Choose the correct direct narration)", o:["\"Doesn't sit there,\" he said to the boy","\"Didn't sit there,\" he said to the boy","\"Didn't sit here,\" he said to the boy","\"Don't sit here,\" he said to the boy"], a:"D"},
+    {id:22, q:"Choose the correct synonym of 'Change'—", o:["Alter","Renew","Review","Repeat"], a:"A"},
+    {id:23, q:"Miss Eliza speaks ....... Chinese. (Choose the correct article)", o:["a","an","the","No Article"], a:"D"},
+    {id:24, q:"Why don't ....... go outside. (Choose the best option)", o:["he","she","it","you"], a:"D"},
+    {id:25, q:"I ....... eaten. (Choose the best auxiliary verb)", o:["have","might","may","should"], a:"A"},
+    {id:26, q:"Give one word substitution for : 'Fit to be chosen'—", o:["Eligible","Suitable","Capable","Valuable"], a:"A"},
+    {id:27, q:"She has learned her lessons. (Choose the correct passive voice)", o:["Her lessons has learned by her","Her lessons has been learned by her","Her lessons learnt by her","Her lessons have been learned by her"], a:"D"},
+    {id:28, q:"I read the Ramayana. (Choose the suitable phrase)", o:["narrow escape","more or less","now and again","neck and neck"], a:"C"},
+    {id:29, q:"One man's trash is another man's—", o:["pleasure","treasure","crash","damage"], a:"B"},
+    {id:30, q:"You are writing a letter, ........? (Choose the correct question tag)", o:["are you","isn't you","aren't you","None of these"], a:"C"},
+    {id:31, q:"It will be raining ........? (Choose the correct question tag)", o:["will it","aren't it","am it","won't it"], a:"D"},
+    {id:32, q:"Choose the correct sentence—", o:["The railways will compensate us for the loss","The railways will compensate us with the loss","The railways will compensate we for the loss","The railways will compensate us with the loss"], a:"A"},
+    {id:33, q:"If you ....... I will help you. (Choose the best verb form)", o:["came","will come","come","coming"], a:"C"},
+    {id:34, q:"I saw two crows......poking their heads at the flowerpot. (Choose the best verb form)", o:["play","playing","playfully","played"], a:"C"},
+    {id:35, q:"Choose the correctly spelt word—", o:["Athist","Atheist","Athest","Athiest"], a:"B"},
+    {id:36, q:"Choose the correctly spelt word—", o:["Confes","Confess","Confess","Confaca"], a:"C"},
+    {id:37, q:"He labours hard. He has to survive. (Choose the correct option of combination)", o:["He labouring hard and has to survive","He laboured hard and is surviving","He is labouring hard and had to survive","He labours hard to survive"], a:"D"},
+    {id:38, q:"The ruling party will have to put its own house ....... order. (Choose the correct preposition)", o:["in","on","to","into"], a:"A"},
+    {id:39, q:"We can make no progress if we continue working ....... these conditions. (Choose the correct preposition)", o:["into","with","under","for"], a:"C"},
+    {id:40, q:"I will never forget this experience. (Choose the correct passive voice)", o:["This experience cannot be forgotten by me","This experience would never be forgotten by me","This experience will never be forgotten by me","This experience had never been forgotten by me"], a:"C"},
+    {id:41, q:"Pankaj is ..... and hearty. (Choose the correct option)", o:["hale","hail","heal","head"], a:"A"},
+    {id:42, q:"Rahul wa accused ...... theft. (Choose the correct option)", o:["of","to","from","in"], a:"A"},
+    {id:43, q:"He ...... not be there. (Choose the correct option)", o:["is","shall","need","must"], a:"C"},
+    {id:44, q:"We were ..... next week. (Choose the correct option)", o:["move","will move","moving","moved"], a:"C"},
+    {id:45, q:"I bought ..... a shirt. (Choose the correct option)", o:["itself","himself","herself","myself"], a:"D"},
+    {id:46, q:"Ramesh is senior ..... me. (Choose the correct preposition)", o:["of","to","from","in"], a:"C"},
+    {id:47, q:"He behaves like ..... fool. (Choose the correct article)", o:["a","an","the","No Article"], a:"A"},
+    {id:48, q:"Don't trust that fellow, he is ...... liar. (Choose the correct article)", o:["a","an","the","No Article"], a:"A"},
+    {id:49, q:"The earth ...... around the sun. (Choose the best verb form)", o:["revolve","revolves","both (A) and (B)","none of these"], a:"B"},
+    {id:50, q:"The children ...... their milk twice everyday. (Choose the best verb form)", o:["drink","drinks","drinking","none of these"], a:"A"},
+    {id:51, q:"He is taller than you ....... two inches. (Choose the correct preposition)", o:["at","for","by","of"], a:"C"},
+    {id:52, q:"Have you seen ...... Taj Mahal? (Choose the correct article)", o:["a","an","the","No Article"], a:"C"},
+    {id:53, q:"I ....... speak spanish. (Choose the best option)", o:["does not","have not","do not","had not"], a:"C"},
+    {id:54, q:"I am ....... my bed. (Choose the best verb form)", o:["making","make","to make","had making"], a:"A"},
+    {id:55, q:"Wisdom is ....... gift of heaven. (Choose the correct article)", o:["a","an","the","No Article"], a:"C"},
+    {id:56, q:"Grandma is arriving ....... the 3:30 pm train. (Choose the correct preposition)", o:["at","over","by","on"], a:"A"},
+    {id:57, q:"I have not seen him ....... his last birthday. (Choose the correct preposition)", o:["since","by","for","upon"], a:"A"},
+    {id:58, q:"Choose the correct sentences :", o:["Your information are correct.","You correct are information.","Your information is correct.","You information has correct."], a:"C"},
+    {id:59, q:"The train is very crowded. That is usual. (Choose the correct combination)", o:["The train is usually very crowded.","The train will be very crowded.","The train had been very crowded.","The train can be very crowded."], a:"A"},
+    {id:60, q:"She first met me ....... year ago. (Choose the correct article)", o:["a","an","the","No Article"], a:"A"},
+    {id:61, q:"The Old English Period is characterised by—", o:["vocabulary","mood","inflections","gender"], a:"A"},
+    {id:62, q:"A major linguistic change in English is—", o:["The Great Vowel Shift","Received Pronunciation","Language Change","Vocabulary Shift"], a:"A"},
+    {id:63, q:"The editorial policy of a popular daily is controlled by ....... chief factors.", o:["one","two","three","four"], a:"B"},
+    {id:64, q:"'A Marriage Proposal' is a—", o:["tragedy","satire","tragi-comedy","comedy"], a:"D"},
+    {id:65, q:"'Now the Leaves are Falling Fast' talks about the ....... of human life.", o:["frustrations","happiness","confusions","knowledge"], a:"A"},
+    {id:66, q:"'Civilization is that mode of conduct which points out to man the path of duty.' is from—", o:["Indian Civilization and Culture","A Child is Born","A Marriage Proposal","Bharat is My Home"], a:"A"},
+    {id:67, q:"According to T.S. Eliot, Macavity is an/a—", o:["master criminal","convicted criminal","ordinary criminal","American criminal"], a:"A"},
+    {id:68, q:"Walt Whitman worked as a Volunteer nurse in—", o:["the Civil war","Crimean war","Second World war","First World war"], a:"A"},
+    {id:69, q:"Rupert Brooke is remembered as a—", o:["Trench poet","Georgian poet","Realistic poet","War poet"], a:"D"},
+    {id:70, q:"D.H. Lawrence exalts the values of primitive life in—", o:["Snake","Fire-Hymn","Song of Myself","My Grandmother's House"], a:"A"},
+    {id:71, q:"'Ode To Autumn' is—", o:["an epic","an elegy","an ode","a ballad"], a:"C"},
+    {id:72, q:"Benjy owned a—", o:["Contessa Car","Hyundai Car","Honda City","Ford Van"], a:"D"},
+    {id:73, q:"When is censorship imposed in press on a country like Britain?", o:["During flood","During emergency","During election","During disasters"], a:"B"},
+    {id:74, q:"The type of gourds that appealed to Seibi was—", o:["unpolished","peculiar","even and symmetrical","old and gnarled"], a:"C"},
+    {id:75, q:"Emancipation Proclamation gave the Negro—", o:["slavery","freedom from slavery","captivity","despair"], a:"B"},
+    {id:76, q:"Our ancestors dissuaded us from—", o:["politics","luxuries and pleasure","morality","spirituality"], a:"B"},
+    {id:77, q:"People in ancient days were satisfied with—", o:["towns","cities","mega cities","villages"], a:"D"},
+    {id:78, q:"Dr. Radhakrishnan explained exceptionally—", o:["Indian economics","Indian philosophy","Indian politics","Indian civilization"], a:"B"},
+    {id:79, q:"'I Have a Dream' is a speech delivered by King on—", o:["August 28, 1963","June 28, 1965","May 28, 1953","April 28, 1973"], a:"A"},
+    {id:80, q:"The taming of domestic animals made life—", o:["pleasanter","fearful","harmful","None of these"], a:"A"},
+    {id:81, q:"'Ideas That Have Helped Mankind' has been written by—", o:["G. Greer","D. L. Sayers","H.E. Bates","B. Russell"], a:"D"},
+    {id:82, q:"In Bangladesh children are looked after by the—", o:["father only","mother only","whole family","None of these"], a:"C"},
+    {id:83, q:"Who has written 'A Child is Born'?", o:["B. Russell","S. Naoya","G. Greer","None of these"], a:"C"},
+    {id:84, q:"Benjy's parents planned for a ceremony when he was—", o:["thirty","twenty-five","twenty-one","fifteen"], a:"C"},
+    {id:85, q:"H. E. Bates was born in—", o:["1906","1905","1915","1925"], a:"B"},
+    {id:86, q:"Natalia is not—", o:["a shrew","an insane","a peace-loving girl","None of these"], a:"C"},
+    {id:87, q:"Lomov proposed Natalia—", o:["directly","indirectly","hesitatingly","None of these"], a:"B"},
+    {id:88, q:"Whitman was born in......", o:["1817","1818","1819","1820"], a:"C"},
+    {id:89, q:"'Song of Myself' is .........", o:["a lyric","an epic","a sonnet","None of these"], a:"A"},
+    {id:90, q:"Keats was ...... poet.", o:["a romantic","a victorian","modern","None of these"], a:"A"},
+    {id:91, q:"Who called 'Ode To Autumn' Keats most satisfying of all the odes?", o:["Dryden","Coleridge","Wordsworth","Arthur Compton-Rickett"], a:"D"},
+    {id:92, q:"Brooke inspired patriotism in the ...... phase of the First World war.", o:["early","middle","late","None of these"], a:"A"},
+    {id:93, q:"Who has composed the poem, 'Macavity : The Mystery Cat'?", o:["T. S. Eliot","W. B. Yeats","W. H. Auden","None of these"], a:"A"},
+    {id:94, q:"Eliot was awarded the Nobel Prize for literature in ......", o:["1947","1948","1949","1950"], a:"B"},
+    {id:95, q:"Who is the speaker in the poem, 'Snake'?", o:["Donne","Whitman","Keats","D. H. Lawrence"], a:"D"},
+    {id:96, q:"Who is considered the greatest English dramatist ?", o:["Geoffrey Chaucer","Wycliff","William Langland","Shakespeare"], a:"D"},
+    {id:97, q:"....... has the largest number of native speakers.", o:["English","Chinese","Urdu","Tamil"], a:"B"},
+    {id:98, q:"Kamala Das has earned a respectable place in both English and ...... literature.", o:["Tamil","Malayalam","Kannada","Telugu"], a:"B"},
+    {id:99, q:"Nanukaka ...... before he spoke.", o:["ate some biscuits","drank tea","inhaled some snuff","drank coffee"], a:"C"},
+    {id:100, q:"My children will not be judged by the ...... of their skin.", o:["colour","food habits","education","culture"], a:"A"}
+];
+
+// ============ ENGLISH DESCRIPTIVE QUESTIONS (Section B) ============
+const descriptiveQuestions = [
+    {q:"Q1. Write an essay in about 150-200 words on any one: (A) Post office (B) My Family (C) Health is Wealth (D) The Value of Discipline (E) The pleasure of picnic", 
+     a:`<b>Model Answer (A) Post Office:</b><br>Post Office is the main source (important means) of sending our messages, parcels and other articles to other persons and different places anywhere in the world. It is also very cheap medium of communication.<br>Post Office is made of two words <b>Post</b> and <b>Office</b>, (a) Post means (i) to travel with speed (ii) to post letters in some office, to send it to certain places, (b) Office mean-place of business. As such Post Office is a place to arrange, the delivery of letters and other articles to different places any where in the world. We may deposit our money also, in different schemes of the postal Savings Bank account.<br>In ancient time there was no such arrangement. The system of postal communication was not introduced. But in course of time man has found out this system. Centuries back it was started with the help of horse-driven coaches and carriages. Men were also engaged to deliver letters door-to-doors. They were called "Post Man". In present-time, the same system with extra ordinary improved is serving the people by means of trains, air mail and internets, etc. Even today the Postman delivers letter by moving door-to-door.<br>The post-office is backbone to a nation. It has brought a new revolution in the field of postal service by its services to each and every corner. In true sense it is our real friend. We cannot think of the day without its assistance.`},
+    
+    {q:"Q2. Explain any one of the following: (A) But believe that I shall make Speedier journeys, since I take More wings and spurres then hee (B) 'I was here we loved in summer day and greener.' (C) 'The voice of my education' (D) He lifted his head from his drinking, as cattle do, And looked at me vaguely, as drinking cattle do, .......", 
+     a:`<b>Model Answer (A):</b> These lines have been taken from the poem "The Sun Rising" written by John Donne. The poet says to the sun that he should not disturb the lovers. He argues that the sun is old and needs rest. But the poet's love for his beloved is so strong that he can easily eclipse the sun's light with a wink of his eye. Therefore, he believes that his journey with his beloved is much speedier and more significant than the sun's journey across the sky.`},
+
+    {q:"Q3. Explain any one of the following: (A) The past is not dead and static. (B) 'Religion is ever present in Indian life'. (C) Seibai is now engrossed in his pictures. He no longer feels any bitterness towards the teachers, ..... (D) ...... he knew nothing about the stock-markets. But he knew everything about a hen.", 
+     a:`<b>Model Answer (A):</b> This line is taken from the essay "The Earth" by H.E. Bates. The author means that our past experiences and history are not just dead memories; they live on in our present actions, traditions, and values. The earth holds the memories of our ancestors, and we are continuously connected to them through the land we live on. We carry the legacy of the past into the future.`},
+
+    {q:"Q4. Write a letter to your father telling him how you have prepared for your final (annual) examination. OR Write an application to you Headmaster of your school for five days leave to attend the marriage ceremony of your brother.", 
+     a:`<b>Model Answer (Application):</b><br>To,<br>The Headmaster,<br>[School Name],<br>[City Name].<br><br>Date: [Date]<br><br>Subject: Application for five days leave.<br><br>Sir,<br>Most respectfully, I beg to state that I am a student of Class XII, Section-A of your school. I need to attend the marriage ceremony of my elder brother which is scheduled from [Start Date] to [End Date]. Therefore, I kindly request you to grant me leave for five days.<br><br>I shall be highly obliged for your kind consideration.<br><br>Yours obediently,<br>[Your Name]<br>Roll No: [Roll No]`},
+
+    {q:"Q5. Answer in about 45-50 words, any five of the following: (A) What made Seibei's heart beat faster? (B) What for Nanukaka had come to Delhi? (C) Why does Dr. Zakir Hussain call India \"the young State of an ancient people\"? (D) Did language play a role in human development? (E) Who are the 'whispering neighbours'? (F) What is the belief prevailing in Sicily about a snake? (G) What is meant by 'Nature without check with original energy'? (H) How does human life become miserable? (I) Name a few noted English poets and dramatists. (J) What are the three main periods in the history of the English Language?", 
+     a:`<b>Answers:</b><br>
+     (A) Seibei's heart beat faster because he saw a fascinating gourd which had a peculiar, symmetrical shape. He was passionate about collecting such gourds and this one was exceptionally unique.<br>
+     (B) Nanukaka had come to Delhi to meet the Union Minister to get a permit for his nephew to start a business, and he planned to stay at his nephew's house.<br>
+     (C) Dr. Zakir Hussain calls India this because although India has an ancient civilization and culture, as a modern democratic republic, it is very young, having gained independence in 1947.<br>
+     (D) Yes, language played a crucial role in human development by enabling early humans to share knowledge, coordinate hunting, pass down traditions, and develop complex societies and cultures.<br>
+     (E) The 'whispering neighbours' refer to the trees and natural surroundings in the poem 'Now the Leaves are Falling Fast' that seem to whisper to the dying leaves about their inevitable end.`},
+
+    {q:"Q6. Answer any three of the following about 100-200 words: (A) Write the summary of any one (i) Fire-Hymn (ii) Snake (iii) Macavity: The mystery cat (B) Write the summary of any one (i) A Child is Born (ii) How free is the press (iii) Bharat is My home", 
+     a:`<b>Model Answer (A) (iii) Macavity: The Mystery Cat by T.S. Eliot:</b><br>The poem is a humorous and satirical piece about a mysterious cat named Macavity. He is described as a master criminal who is never found at the scene of the crime. Macavity is a tall, thin, and highly intellectual-looking cat with a deeply lined brow and sunken eyes. He is known for his powers of levitation and his ability to vanish into thin air. Whenever Scotland Yard or the Flying Squad tries to catch him, he is never there. The poem exaggerates the cat's abilities, making him a symbol of an elusive and brilliant criminal who can defy the laws of physics. The poem highlights that Macavity is a "ginger cat" without any morals, and ultimately, he is the Napoleon of crime.`},
+
+    {q:"Q6. (D) Match the names given in Column-A with appropriate titles from Column-B—\nColumn-A: (i) The Farie Queen (ii) Macbeth (iii) Edward II (iv) Mac Flecknoe (v) Paradise Lost\nColumn-B: (a) William Shakespeare (b) John Dryden (c) John Milton (d) Edmund Spencer (e) Christopher Marlowe", 
+     a:`(i) - (d) Edmund Spencer<br>(ii) - (a) William Shakespeare<br>(iii) - (e) Christopher Marlowe<br>(iv) - (b) John Dryden<br>(v) - (c) John Milton`},
+
+    {q:"Q6. (E) Translate any five of the following—\n(i) शिक्षा हमारा प्रथम उद्देश्य है।\n(ii) कहना आसान है करना मुश्किल है।\n(iii) जियो और जीने दो।\n(iv) कृपया मेरी मदद करो।\n(v) भोजन के उपरांत हम स्कूल जाते हैं।\n(vi) यदि हम राजा होते तो गरीबों की मदद करते।\n(vii) हर तरफ फूल ही फूल है।\n(viii) वह बहुत बीमार था।", 
+     a:`(i) Education is our first objective.<br>(ii) To say is easy, to do is difficult.<br>(iii) Live and let live.<br>(iv) Please help me.<br>(v) We go to school after taking our meal.<br>(vi) If we had been kings, we would have helped the poor.<br>(vii) There are flowers everywhere.`},
+
+    {q:"Q7. Read the extract carefully and answer the following questions—\nMahatma Gandhi was one of the greatest sons of India. His full name was Mohandas Karamchand Gandhi. He was born of Porbandar on 2nd October, 1869. His father, Karamchand Gandhi, was a man of character. He was bold, truthful and generous. Gandhiji's mother, Putlibai, had great faith in God. She was a religious lady and she went to temple everyday. She believed in prayer and worship. On a certain day of the month, she had her meals only after seeing the sun. When she did not see the sun, she would not eat. The family was quite well-to-do. Gandhiji was deeply inclined by his mother.\nQuestions :\n(i) What was the full name of Mahatma Gandhi?\n(ii) Who was Mahatma Gandhi?\n(iii) When and where was he born?\n(iv) Who were the parents of Mahatma Gandhi?", 
+     a:`(i) The full name of Mahatma Gandhi was Mohandas Karamchand Gandhi.<br>(ii) Mahatma Gandhi was one of the greatest sons of India and a man of character.<br>(iii) He was born on 2nd October, 1869, in Porbandar.<br>(iv) His parents were Karamchand Gandhi (father) and Putlibai (mother).`}
+];
+
+
+const TOTAL = questions.length;
+const LETTERS = ['A','B','C','D'];
+let userName = "", userAnswers = new Array(TOTAL).fill(null);
+let clickHistory = {};
+let timeLeft = 3 * 60 * 60 + 15 * 60; // 3 hrs 15 mins
+let timerInterval = null, startTime = 0, submitted = false;
+let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
+let deviceDetails = {};
+let globalAdminData = [];
+
+// Dark Mode Setup
+if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+}
+window.toggleDarkMode = function() {
+    document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+};
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){
+  let safe = esc(text);
+  safe = safe.replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+  return safe.replace(/\n/g,'<br>');
+}
+
+// Render subjective on load
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById('desc-ans-container').innerHTML = descriptiveQuestions.map(dq => `
+        <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm mb-3">
+            <p class="font-bold text-gray-800 dark:text-gray-200 mb-2 whitespace-pre-line">${dq.q}</p>
+            <div class="text-sm text-gray-700 dark:text-gray-300 bg-purple-50 dark:bg-purple-900/30 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+        </div>
+    `).join('');
+});
+
+// IP + Device Detection
+async function getIPAndLocation() {
+  const sources = [
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country, org:d.connection?.isp, src:'ipwho.is'})}
+  ];
+  for (const s of sources) {
+    try {
+      const r = await fetch(s.url);
+      if (!r.ok) continue;
+      const d = await r.json();
+      const m = s.map(d);
+      if (m.ip) {
+        userIP = m.ip;
+        userLocation = `${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,'');
+        ipSource = m.src;
+        deviceDetails.ipOrg = m.org || '-';
+        return;
+      }
+    } catch(e) {}
+  }
+  userIP = "Blocked"; ipSource = "none";
+}
+
+async function getDeviceDetails() {
+  const ua = navigator.userAgent;
+  let model = '';
+  if (/iPhone/i.test(ua)) model = "Apple iPhone";
+  else if (/iPad/i.test(ua)) model = "Apple iPad";
+  else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+  else if (/Android/i.test(ua)) {
+    const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+    if (m1) model = m1[1].trim();
+  } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+  else if (/Linux/i.test(ua)) model = "Linux Device";
+  
+  deviceDetails = { ua, model: model || "Unknown" };
+}
+
+getIPAndLocation().then(getDeviceDetails).then(async () => {
+  try {
+    const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter');
+    const res = await window.firebaseRunTransaction(counterRef, c => (c || 0) + 1);
+    if (!res.committed) return;
+    const visitorNum = res.snapshot.val();
+    const resultsRef = window.firebaseRef(window.firebaseDB, 'english_paper2_results');
+    await window.firebasePush(resultsRef, {
+      name: `User ${visitorNum}`, event: "Website Visit",
+      score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
+      ip: userIP, ipSource, location: userLocation,
+      deviceInfo: navigator.userAgent,
+      deviceModel: deviceDetails.model || 'Unknown',
+      timestamp: new Date().toLocaleString(), ts: Date.now(),
+      answers: {}, clickHistory: {}
+    });
+  } catch(e) { console.error("Visit log error", e); }
+});
+
+// Admin trigger
+window.tc = 0; window.tt;
+document.getElementById('main-title').addEventListener('click', () => {
+  window.tc++;
+  if (window.tc === 1) window.tt = setTimeout(() => window.tc = 0, 1500);
+  else if (window.tc === 4) { clearTimeout(window.tt); window.tc = 0; window.openAdminPanel(); }
+});
+
+window.startQuiz = function() {
+  userName = document.getElementById('username').value.trim();
+  if (!userName) { alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions();
+  window.updateProgress();
+  startTime = Date.now();
+  window.startTimer();
+};
+
+window.renderAllQuestions = function() {
+  const container = document.getElementById('all-questions-container');
+  let html = '';
+  questions.forEach((q, index) => {
+    let optionsHTML = q.o.map((opt, i) => `
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-purple-50/30 dark:group-hover:bg-purple-900/20">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm font-bold text-gray-600 dark:text-gray-300 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html += `
+      <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary">
+        <div class="font-semibold text-gray-800 dark:text-gray-100 mb-4 text-sm md:text-base leading-relaxed">Q${index + 1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML = html;
+};
+
+window.switchTab = function(tab) {
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('bg-primary', 'text-white');
+    btn.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
+  });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-800', 'dark:text-gray-200');
+  document.getElementById('tab-'+tab).classList.add('bg-primary', 'text-white');
+
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+
+  if (tab === 'obj') {
+    document.getElementById('all-questions-container').classList.remove('hidden');
+  } else {
+    document.getElementById('subjective-container').classList.remove('hidden');
+  }
+};
+
+window.selectOption = function(qi, letter) {
+  userAnswers[qi] = letter;
+  if (!clickHistory[qi]) clickHistory[qi] = [];
+  clickHistory[qi].push(letter);
+  window.updateProgress();
+};
+
+window.updateProgress = function() {
+  const done = userAnswers.filter(a => a !== null).length;
+  document.getElementById('progress').innerText = `(${done}/${TOTAL})`;
+};
+
+window.startTimer = function() {
+  const display = document.getElementById('timer-display');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      alert("Time up! Test submitted.");
+      window.submitQuiz(true);
+      return;
+    }
+    timeLeft--;
+    const h = Math.floor(timeLeft / 3600);
+    const m = Math.floor((timeLeft % 3600) / 60);
+    const s = timeLeft % 60;
+    display.innerText = `${h}:${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+  }, 1000);
+};
+
+window.submitQuiz = function(force) {
+  if (submitted) return;
+  clearInterval(timerInterval);
+  const left = userAnswers.filter(a => a === null).length;
+  if (!force && left > 0) {
+    if (!confirm(`You left ${left} questions. Are you sure you want to submit?`)) {
+      window.startTimer(); return;
+    }
+  }
+  submitted = true;
+
+  let score = 0, correct = 0, wrong = 0, skipped = 0;
+  const rc = document.getElementById('review-container');
+  let reviewHTML = '';
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    let borderClass, bgClass, txtClass, txt;
+    if (ua === null) { skipped++; borderClass='border-l-unattempted'; bgClass='bg-gray-50 dark:bg-gray-800'; txtClass='text-gray-500'; txt='Not Attempted'; }
+    else if (ua === q.a) { score += 1; correct++; borderClass='border-l-correct'; bgClass='bg-green-50 dark:bg-green-900/20'; txtClass='text-green-700 dark:text-green-400'; txt='Correct'; }
+    else { wrong++; borderClass='border-l-wrong'; bgClass='bg-red-50 dark:bg-red-900/20'; txtClass='text-red-700 dark:text-red-400'; txt='Wrong'; }
+    const userAnsText = ua ? `${ua}) ${q.o[LETTERS.indexOf(ua)]}` : 'Not Attempted';
+    const correctAnsText = `${q.a}) ${q.o[LETTERS.indexOf(q.a)]}`;
+    reviewHTML += `
+      <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 border-l-4 ${borderClass} ${bgClass} mb-3 shadow-sm">
+        <p class="font-semibold text-gray-800 dark:text-gray-200 text-sm mb-2">Q${i + 1}: ${fmtQuestion(q.q)}</p>
+        <p class="text-xs md:text-sm text-gray-600 dark:text-gray-400">
+          <b>Your Answer:</b> ${esc(userAnsText)} <br>
+          <b>Correct Answer:</b> ${esc(correctAnsText)} <br>
+          <b class="${txtClass}">${txt}</b>
+        </p>
+      </div>`;
+  });
+  rc.innerHTML = reviewHTML;
+
+  const secs = Math.floor((Date.now() - startTime) / 1000);
+  const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
+  let totalClicks = 0;
+  Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
+
+  document.getElementById('final-score').innerText = score;
+  document.getElementById('stat-correct').innerText = `✅ Correct: ${correct}`;
+  document.getElementById('stat-wrong').innerText = `❌ Wrong: ${wrong}`;
+  document.getElementById('stat-e').innerText = `⚪ Left: ${skipped}`;
+  document.getElementById('time-taken-display').innerText = `Time Taken: ${tTaken} | Total Clicks: ${totalClicks}`;
+
+  const resultsRef = window.firebaseRef(window.firebaseDB, 'english_paper2_results');
+  window.firebasePush(resultsRef, {
+    name: userName, event: "Test Submitted",
+    score, correct, wrong, unattempted: skipped, timeTaken: tTaken,
+    totalClicks,
+    ip: userIP, ipSource, location: userLocation,
+    deviceInfo: navigator.userAgent,
+    deviceModel: deviceDetails.model || 'Unknown',
+    timestamp: new Date().toLocaleString(), ts: Date.now(),
+    answers: userAnswers, clickHistory
+  }).catch(e => console.error("Save error:", e));
+
+  document.getElementById('quiz-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+  window.scrollTo(0, 0);
+};
+
+window.openAdminPanel = function() {
+  ['start-screen','result-screen','quiz-screen'].forEach(id => document.getElementById(id).classList.add('hidden'));
+  document.getElementById('admin-screen').classList.remove('hidden');
+  window.loadAdminData();
+};
+
+window.loadAdminData = function() {
+  const tb = document.getElementById('admin-table-body');
+  tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef = window.firebaseRef(window.firebaseDB, 'english_paper2_results');
+  window.firebaseGet(dbRef).then(snapshot => {
+    if (!snapshot.exists()) {
+      tb.innerHTML = '<tr><td colspan="10" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return;
+    }
+    globalAdminData = [];
+    snapshot.forEach(c => {
+      const val = c.val();
+      if (val && typeof val === 'object') globalAdminData.push(val);
+    });
+    globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
+    renderAdminTable(globalAdminData);
+  }).catch(e => {
+    tb.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`;
+  });
+};
+
+function renderAdminTable(data) {
+  const tb = document.getElementById('admin-table-body');
+  let html = '';
+  data.forEach((d) => {
+    const originalIndex = globalAdminData.indexOf(d);
+    const eventBadge = d.event === 'Website Visit'
+      ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>'
+      : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    html += `
+      <tr class="cursor-pointer hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" onclick="openUserModal(${originalIndex})">
+        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.timestamp)}</td>
+        <td class="p-3">${eventBadge}</td>
+        <td class="p-3 font-bold text-gray-800 dark:text-gray-200">${esc(d.name)}</td>
+        <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+        <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
+        <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+        <td class="p-3 text-unattempted font-semibold">${esc(d.unattempted)}</td>
+        <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks || 0)}</td>
+        <td class="p-3 text-gray-600 dark:text-gray-400">${esc(d.timeTaken)}</td>
+        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.deviceModel || 'Unknown')}</td>
+      </tr>`;
+  });
+  tb.innerHTML = html;
+}
+
+window.filterAdminData = function() {
+  const query = document.getElementById('admin-search').value.toLowerCase();
+  const filtered = globalAdminData.filter(d => 
+    (d.name && d.name.toLowerCase().includes(query)) || 
+    (d.ip && d.ip.toLowerCase().includes(query))
+  );
+  renderAdminTable(filtered);
+};
+
+window.openUserModal = function(index) {
+  const user = globalAdminData[index];
+  if (!user) return;
+  const modal = document.getElementById('userModal');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+  title.innerText = `Details: ${user.name}`;
+
+  let answersArr = Array.isArray(user.answers) ? user.answers : [];
+  let clickHist = user.clickHistory || {};
+  let correctList = [], wrongList = [], unansweredList = [], doubtful = [];
+
+  for (const [qi, clicks] of Object.entries(clickHist)) {
+    if (!Array.isArray(clicks)) continue;
+    const qNum = parseInt(qi) + 1;
+    if (clicks.length > 1) {
+      doubtful.push({ qNum, clicks });
+    }
+  }
+
+  let detailedAnswersHTML = '';
+  if (user.event === 'Test Submitted' && answersArr.length) {
+    answersArr.forEach((ans, i) => {
+      const q = questions[i];
+      if (!q) return;
+      const qNum = i + 1;
+      const ch = clickHist[i] || [];
+      let statusBadge, rowBg;
+      if (!ans) { unansweredList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-bold">SKIPPED</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; }
+      else if (ans === q.a) { correctList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-bold">✅ CORRECT</span>`; rowBg = 'bg-green-50 dark:bg-green-900/20'; }
+      else { wrongList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-xs font-bold">❌ WRONG</span>`; rowBg = 'bg-red-50 dark:bg-red-900/20'; }
+      
+      const clickTrace = ch.length ? ch.join(' ➔ ') : '—';
+      detailedAnswersHTML += `
+        <div class="p-2 rounded border ${rowBg} border-gray-200 dark:border-gray-700 mb-1 text-xs">
+          <div class="flex justify-between items-start gap-2">
+            <span class="font-bold">Q${qNum}</span> <span>${statusBadge}</span>
+          </div>
+          <div>Ans: <b>${ans || '-'}</b> | Correct: <b>${q.a}</b></div>
+          <div class="text-[10px] text-gray-500 mt-1">Clicks: ${esc(clickTrace)}</div>
+        </div>`;
+    });
+  }
+
+  body.innerHTML = `
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-100 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-2">📊 Overview</h4>
+      <p><b>Score:</b> ${user.score}</p>
+      <p><b>Time:</b> ${esc(user.timeTaken)} | <b>Clicks:</b> ${user.totalClicks}</p>
+      <p><b>Date:</b> ${esc(user.timestamp)}</p>
+    </div>
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-100 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-2">📱 Device Info</h4>
+      <p><b>IP:</b> ${esc(user.ip)} (${esc(user.ipSource||'-')})</p>
+      <p><b>Location:</b> ${esc(user.location)}</p>
+      <p><b>Model:</b> ${esc(user.deviceModel || '-')}</p>
+    </div>
+    ${user.event === 'Test Submitted' ? `
+      <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-xl border border-yellow-300 dark:border-yellow-700">
+        <h4 class="font-bold text-yellow-700 dark:text-yellow-500 mb-1">🤔 Doubtful (${doubtful.length})</h4>
+        ${doubtful.length === 0 ? '<p class="text-sm">No confusion.</p>' : doubtful.map(c => `<div class="text-xs">Q${c.qNum}: ${c.clicks.join('➔')}</div>`).join('')}
+      </div>
+      <div class="flex gap-2">
+        <div class="flex-1 bg-green-50 dark:bg-green-900/20 p-2 rounded-lg text-xs"><b>Correct:</b> ${correctList.join(', ') || 'None'}</div>
+        <div class="flex-1 bg-red-50 dark:bg-red-900/20 p-2 rounded-lg text-xs"><b>Wrong:</b> ${wrongList.join(', ') || 'None'}</div>
+      </div>
+      <div class="max-h-[300px] overflow-y-auto mt-2">${detailedAnswersHTML}</div>
+    ` : ''}
+  `;
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+};
+
+window.closeModal = function() {
+  const modal = document.getElementById('userModal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+};
+
+window.exportToCSV = function() {
+    if (globalAdminData.length === 0) return alert("No data to export!");
+    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,Time,IP,Location,Device\n";
+    globalAdminData.forEach(row => {
+        const escapedName = `"${row.name}"`;
+        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${row.timeTaken},${row.ip},${row.location},${row.deviceModel}\n`;
+    });
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement("a");
+    link.setAttribute("href", encodedUri);
+    link.setAttribute("download", "english_paper2_results.csv");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+};
+</script>
+</body>
+                                                     </html>
