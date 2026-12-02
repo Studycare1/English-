@@ -40,6 +40,7 @@
   .dark .hl-wrong { background: #7f1d1d; color: #fee2e2; }
   .fingerprint-hash { font-family: monospace; font-size: 10px; background: #e2e8f0; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
   .dark .fingerprint-hash { background: #334155; }
+  .active-filter { ring: 2px; ring-color: #8b5cf6; transform: scale(1.05); }
 </style>
 </head>
 <body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
@@ -141,7 +142,7 @@
 
 <!-- MODAL -->
 <div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
-  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
     <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
       <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
       <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
@@ -323,7 +324,10 @@ let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
 let deviceDetails = {};
 let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
 let globalAdminData = [];
+let currentModalUserIndex = -1;
+let currentModalFilter = 'all'; // all, correct, wrong
 
+// Dark Mode Setup
 if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.classList.add('dark');
 }
@@ -348,7 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join('');
 });
 
-// ============ HARDWARE & FORENSICS (FIXED MODEL ISSUE) ============
+// ============ HARDWARE & FORENSICS ============
 function getCanvasFingerprint() {
     try {
         const canvas = document.createElement('canvas');
@@ -383,17 +387,13 @@ async function getHardwareDetails() {
     let model = '';
     let ua = navigator.userAgent;
 
-    // 1. HIGH ENTROPY CLIENT HINTS (Modern Browsers - Exact Model)
     if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
         try {
             const hints = await navigator.userAgentData.getHighEntropyValues(['model', 'platform', 'platformVersion']);
-            if (hints.model && hints.model.trim() !== "") {
-                model = hints.model; // Example: "SM-G998B", "V2111", "176B"
-            }
+            if (hints.model && hints.model.trim() !== "") model = hints.model;
         } catch (e) { console.log("Hints blocked:", e); }
     }
 
-    // 2. FALLBACK TO USER AGENT (Old Browsers / Safari)
     if (!model || model === "K" || model === "Unknown") {
         if (/iPhone/i.test(ua)) model = "Apple iPhone";
         else if (/iPad/i.test(ua)) model = "Apple iPad";
@@ -410,7 +410,7 @@ async function getHardwareDetails() {
         else if (/Linux/i.test(ua)) model = "Linux Device";
     }
     
-    if (!model || model === "K") model = "Privacy Blocked (Unknown Model)";
+    if (!model || model === "K") model = "Privacy Blocked (Unknown)";
 
     let battery = "API Blocked";
     try {
@@ -450,7 +450,6 @@ async function getHardwareDetails() {
 document.addEventListener('visibilitychange', () => { if (document.hidden) behavioralData.tabSwitches++; });
 document.addEventListener('contextmenu', () => { behavioralData.rightClicks++; });
 document.addEventListener('copy', () => { behavioralData.copyAttempts++; });
-// =================================================================
 
 async function getIPAndLocation() {
   const sources = [
@@ -483,7 +482,6 @@ getIPAndLocation().then(getHardwareDetails).then(async () => {
     const visitorNum = res.snapshot.val();
     const resultsRef = window.firebaseRef(window.firebaseDB, 'english_paper2_results');
     
-    // LOG VISIT WITH FORENSICS
     await window.firebasePush(resultsRef, {
       name: `User ${visitorNum}`, event: "Website Visit",
       score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
@@ -494,7 +492,6 @@ getIPAndLocation().then(getHardwareDetails).then(async () => {
       answers: {}, clickHistory: {}
     });
 
-    // TELEGRAM NOTIFICATION ON VISIT
     sendTelegramNotification(`🚨 <b>New Visitor!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}\n\n<i>Kisi ne website open ki hai.</i>`);
 
   } catch(e) { console.error("Visit log error", e); }
@@ -645,7 +642,6 @@ window.submitQuiz = function(force) {
     answers: userAnswers, clickHistory
   }).catch(e => console.error("Save error:", e));
 
-  // TELEGRAM NOTIFICATION ON TEST SUBMIT
   sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n⏱️ <b>Time:</b> ${tTaken}\n\n<i>Admin panel check karein.</i>`);
 
   document.getElementById('quiz-screen').classList.add('hidden');
@@ -690,8 +686,6 @@ function renderAdminTable(data) {
     
     const ts = d.behavioralData ? d.behavioralData.tabSwitches : 0;
     const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
-    
-    // Robust model fallback in table
     const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
 
     html += `
@@ -721,7 +715,13 @@ window.filterAdminData = function() {
 };
 
 window.openUserModal = function(index) {
-  const user = globalAdminData[index];
+  currentModalUserIndex = index;
+  currentModalFilter = 'all';
+  renderUserModal();
+};
+
+window.renderUserModal = function() {
+  const user = globalAdminData[currentModalUserIndex];
   if (!user) return;
   const modal = document.getElementById('userModal');
   const title = document.getElementById('modal-title');
@@ -730,49 +730,27 @@ window.openUserModal = function(index) {
 
   let answersArr = Array.isArray(user.answers) ? user.answers : [];
   let clickHist = user.clickHistory || {};
-  let correctList = [], wrongList = [], doubtful = [];
+  let correctList = [], wrongList = [];
   let highConfusionCount = 0;
 
   for (const [qi, clicks] of Object.entries(clickHist)) {
     if (!Array.isArray(clicks) || clicks.length === 0) continue;
-    const qNum = parseInt(qi) + 1;
-    if (clicks.length > 1) {
-      if (clicks.length >= 4) highConfusionCount++;
-      doubtful.push({ qNum, clicks });
-    }
+    if (clicks.length >= 4) highConfusionCount++;
   }
 
-  let detailedAnswersHTML = '';
+  // Prepare Answers Data
+  let questionsData = [];
   if (user.event === 'Test Submitted' && answersArr.length) {
     answersArr.forEach((ans, i) => {
       const q = questions[i];
       if (!q) return;
       const qNum = i + 1;
       const ch = clickHist[i] || [];
+      let status = 'skipped';
+      if (ans === q.a) { correctList.push(qNum); status = 'correct'; }
+      else if (ans) { wrongList.push(qNum); status = 'wrong'; }
       
-      let statusBadge, rowBg;
-      if (!ans) { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-bold">SKIPPED</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; }
-      else if (ans === q.a) { correctList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-bold">✅ CORRECT</span>`; rowBg = 'bg-green-50 dark:bg-green-900/20'; }
-      else { wrongList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-xs font-bold">❌ WRONG</span>`; rowBg = 'bg-red-50 dark:bg-red-900/20'; }
-      
-      let clickTraceStr = '';
-      if (ch.length) {
-          clickTraceStr = ch.map(c => {
-              if (typeof c === 'object') return `${c.opt} <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`;
-              return c;
-          }).join(' ➔ ');
-      } else {
-          clickTraceStr = '—';
-      }
-
-      detailedAnswersHTML += `
-        <div class="p-3 rounded-lg border ${rowBg} border-gray-200 dark:border-gray-700 mb-2 text-sm shadow-sm">
-          <div class="flex justify-between items-start gap-2 mb-1">
-            <span class="font-bold text-gray-800 dark:text-gray-200">Q${qNum}</span> <span>${statusBadge}</span>
-          </div>
-          <div class="text-gray-600 dark:text-gray-400">Ans: <b>${ans || '-'}</b> | Correct: <b class="text-green-600 dark:text-green-400">${q.a}</b></div>
-          <div class="mt-1 text-xs">Clicks: <span class="font-mono text-purple-600 dark:text-purple-400">${clickTraceStr}</span></div>
-        </div>`;
+      questionsData.push({ q, ans, qNum, status, ch });
     });
   }
 
@@ -780,7 +758,7 @@ window.openUserModal = function(index) {
   const dd = user.deviceDetails || {};
   const finalModel = user.deviceModel || dd.model || "Unknown Device";
 
-  body.innerHTML = `
+  let html = `
     <!-- 1. Behavior & Risk Analysis -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-xl border border-blue-200 dark:border-blue-800 text-center">
@@ -832,44 +810,124 @@ window.openUserModal = function(index) {
           <p class="text-[10px] text-gray-400 mt-2 break-all"><b>Full User Agent:</b> ${esc(dd.ua || user.deviceInfo || '-')}</p>
       </div>
     </div>
-
-    <!-- 4. Doubt Analysis -->
-    ${user.event === 'Test Submitted' ? `
-      <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-xl border border-yellow-300 dark:border-yellow-700">
-        <h4 class="font-bold text-yellow-700 dark:text-yellow-500 mb-2 flex items-center gap-2"><span class="text-xl">🤔</span> Doubtful / Changed Answers (${doubtful.length})</h4>
-        ${doubtful.length === 0 ? '<p class="text-sm text-gray-500">No confusion — sab ek hi baar me solve hua.</p>' : `
-        <div class="space-y-2">
-            ${doubtful.map(c => {
-                const trace = c.clicks.map(cl => typeof cl === 'object' ? `${cl.opt} (${cl.time}s)` : cl).join(' ➔ ');
-                const isHigh = c.clicks.length >= 4;
-                return `
-                <div class="bg-white dark:bg-gray-800 p-2 rounded border ${isHigh ? 'border-red-400' : 'border-yellow-200 dark:border-yellow-700'} text-xs shadow-sm flex items-center justify-between">
-                    <div>
-                        <b class="${isHigh ? 'text-red-600' : 'text-yellow-700 dark:text-yellow-500'}">Q${c.qNum}</b>
-                        <span class="ml-2 font-mono text-gray-600 dark:text-gray-400">${trace}</span>
-                    </div>
-                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isHigh ? 'bg-red-200 text-red-800' : 'bg-yellow-200 text-yellow-800'}">
-                        ${isHigh ? 'HIGH GUESS' : c.clicks.length + ' Clicks'}
-                    </span>
-                </div>`;
-            }).join('')}
-        </div>`}
-      </div>
-
-      <!-- 5. Answer Details -->
-      <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
-        <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📝</span> Detailed Answer Review</h4>
-        <div class="flex gap-2 mb-3">
-            <div class="flex-1 bg-green-100 text-green-800 p-2 rounded-lg text-xs font-bold text-center">Correct: ${correctList.length}</div>
-            <div class="flex-1 bg-red-100 text-red-800 p-2 rounded-lg text-xs font-bold text-center">Wrong: ${wrongList.length}</div>
-        </div>
-        <div class="max-h-[400px] overflow-y-auto pr-1">${detailedAnswersHTML || '<p class="text-gray-500 text-sm">No answer data.</p>'}</div>
-      </div>
-    ` : `<div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-300 font-semibold text-center">User visited the website but did not start/submit the test.</div>`}
   `;
+
+  // 4. Answers Section (Only if test submitted)
+  if (user.event === 'Test Submitted') {
+    html += `
+      <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+            <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+            
+            <!-- Filter Buttons -->
+            <div class="flex gap-2 w-full md:w-auto">
+                <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'all' ? 'bg-primary text-white border-primary' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-transparent'}">All (${questionsData.length})</button>
+                <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'correct' ? 'bg-green-500 text-white border-green-500' : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-transparent'}">Correct (${correctList.length})</button>
+                <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'wrong' ? 'bg-red-500 text-white border-red-500' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-transparent'}">Wrong (${wrongList.length})</button>
+            </div>
+        </div>
+        
+        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container">
+            <!-- Injected via JS -->
+        </div>
+      </div>
+    `;
+  } else {
+    html += `<div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-300 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+
+  body.innerHTML = html;
+  
+  // Render specific questions based on current filter
+  if (user.event === 'Test Submitted') {
+      renderModalQuestions(questionsData);
+  }
+
   modal.classList.remove('hidden');
   modal.classList.add('flex');
 };
+
+// Function to switch tabs inside Modal
+window.setModalFilter = function(filterType) {
+    currentModalFilter = filterType;
+    window.renderUserModal(); // Re-render whole modal to update button styles
+};
+
+// Function to inject Questions based on Filter
+function renderModalQuestions(allData) {
+    const container = document.getElementById('modal-questions-container');
+    if (!container) return;
+
+    let filteredData = allData;
+    if (currentModalFilter === 'correct') filteredData = allData.filter(d => d.status === 'correct');
+    else if (currentModalFilter === 'wrong') filteredData = allData.filter(d => d.status === 'wrong');
+    
+    // Sort by Question Number
+    filteredData.sort((a, b) => a.qNum - b.qNum);
+
+    if (filteredData.length === 0) {
+        container.innerHTML = '<p class="text-gray-500 text-center py-4">No questions match this filter.</p>';
+        return;
+    }
+
+    let html = '';
+    filteredData.forEach(d => {
+        const { q, ans, qNum, status, ch } = d;
+        let statusBadge, rowBg, borderCol;
+        
+        if (status === 'correct') { statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg = 'bg-green-50/50 dark:bg-green-900/10'; borderCol = 'border-green-200 dark:border-green-800'; }
+        else if (status === 'wrong') { statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg = 'bg-red-50/50 dark:bg-red-900/10'; borderCol = 'border-red-200 dark:border-red-800'; }
+        else { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; borderCol = 'border-gray-200 dark:border-gray-700'; }
+
+        // Generate Click Trace
+        let clickTraceStr = '—';
+        let timeSpentStr = '';
+        let isHigh = false;
+
+        if (ch.length) {
+            isHigh = ch.length >= 4;
+            const firstTime = ch[0].time;
+            const lastTime = ch[ch.length - 1].time;
+            timeSpentStr = `<span class="text-[10px] bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-gray-600 dark:text-gray-300">⏱️ ${lastTime - firstTime}s spent</span>`;
+            
+            clickTraceStr = ch.map(c => {
+                const isObj = typeof c === 'object';
+                const opt = isObj ? c.opt : c;
+                const time = isObj ? ` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>` : '';
+                return `<span class="inline-block bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`;
+            }).join(' <span class="text-gray-400">➔</span> ');
+        }
+
+        html += `
+        <div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col gap-2">
+            <div class="flex justify-between items-start gap-2">
+                <div class="font-bold text-gray-800 dark:text-gray-100 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div>
+                <div class="flex flex-col items-end gap-1 flex-shrink-0">
+                    ${statusBadge}
+                    ${timeSpentStr}
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+                <div class="text-gray-600 dark:text-gray-400">
+                    <b>Your Answer:</b> ${ans ? `<span class="${status === 'wrong' ? 'hl-wrong' : 'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>` : '<span class="italic text-gray-400">Not Attempted</span>'}
+                </div>
+                <div class="text-gray-600 dark:text-gray-400">
+                    <b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span>
+                </div>
+            </div>
+
+            <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+                <div class="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap items-center gap-1">
+                    <b>Click Trace:</b> ${clickTraceStr}
+                </div>
+                ${isHigh ? `<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>` : ''}
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
 
 window.closeModal = function() {
   const modal = document.getElementById('userModal');
