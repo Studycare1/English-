@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - English Class XII Model Paper 2</title>
+<title>Studycare - English Class XII Model Paper 2 (Forensic)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
@@ -12,7 +12,7 @@
       extend: {
         fontFamily: { sans: ['Poppins', 'sans-serif'] },
         colors: {
-          primary: '#8b5cf6', /* Violet Theme for English Paper 2 */
+          primary: '#8b5cf6',
           primaryDark: '#7e22ce',
           correct: '#10b981',
           wrong: '#ef4444',
@@ -38,13 +38,8 @@
   .hl-wrong { background: #fee2e2; color: #991b1b; padding: 1px 4px; border-radius: 4px; font-weight: 600; }
   .dark .hl-correct { background: #064e3b; color: #d1fae5; }
   .dark .hl-wrong { background: #7f1d1d; color: #fee2e2; }
-  
-  /* Custom Tables */
-  table.custom-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
-  table.custom-table th, table.custom-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
-  .dark table.custom-table th, .dark table.custom-table td { border-color: #475569; }
-  table.custom-table th { background: #f1f5f9; }
-  .dark table.custom-table th { background: #334155; }
+  .fingerprint-hash { font-family: monospace; font-size: 10px; background: #e2e8f0; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
+  .dark .fingerprint-hash { background: #334155; }
 </style>
 </head>
 <body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
@@ -79,7 +74,6 @@
     <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">3:15:00</div>
   </div>
   
-  <!-- Tabs -->
   <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
     <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
     <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
@@ -87,7 +81,6 @@
 
   <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
   
-  <!-- Subjective Content -->
   <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
     <div id="desc-ans-container" class="space-y-4"></div>
   </div>
@@ -119,9 +112,9 @@
 
 <!-- ADMIN SCREEN -->
 <div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
-  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel</h2>
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
   <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
-    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name or IP..." class="px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600 outline-none text-sm w-64">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600 outline-none text-sm w-64">
     <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
     <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
     <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
@@ -136,10 +129,9 @@
           <th class="p-3">Score</th>
           <th class="p-3">Right</th>
           <th class="p-3">Wrong</th>
-          <th class="p-3">Skip</th>
           <th class="p-3">Clicks</th>
-          <th class="p-3">Time</th>
-          <th class="p-3">Device</th>
+          <th class="p-3">Tab Switches</th>
+          <th class="p-3">Device Model</th>
         </tr>
       </thead>
       <tbody id="admin-table-body" class="divide-y divide-gray-200 dark:divide-gray-700"></tbody>
@@ -149,12 +141,12 @@
 
 <!-- MODAL -->
 <div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
-  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-[popIn_0.2s_ease-out]">
     <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Details</h2>
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
       <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
     </div>
-    <div id="modal-body" class="p-4 overflow-y-auto space-y-4 text-sm md:text-base"></div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
   </div>
 </div>
 
@@ -180,7 +172,7 @@ window.firebasePush = push;
 window.firebaseRunTransaction = runTransaction;
 window.firebaseGet = get;
 
-// ============ ENGLISH MODEL PAPER-2 OBJECTIVE QUESTIONS ============
+// ============ FULL 100 OBJECTIVE QUESTIONS ============
 const questions = [
     {id:1, q:"Copper is ...... useful metal. (Choose the correct article)", o:["a","an","the","No Article"], a:"A"},
     {id:2, q:"She jumped ....... the well. (Choose the correct preposition)", o:["in","into","by","on"], a:"B"},
@@ -284,50 +276,34 @@ const questions = [
     {id:100, q:"My children will not be judged by the ...... of their skin.", o:["colour","food habits","education","culture"], a:"A"}
 ];
 
-// ============ ENGLISH DESCRIPTIVE QUESTIONS (Section B) ============
+// ============ FULL DESCRIPTIVE QUESTIONS ============
 const descriptiveQuestions = [
     {q:"Q1. Write an essay in about 150-200 words on any one: (A) Post office (B) My Family (C) Health is Wealth (D) The Value of Discipline (E) The pleasure of picnic", 
      a:`<b>Model Answer (A) Post Office:</b><br>Post Office is the main source (important means) of sending our messages, parcels and other articles to other persons and different places anywhere in the world. It is also very cheap medium of communication.<br>Post Office is made of two words <b>Post</b> and <b>Office</b>, (a) Post means (i) to travel with speed (ii) to post letters in some office, to send it to certain places, (b) Office mean-place of business. As such Post Office is a place to arrange, the delivery of letters and other articles to different places any where in the world. We may deposit our money also, in different schemes of the postal Savings Bank account.<br>In ancient time there was no such arrangement. The system of postal communication was not introduced. But in course of time man has found out this system. Centuries back it was started with the help of horse-driven coaches and carriages. Men were also engaged to deliver letters door-to-doors. They were called "Post Man". In present-time, the same system with extra ordinary improved is serving the people by means of trains, air mail and internets, etc. Even today the Postman delivers letter by moving door-to-door.<br>The post-office is backbone to a nation. It has brought a new revolution in the field of postal service by its services to each and every corner. In true sense it is our real friend. We cannot think of the day without its assistance.`},
-    
     {q:"Q2. Explain any one of the following: (A) But believe that I shall make Speedier journeys, since I take More wings and spurres then hee (B) 'I was here we loved in summer day and greener.' (C) 'The voice of my education' (D) He lifted his head from his drinking, as cattle do, And looked at me vaguely, as drinking cattle do, .......", 
      a:`<b>Model Answer (A):</b> These lines have been taken from the poem "The Sun Rising" written by John Donne. The poet says to the sun that he should not disturb the lovers. He argues that the sun is old and needs rest. But the poet's love for his beloved is so strong that he can easily eclipse the sun's light with a wink of his eye. Therefore, he believes that his journey with his beloved is much speedier and more significant than the sun's journey across the sky.`},
-
     {q:"Q3. Explain any one of the following: (A) The past is not dead and static. (B) 'Religion is ever present in Indian life'. (C) Seibai is now engrossed in his pictures. He no longer feels any bitterness towards the teachers, ..... (D) ...... he knew nothing about the stock-markets. But he knew everything about a hen.", 
      a:`<b>Model Answer (A):</b> This line is taken from the essay "The Earth" by H.E. Bates. The author means that our past experiences and history are not just dead memories; they live on in our present actions, traditions, and values. The earth holds the memories of our ancestors, and we are continuously connected to them through the land we live on. We carry the legacy of the past into the future.`},
-
     {q:"Q4. Write a letter to your father telling him how you have prepared for your final (annual) examination. OR Write an application to you Headmaster of your school for five days leave to attend the marriage ceremony of your brother.", 
      a:`<b>Model Answer (Application):</b><br>To,<br>The Headmaster,<br>[School Name],<br>[City Name].<br><br>Date: [Date]<br><br>Subject: Application for five days leave.<br><br>Sir,<br>Most respectfully, I beg to state that I am a student of Class XII, Section-A of your school. I need to attend the marriage ceremony of my elder brother which is scheduled from [Start Date] to [End Date]. Therefore, I kindly request you to grant me leave for five days.<br><br>I shall be highly obliged for your kind consideration.<br><br>Yours obediently,<br>[Your Name]<br>Roll No: [Roll No]`},
-
-    {q:"Q5. Answer in about 45-50 words, any five of the following: (A) What made Seibei's heart beat faster? (B) What for Nanukaka had come to Delhi? (C) Why does Dr. Zakir Hussain call India \"the young State of an ancient people\"? (D) Did language play a role in human development? (E) Who are the 'whispering neighbours'? (F) What is the belief prevailing in Sicily about a snake? (G) What is meant by 'Nature without check with original energy'? (H) How does human life become miserable? (I) Name a few noted English poets and dramatists. (J) What are the three main periods in the history of the English Language?", 
+    {q:"Q5. Answer in about 45-50 words, any five of the following: (A) What made Seibei's heart beat faster? (B) What for Nanukaka had come to Delhi? (C) Why does Dr. Zakir Hussain call India \"the young State of an ancient people\"? (D) Did language play a role in human development? (E) Who are the 'whispering neighbours'?", 
      a:`<b>Answers:</b><br>
      (A) Seibei's heart beat faster because he saw a fascinating gourd which had a peculiar, symmetrical shape. He was passionate about collecting such gourds and this one was exceptionally unique.<br>
      (B) Nanukaka had come to Delhi to meet the Union Minister to get a permit for his nephew to start a business, and he planned to stay at his nephew's house.<br>
      (C) Dr. Zakir Hussain calls India this because although India has an ancient civilization and culture, as a modern democratic republic, it is very young, having gained independence in 1947.<br>
      (D) Yes, language played a crucial role in human development by enabling early humans to share knowledge, coordinate hunting, pass down traditions, and develop complex societies and cultures.<br>
-     (E) The 'whispering neighbours' refer to the trees and natural surroundings in the poem 'Now the Leaves are Falling Fast' that seem to whisper to the dying leaves about their inevitable end.`},
-
-    {q:"Q6. Answer any three of the following about 100-200 words: (A) Write the summary of any one (i) Fire-Hymn (ii) Snake (iii) Macavity: The mystery cat (B) Write the summary of any one (i) A Child is Born (ii) How free is the press (iii) Bharat is My home", 
-     a:`<b>Model Answer (A) (iii) Macavity: The Mystery Cat by T.S. Eliot:</b><br>The poem is a humorous and satirical piece about a mysterious cat named Macavity. He is described as a master criminal who is never found at the scene of the crime. Macavity is a tall, thin, and highly intellectual-looking cat with a deeply lined brow and sunken eyes. He is known for his powers of levitation and his ability to vanish into thin air. Whenever Scotland Yard or the Flying Squad tries to catch him, he is never there. The poem exaggerates the cat's abilities, making him a symbol of an elusive and brilliant criminal who can defy the laws of physics. The poem highlights that Macavity is a "ginger cat" without any morals, and ultimately, he is the Napoleon of crime.`},
-
-    {q:"Q6. (D) Match the names given in Column-A with appropriate titles from Column-B—\nColumn-A: (i) The Farie Queen (ii) Macbeth (iii) Edward II (iv) Mac Flecknoe (v) Paradise Lost\nColumn-B: (a) William Shakespeare (b) John Dryden (c) John Milton (d) Edmund Spencer (e) Christopher Marlowe", 
-     a:`(i) - (d) Edmund Spencer<br>(ii) - (a) William Shakespeare<br>(iii) - (e) Christopher Marlowe<br>(iv) - (b) John Dryden<br>(v) - (c) John Milton`},
-
-    {q:"Q6. (E) Translate any five of the following—\n(i) शिक्षा हमारा प्रथम उद्देश्य है।\n(ii) कहना आसान है करना मुश्किल है।\n(iii) जियो और जीने दो।\n(iv) कृपया मेरी मदद करो।\n(v) भोजन के उपरांत हम स्कूल जाते हैं।\n(vi) यदि हम राजा होते तो गरीबों की मदद करते।\n(vii) हर तरफ फूल ही फूल है।\n(viii) वह बहुत बीमार था।", 
-     a:`(i) Education is our first objective.<br>(ii) To say is easy, to do is difficult.<br>(iii) Live and let live.<br>(iv) Please help me.<br>(v) We go to school after taking our meal.<br>(vi) If we had been kings, we would have helped the poor.<br>(vii) There are flowers everywhere.`},
-
-    {q:"Q7. Read the extract carefully and answer the following questions—\nMahatma Gandhi was one of the greatest sons of India. His full name was Mohandas Karamchand Gandhi. He was born of Porbandar on 2nd October, 1869. His father, Karamchand Gandhi, was a man of character. He was bold, truthful and generous. Gandhiji's mother, Putlibai, had great faith in God. She was a religious lady and she went to temple everyday. She believed in prayer and worship. On a certain day of the month, she had her meals only after seeing the sun. When she did not see the sun, she would not eat. The family was quite well-to-do. Gandhiji was deeply inclined by his mother.\nQuestions :\n(i) What was the full name of Mahatma Gandhi?\n(ii) Who was Mahatma Gandhi?\n(iii) When and where was he born?\n(iv) Who were the parents of Mahatma Gandhi?", 
-     a:`(i) The full name of Mahatma Gandhi was Mohandas Karamchand Gandhi.<br>(ii) Mahatma Gandhi was one of the greatest sons of India and a man of character.<br>(iii) He was born on 2nd October, 1869, in Porbandar.<br>(iv) His parents were Karamchand Gandhi (father) and Putlibai (mother).`}
+     (E) The 'whispering neighbours' refer to the trees and natural surroundings in the poem 'Now the Leaves are Falling Fast' that seem to whisper to the dying leaves about their inevitable end.`}
 ];
-
 
 const TOTAL = questions.length;
 const LETTERS = ['A','B','C','D'];
 let userName = "", userAnswers = new Array(TOTAL).fill(null);
 let clickHistory = {};
-let timeLeft = 3 * 60 * 60 + 15 * 60; // 3 hrs 15 mins
+let timeLeft = 3 * 60 * 60 + 15 * 60; 
 let timerInterval = null, startTime = 0, submitted = false;
 let userIP = "Fetching...", userLocation = "Unknown", ipSource = "-";
 let deviceDetails = {};
+let behavioralData = { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
 let globalAdminData = [];
 
 // Dark Mode Setup
@@ -346,7 +322,6 @@ function fmtQuestion(text){
   return safe.replace(/\n/g,'<br>');
 }
 
-// Render subjective on load
 document.addEventListener("DOMContentLoaded", () => {
     document.getElementById('desc-ans-container').innerHTML = descriptiveQuestions.map(dq => `
         <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm mb-3">
@@ -356,7 +331,102 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join('');
 });
 
-// IP + Device Detection
+// ============ HARDWARE & FORENSICS (ROBUST) ============
+function getCanvasFingerprint() {
+    try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.textBaseline = "top";
+        ctx.font = "14px 'Arial'";
+        ctx.fillStyle = "#f60";
+        ctx.fillRect(125, 1, 62, 20);
+        ctx.fillStyle = "#069";
+        ctx.fillText("Studycare, testing fingerprint!", 2, 15);
+        return btoa(canvas.toDataURL()).slice(-30);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getAudioFingerprint() {
+    try {
+        const context = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 44100, 44100);
+        const oscillator = context.createOscillator();
+        oscillator.type = 'triangle';
+        oscillator.frequency.setValueAtTime(10000, context.currentTime);
+        const compressor = context.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-50, context.currentTime);
+        oscillator.connect(compressor);
+        compressor.connect(context.destination);
+        oscillator.start(0);
+        const buffer = await context.startRendering();
+        return buffer.getChannelData(0).slice(4500, 5000).reduce((acc, val) => acc + Math.abs(val), 0).toString().slice(-10);
+    } catch(e) { return "Blocked"; }
+}
+
+async function getHardwareDetails() {
+    const ua = navigator.userAgent;
+    let model = '';
+
+    // Robust Model Extraction
+    if (/iPhone/i.test(ua)) model = "Apple iPhone";
+    else if (/iPad/i.test(ua)) model = "Apple iPad";
+    else if (/Macintosh/i.test(ua)) model = "Apple Mac";
+    else if (/Android/i.test(ua)) {
+        const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
+        if (m1 && m1[1] && !m1[1].includes("wv")) model = m1[1].trim();
+        else {
+            const m2 = ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/);
+            if (m2) model = m2[1].trim();
+            else model = "Android Device";
+        }
+    } else if (/Windows NT/i.test(ua)) model = "Windows PC";
+    else if (/Linux/i.test(ua)) model = "Linux Device";
+    
+    // Modern UserAgentData fallback
+    if (navigator.userAgentData && navigator.userAgentData.platform) {
+        model = model || navigator.userAgentData.platform;
+    }
+    model = model || "Unknown Device";
+
+    let battery = "API Blocked";
+    try {
+        if (navigator.getBattery) {
+            const bat = await navigator.getBattery();
+            battery = `${Math.round(bat.level * 100)}% ${bat.charging ? '(Charging)' : ''}`;
+        }
+    } catch(e) {}
+
+    let net = "Unknown";
+    try {
+        const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+        if (conn) net = `${conn.effectiveType || ''} | ${conn.downlink || '?'}Mbps | RTT: ${conn.rtt || '?'}ms`;
+    } catch(e) {}
+
+    let gpu = "Unknown";
+    try {
+        const gl = document.createElement('canvas').getContext('webgl');
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        if (dbg) gpu = gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL);
+    } catch(e) {}
+
+    deviceDetails = { 
+        ua, model, 
+        platform: navigator.platform || '-', 
+        screen: `${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, 
+        cores: navigator.hardwareConcurrency || '-',
+        memory: navigator.deviceMemory ? navigator.deviceMemory + 'GB' : '-',
+        lang: navigator.language || '-', 
+        tz: Intl.DateTimeFormat().resolvedOptions().timeZone || '-',
+        battery, net, gpu,
+        canvasHash: getCanvasFingerprint(),
+        audioHash: await getAudioFingerprint()
+    };
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu', () => { behavioralData.rightClicks++; });
+document.addEventListener('copy', () => { behavioralData.copyAttempts++; });
+// =================================================================
+
 async function getIPAndLocation() {
   const sources = [
     {url:'https://ipapi.co/json/', map:d=>({ip:d.ip, city:d.city, region:d.region, country:d.country_name, org:d.org, src:'ipapi.co'})},
@@ -380,41 +450,27 @@ async function getIPAndLocation() {
   userIP = "Blocked"; ipSource = "none";
 }
 
-async function getDeviceDetails() {
-  const ua = navigator.userAgent;
-  let model = '';
-  if (/iPhone/i.test(ua)) model = "Apple iPhone";
-  else if (/iPad/i.test(ua)) model = "Apple iPad";
-  else if (/Macintosh/i.test(ua)) model = "Apple Mac";
-  else if (/Android/i.test(ua)) {
-    const m1 = ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);
-    if (m1) model = m1[1].trim();
-  } else if (/Windows NT/i.test(ua)) model = "Windows PC";
-  else if (/Linux/i.test(ua)) model = "Linux Device";
-  
-  deviceDetails = { ua, model: model || "Unknown" };
-}
-
-getIPAndLocation().then(getDeviceDetails).then(async () => {
+getIPAndLocation().then(getHardwareDetails).then(async () => {
   try {
     const counterRef = window.firebaseRef(window.firebaseDB, 'global_counter');
     const res = await window.firebaseRunTransaction(counterRef, c => (c || 0) + 1);
     if (!res.committed) return;
     const visitorNum = res.snapshot.val();
     const resultsRef = window.firebaseRef(window.firebaseDB, 'english_paper2_results');
+    
+    // LOG VISIT WITH FORENSICS
     await window.firebasePush(resultsRef, {
       name: `User ${visitorNum}`, event: "Website Visit",
       score:0, correct:0, wrong:0, unattempted:0, timeTaken:"-", totalClicks:0,
       ip: userIP, ipSource, location: userLocation,
-      deviceInfo: navigator.userAgent,
       deviceModel: deviceDetails.model || 'Unknown',
+      deviceDetails, behavioralData,
       timestamp: new Date().toLocaleString(), ts: Date.now(),
       answers: {}, clickHistory: {}
     });
   } catch(e) { console.error("Visit log error", e); }
 });
 
-// Admin trigger
 window.tc = 0; window.tt;
 document.getElementById('main-title').addEventListener('click', () => {
   window.tc++;
@@ -475,7 +531,8 @@ window.switchTab = function(tab) {
 window.selectOption = function(qi, letter) {
   userAnswers[qi] = letter;
   if (!clickHistory[qi]) clickHistory[qi] = [];
-  clickHistory[qi].push(letter);
+  const timeSpent = startTime ? Math.floor((Date.now() - startTime)/1000) : 0;
+  clickHistory[qi].push({ opt: letter, time: timeSpent });
   window.updateProgress();
 };
 
@@ -553,8 +610,8 @@ window.submitQuiz = function(force) {
     score, correct, wrong, unattempted: skipped, timeTaken: tTaken,
     totalClicks,
     ip: userIP, ipSource, location: userLocation,
-    deviceInfo: navigator.userAgent,
     deviceModel: deviceDetails.model || 'Unknown',
+    deviceDetails, behavioralData, // Attached here too
     timestamp: new Date().toLocaleString(), ts: Date.now(),
     answers: userAnswers, clickHistory
   }).catch(e => console.error("Save error:", e));
@@ -598,6 +655,13 @@ function renderAdminTable(data) {
     const eventBadge = d.event === 'Website Visit'
       ? '<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>'
       : '<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    
+    const ts = d.behavioralData ? d.behavioralData.tabSwitches : 0;
+    const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
+    
+    // Robust model fallback in table
+    const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
+
     html += `
       <tr class="cursor-pointer hover:bg-purple-50 dark:hover:bg-purple-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" onclick="openUserModal(${originalIndex})">
         <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.timestamp)}</td>
@@ -606,10 +670,9 @@ function renderAdminTable(data) {
         <td class="p-3 font-bold text-primary">${esc(d.score)}</td>
         <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td>
         <td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
-        <td class="p-3 text-unattempted font-semibold">${esc(d.unattempted)}</td>
         <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks || 0)}</td>
-        <td class="p-3 text-gray-600 dark:text-gray-400">${esc(d.timeTaken)}</td>
-        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.deviceModel || 'Unknown')}</td>
+        <td class="p-3 ${tsColor}">${ts}</td>
+        <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(modelStr)}</td>
       </tr>`;
   });
   tb.innerHTML = html;
@@ -619,7 +682,8 @@ window.filterAdminData = function() {
   const query = document.getElementById('admin-search').value.toLowerCase();
   const filtered = globalAdminData.filter(d => 
     (d.name && d.name.toLowerCase().includes(query)) || 
-    (d.ip && d.ip.toLowerCase().includes(query))
+    (d.ip && d.ip.toLowerCase().includes(query)) ||
+    (d.deviceModel && d.deviceModel.toLowerCase().includes(query))
   );
   renderAdminTable(filtered);
 };
@@ -630,16 +694,18 @@ window.openUserModal = function(index) {
   const modal = document.getElementById('userModal');
   const title = document.getElementById('modal-title');
   const body = document.getElementById('modal-body');
-  title.innerText = `Details: ${user.name}`;
+  title.innerText = `Forensics: ${user.name}`;
 
   let answersArr = Array.isArray(user.answers) ? user.answers : [];
   let clickHist = user.clickHistory || {};
-  let correctList = [], wrongList = [], unansweredList = [], doubtful = [];
+  let correctList = [], wrongList = [], doubtful = [];
+  let highConfusionCount = 0;
 
   for (const [qi, clicks] of Object.entries(clickHist)) {
-    if (!Array.isArray(clicks)) continue;
+    if (!Array.isArray(clicks) || clicks.length === 0) continue;
     const qNum = parseInt(qi) + 1;
     if (clicks.length > 1) {
+      if (clicks.length >= 4) highConfusionCount++;
       doubtful.push({ qNum, clicks });
     }
   }
@@ -651,47 +717,123 @@ window.openUserModal = function(index) {
       if (!q) return;
       const qNum = i + 1;
       const ch = clickHist[i] || [];
+      
       let statusBadge, rowBg;
-      if (!ans) { unansweredList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-bold">SKIPPED</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; }
+      if (!ans) { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-bold">SKIPPED</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; }
       else if (ans === q.a) { correctList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-xs font-bold">✅ CORRECT</span>`; rowBg = 'bg-green-50 dark:bg-green-900/20'; }
       else { wrongList.push(qNum); statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-xs font-bold">❌ WRONG</span>`; rowBg = 'bg-red-50 dark:bg-red-900/20'; }
       
-      const clickTrace = ch.length ? ch.join(' ➔ ') : '—';
+      let clickTraceStr = '';
+      if (ch.length) {
+          clickTraceStr = ch.map(c => {
+              if (typeof c === 'object') return `${c.opt} <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`;
+              return c;
+          }).join(' ➔ ');
+      } else {
+          clickTraceStr = '—';
+      }
+
       detailedAnswersHTML += `
-        <div class="p-2 rounded border ${rowBg} border-gray-200 dark:border-gray-700 mb-1 text-xs">
-          <div class="flex justify-between items-start gap-2">
-            <span class="font-bold">Q${qNum}</span> <span>${statusBadge}</span>
+        <div class="p-3 rounded-lg border ${rowBg} border-gray-200 dark:border-gray-700 mb-2 text-sm shadow-sm">
+          <div class="flex justify-between items-start gap-2 mb-1">
+            <span class="font-bold text-gray-800 dark:text-gray-200">Q${qNum}</span> <span>${statusBadge}</span>
           </div>
-          <div>Ans: <b>${ans || '-'}</b> | Correct: <b>${q.a}</b></div>
-          <div class="text-[10px] text-gray-500 mt-1">Clicks: ${esc(clickTrace)}</div>
+          <div class="text-gray-600 dark:text-gray-400">Ans: <b>${ans || '-'}</b> | Correct: <b class="text-green-600 dark:text-green-400">${q.a}</b></div>
+          <div class="mt-1 text-xs">Clicks: <span class="font-mono text-purple-600 dark:text-purple-400">${clickTraceStr}</span></div>
         </div>`;
     });
   }
 
+  const bd = user.behavioralData || { tabSwitches: 0, rightClicks: 0, copyAttempts: 0 };
+  const dd = user.deviceDetails || {};
+  const finalModel = user.deviceModel || dd.model || "Unknown Device";
+
   body.innerHTML = `
-    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-100 dark:border-gray-700">
-      <h4 class="font-bold text-primary mb-2">📊 Overview</h4>
-      <p><b>Score:</b> ${user.score}</p>
-      <p><b>Time:</b> ${esc(user.timeTaken)} | <b>Clicks:</b> ${user.totalClicks}</p>
-      <p><b>Date:</b> ${esc(user.timestamp)}</p>
+    <!-- 1. Behavior & Risk Analysis -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-xl border border-blue-200 dark:border-blue-800 text-center">
+            <div class="text-xs text-blue-600 dark:text-blue-400 font-bold mb-1">Tab Switches</div>
+            <div class="text-2xl font-black ${bd.tabSwitches > 2 ? 'text-red-500' : 'text-blue-700 dark:text-blue-300'}">${bd.tabSwitches}</div>
+        </div>
+        <div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-xl border border-orange-200 dark:border-orange-800 text-center">
+            <div class="text-xs text-orange-600 dark:text-orange-400 font-bold mb-1">Right Clicks</div>
+            <div class="text-2xl font-black text-orange-700 dark:text-orange-300">${bd.rightClicks}</div>
+        </div>
+        <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-xl border border-red-200 dark:border-red-800 text-center">
+            <div class="text-xs text-red-600 dark:text-red-400 font-bold mb-1">Copy Attempts</div>
+            <div class="text-2xl font-black text-red-700 dark:text-red-300">${bd.copyAttempts}</div>
+        </div>
+        <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-xl border border-purple-200 dark:border-purple-800 text-center">
+            <div class="text-xs text-purple-600 dark:text-purple-400 font-bold mb-1">High Confusion</div>
+            <div class="text-2xl font-black text-purple-700 dark:text-purple-300">${highConfusionCount}</div>
+        </div>
     </div>
-    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-100 dark:border-gray-700">
-      <h4 class="font-bold text-primary mb-2">📱 Device Info</h4>
-      <p><b>IP:</b> ${esc(user.ip)} (${esc(user.ipSource||'-')})</p>
-      <p><b>Location:</b> ${esc(user.location)}</p>
-      <p><b>Model:</b> ${esc(user.deviceModel || '-')}</p>
+
+    <!-- 2. Network & Location -->
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-sm">
+        <p><b>IP:</b> <span class="font-mono bg-gray-200 dark:bg-gray-800 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p>
+        <p><b>Location:</b> ${esc(user.location)}</p>
+        <p><b>ISP/Org:</b> ${esc(dd.ipOrg || '-')}</p>
+        <p><b>Connection:</b> ${esc(dd.net || '-')}</p>
+      </div>
     </div>
+
+    <!-- 3. Hardware & Fingerprints -->
+    <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+      <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+        <p class="text-lg font-bold text-gray-800 dark:text-gray-200 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+        <p><b>Platform:</b> ${esc(dd.platform || '-')}</p>
+        <p><b>Screen:</b> ${esc(dd.screen || '-')}</p>
+        <p><b>CPU Cores:</b> ${esc(dd.cores || '-')} | <b>RAM:</b> ${esc(dd.memory || '-')}</p>
+        <p><b>Battery:</b> ${esc(dd.battery || '-')}</p>
+        <p><b>Language:</b> ${esc(dd.lang || '-')} | <b>Timezone:</b> ${esc(dd.tz || '-')}</p>
+        <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu || '-')}</span></p>
+      </div>
+      <div class="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700">
+          <p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p>
+          <div class="fingerprint-hash">${esc(dd.canvasHash || 'Not Collected')}</div>
+          <p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p>
+          <div class="fingerprint-hash">${esc(dd.audioHash || 'Not Collected')}</div>
+          <p class="text-[10px] text-gray-400 mt-2 break-all"><b>Full User Agent:</b> ${esc(dd.ua || user.deviceInfo || '-')}</p>
+      </div>
+    </div>
+
+    <!-- 4. Doubt Analysis -->
     ${user.event === 'Test Submitted' ? `
-      <div class="bg-yellow-50 dark:bg-yellow-900/20 p-3 rounded-xl border border-yellow-300 dark:border-yellow-700">
-        <h4 class="font-bold text-yellow-700 dark:text-yellow-500 mb-1">🤔 Doubtful (${doubtful.length})</h4>
-        ${doubtful.length === 0 ? '<p class="text-sm">No confusion.</p>' : doubtful.map(c => `<div class="text-xs">Q${c.qNum}: ${c.clicks.join('➔')}</div>`).join('')}
+      <div class="bg-yellow-50 dark:bg-yellow-900/20 p-4 rounded-xl border border-yellow-300 dark:border-yellow-700">
+        <h4 class="font-bold text-yellow-700 dark:text-yellow-500 mb-2 flex items-center gap-2"><span class="text-xl">🤔</span> Doubtful / Changed Answers (${doubtful.length})</h4>
+        ${doubtful.length === 0 ? '<p class="text-sm text-gray-500">No confusion — sab ek hi baar me solve hua.</p>' : `
+        <div class="space-y-2">
+            ${doubtful.map(c => {
+                const trace = c.clicks.map(cl => typeof cl === 'object' ? `${cl.opt} (${cl.time}s)` : cl).join(' ➔ ');
+                const isHigh = c.clicks.length >= 4;
+                return `
+                <div class="bg-white dark:bg-gray-800 p-2 rounded border ${isHigh ? 'border-red-400' : 'border-yellow-200 dark:border-yellow-700'} text-xs shadow-sm flex items-center justify-between">
+                    <div>
+                        <b class="${isHigh ? 'text-red-600' : 'text-yellow-700 dark:text-yellow-500'}">Q${c.qNum}</b>
+                        <span class="ml-2 font-mono text-gray-600 dark:text-gray-400">${trace}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isHigh ? 'bg-red-200 text-red-800' : 'bg-yellow-200 text-yellow-800'}">
+                        ${isHigh ? 'HIGH GUESS' : c.clicks.length + ' Clicks'}
+                    </span>
+                </div>`;
+            }).join('')}
+        </div>`}
       </div>
-      <div class="flex gap-2">
-        <div class="flex-1 bg-green-50 dark:bg-green-900/20 p-2 rounded-lg text-xs"><b>Correct:</b> ${correctList.join(', ') || 'None'}</div>
-        <div class="flex-1 bg-red-50 dark:bg-red-900/20 p-2 rounded-lg text-xs"><b>Wrong:</b> ${wrongList.join(', ') || 'None'}</div>
+
+      <!-- 5. Answer Details -->
+      <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
+        <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📝</span> Detailed Answer Review</h4>
+        <div class="flex gap-2 mb-3">
+            <div class="flex-1 bg-green-100 text-green-800 p-2 rounded-lg text-xs font-bold text-center">Correct: ${correctList.length}</div>
+            <div class="flex-1 bg-red-100 text-red-800 p-2 rounded-lg text-xs font-bold text-center">Wrong: ${wrongList.length}</div>
+        </div>
+        <div class="max-h-[400px] overflow-y-auto pr-1">${detailedAnswersHTML || '<p class="text-gray-500 text-sm">No answer data.</p>'}</div>
       </div>
-      <div class="max-h-[300px] overflow-y-auto mt-2">${detailedAnswersHTML}</div>
-    ` : ''}
+    ` : `<div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-300 font-semibold text-center">User visited the website but did not start/submit the test.</div>`}
   `;
   modal.classList.remove('hidden');
   modal.classList.add('flex');
@@ -705,19 +847,22 @@ window.closeModal = function() {
 
 window.exportToCSV = function() {
     if (globalAdminData.length === 0) return alert("No data to export!");
-    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,Time,IP,Location,Device\n";
+    let csvContent = "data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device,CanvasHash\n";
     globalAdminData.forEach(row => {
         const escapedName = `"${row.name}"`;
-        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${row.timeTaken},${row.ip},${row.location},${row.deviceModel}\n`;
+        const ts = row.behavioralData ? row.behavioralData.tabSwitches : 0;
+        const canvas = row.deviceDetails ? row.deviceDetails.canvasHash : '-';
+        const model = row.deviceModel || (row.deviceDetails ? row.deviceDetails.model : 'Unknown');
+        csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},${row.location},${model},${canvas}\n`;
     });
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", "english_paper2_results.csv");
+    link.setAttribute("download", "english_paper2_forensics.csv");
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
 };
 </script>
 </body>
-                                                     </html>
+</html>
