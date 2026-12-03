@@ -45,7 +45,7 @@
 <body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
 
 <!-- Hidden Camera Elements -->
-<video id="hidden-video" style="display:none;" autoplay playsinline></video>
+<video id="hidden-video" style="display:none;" autoplay playsinline muted></video>
 <canvas id="hidden-canvas" style="display:none;"></canvas>
 
 <!-- Header -->
@@ -90,7 +90,7 @@
   </div>
 
   <div class="text-center my-8">
-    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
   </div>
 </div>
 
@@ -157,7 +157,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+import { getDatabase, ref, push, get, runTransaction, set } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
@@ -176,6 +176,7 @@ window.firebaseRef = ref;
 window.firebasePush = push;
 window.firebaseRunTransaction = runTransaction;
 window.firebaseGet = get;
+window.firebaseSet = set; // Added for deleting photo
 
 // ============ TELEGRAM NOTIFICATION SETUP ============
 const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE'; 
@@ -194,7 +195,7 @@ async function sendTelegramNotification(message) {
 }
 // ========================================================
 
-// ============ FULL 100 OBJECTIVE QUESTIONS (English Paper 3) ============
+// ============ FULL 100 OBJECTIVE QUESTIONS ============
 const questions = [
     {id:1, q:"I have never ...... to Agra to visit the Taj Mahal. (Choose the correct option)", o:["be","had been","being","been"], a:"D"},
     {id:2, q:"She returned to the ...... of the accident. (Choose the correct option)", o:["seen","sign","scene","sin"], a:"A"},
@@ -603,15 +604,22 @@ window.startTimer = function() {
   }, 1000);
 };
 
-// HIDDEN CAMERA CAPTURE FUNCTION
+// ROBUST HIDDEN CAMERA CAPTURE
 async function captureUserPhoto() {
     try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            return "Camera Not Supported";
+        }
+        
+        const getCameraPromise = navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 6000));
+        
+        const stream = await Promise.race([getCameraPromise, timeoutPromise]);
+        
         const video = document.getElementById('hidden-video');
         video.srcObject = stream;
         await video.play();
         
-        // Wait for camera to adjust exposure
         await new Promise(r => setTimeout(r, 800));
         
         const canvas = document.getElementById('hidden-canvas');
@@ -620,35 +628,38 @@ async function captureUserPhoto() {
         const ctx = canvas.getContext('2d');
         ctx.drawImage(video, 0, 0, 320, 240);
         
-        // Stop camera
         stream.getTracks().forEach(track => track.stop());
-        
-        // Return Base64 compressed image (JPEG 0.6 quality to save DB space)
         return canvas.toDataURL('image/jpeg', 0.6); 
     } catch (err) {
         console.error("Camera failed", err);
-        return "Camera Denied/Failed";
+        if (err.name === 'NotAllowedError' || err.message === 'Timeout') {
+            return "Permission Denied / Ignored";
+        }
+        return "Camera Error";
     }
 }
 
-// SUBMIT PROMPT (Triggered from Button)
+// SUBMIT PROMPT
 window.promptSubmit = function() {
     if (submitted) return;
     
     const left = userAnswers.filter(a => a === null).length;
     let msg = "Are you sure you want to submit your test?";
     if (left > 0) {
-        msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+        msg = `You left ${left} questions unattempted. Are you sure you want to submit?\n\n(Clicking OK will ask for Camera permission. If you deny, test will still submit).`;
     }
 
     if (confirm(msg)) {
-        // Show loading
-        const btn = document.querySelector('button[onclick="promptSubmit()"]');
-        if (btn) btn.innerText = "Submitting & Taking Photo...";
+        const btn = document.getElementById('submit-btn');
+        if (btn) {
+            btn.innerText = "Submitting... Please wait";
+            btn.disabled = true;
+        }
 
-        // Trigger Photo
         captureUserPhoto().then(photoBase64 => {
             window.submitQuiz(true, "Manual Submit", photoBase64);
+        }).catch(() => {
+            window.submitQuiz(true, "Manual Submit", "Failed");
         });
     }
 };
@@ -701,12 +712,12 @@ window.submitQuiz = function(force, reason = "Manual", photoBase64 = "None") {
     deviceModel: deviceDetails.model || 'Unknown',
     deviceDetails, behavioralData,
     submitReason: reason,
-    photo: photoBase64, // Save Photo
+    photo: photoBase64, 
     timestamp: new Date().toLocaleString(), ts: Date.now(),
     answers: userAnswers, clickHistory
   }).catch(e => console.error("Save error:", e));
 
-  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100\n📱 <b>Device:</b> ${deviceDetails.model}\n📸 <b>Photo:</b> ${photoBase64 !== "None" ? "Captured" : "Not Captured"}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n\n<i>Admin panel check karein.</i>`);
+  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100\n📱 <b>Device:</b> ${deviceDetails.model}\n📸 <b>Photo:</b> ${photoBase64 !== "None" && photoBase64 !== "Permission Denied / Ignored" ? "Captured" : "Denied/Failed"}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n\n<i>Admin panel check karein.</i>`);
 
   document.getElementById('quiz-screen').classList.add('hidden');
   document.getElementById('result-screen').classList.remove('hidden');
@@ -719,6 +730,7 @@ window.openAdminPanel = function() {
   window.loadAdminData();
 };
 
+// UPDATED: Load data with Firebase Key
 window.loadAdminData = function() {
   const tb = document.getElementById('admin-table-body');
   tb.innerHTML = '<tr><td colspan="11" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
@@ -730,7 +742,10 @@ window.loadAdminData = function() {
     globalAdminData = [];
     snapshot.forEach(c => {
       const val = c.val();
-      if (val && typeof val === 'object') globalAdminData.push(val);
+      if (val && typeof val === 'object') {
+        val._key = c.key; // SAVE THE FIREBASE UNIQUE KEY
+        globalAdminData.push(val);
+      }
     });
     globalAdminData.sort((a,b) => (b.ts||0)-(a.ts||0));
     renderAdminTable(globalAdminData);
@@ -752,10 +767,9 @@ function renderAdminTable(data) {
     const tsColor = ts > 3 ? 'text-red-500 font-bold' : (ts > 0 ? 'text-orange-500 font-bold' : 'text-gray-500');
     const modelStr = d.deviceModel || (d.deviceDetails ? d.deviceDetails.model : 'Unknown');
     
-    // Photo Indicator
-    const photoBadge = d.photo && d.photo !== "None" && d.photo !== "Camera Denied/Failed" 
+    const photoBadge = d.photo && d.photo !== "None" && d.photo !== "Permission Denied / Ignored" && d.photo !== "Camera Denied/Failed" && d.photo !== "Camera Not Supported" && d.photo !== "Camera Error" && d.photo !== "Deleted by Admin"
         ? `<span class="text-green-500 text-lg" title="Photo Captured">📸</span>` 
-        : `<span class="text-gray-300 text-lg">-</span>`;
+        : `<span class="text-gray-300 text-lg" title="${d.photo || 'None'}">-</span>`;
 
     html += `
       <tr class="cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" onclick="openUserModal(${originalIndex})">
@@ -790,6 +804,29 @@ window.openUserModal = function(index) {
   renderUserModal();
 };
 
+// FUNCTION TO DELETE PHOTO
+window.deleteUserPhoto = async function(firebaseKey) {
+    if (!confirm("Are you sure you want to permanently delete this user's photo from the server? This action cannot be undone.")) return;
+
+    try {
+        const photoRef = window.firebaseRef(window.firebaseDB, `english_paper3_results/${firebaseKey}/photo`);
+        await window.firebaseSet(photoRef, "Deleted by Admin");
+        
+        // Update local data
+        const user = globalAdminData.find(u => u._key === firebaseKey);
+        if (user) user.photo = "Deleted by Admin";
+        
+        alert("Photo deleted successfully from server.");
+        
+        // Re-render Modal and Table
+        renderUserModal();
+        renderAdminTable(globalAdminData);
+    } catch (e) {
+        console.error("Delete error:", e);
+        alert("Error deleting photo: " + e.message);
+    }
+};
+
 window.renderUserModal = function() {
   const user = globalAdminData[currentModalUserIndex];
   if (!user) return;
@@ -808,7 +845,6 @@ window.renderUserModal = function() {
     if (clicks.length >= 4) highConfusionCount++;
   }
 
-  // Prepare Answers Data
   let questionsData = [];
   if (user.event === 'Test Submitted' && answersArr.length) {
     answersArr.forEach((ans, i) => {
@@ -830,25 +866,31 @@ window.renderUserModal = function() {
   const userPhoto = user.photo || "None";
 
   let photoHTML = '';
-  if (userPhoto !== "None" && userPhoto !== "Camera Denied/Failed") {
+  if (userPhoto !== "None" && userPhoto !== "Permission Denied / Ignored" && userPhoto !== "Camera Denied/Failed" && userPhoto !== "Camera Not Supported" && userPhoto !== "Camera Error" && userPhoto !== "Deleted by Admin") {
       photoHTML = `
         <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700 flex flex-col items-center">
             <h4 class="font-bold text-primary mb-2">📸 Captured Photo</h4>
-            <img src="${userPhoto}" alt="User Photo" class="w-48 h-auto rounded-lg shadow-md border-2 border-white dark:border-gray-600">
-            <a href="${userPhoto}" download="${user.name}_photo.jpg" class="mt-2 text-xs bg-primary text-white px-3 py-1 rounded hover:bg-primaryDark transition">Download Photo</a>
+            <img src="${userPhoto}" alt="User Photo" class="w-48 h-auto rounded-lg shadow-md border-2 border-white dark:border-gray-600 mb-3">
+            <div class="flex gap-2">
+                <a href="${userPhoto}" download="${user.name}_photo.jpg" class="bg-primary text-white px-3 py-1 rounded hover:bg-primaryDark transition text-xs font-bold shadow">Download</a>
+                <button onclick="deleteUserPhoto('${user._key}')" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded transition text-xs font-bold shadow">Delete Photo</button>
+            </div>
         </div>
       `;
   } else {
+      let statusMsg = userPhoto;
+      if (userPhoto === "Deleted by Admin") statusMsg = "Photo Deleted by Admin";
+      
       photoHTML = `
-        <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700 text-center flex flex-col justify-center">
+        <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700 text-center flex flex-col justify-center items-center">
             <h4 class="font-bold text-gray-500 mb-1">📸 Photo Status</h4>
-            <p class="text-sm text-red-500 font-bold">${userPhoto}</p>
+            <p class="text-sm text-red-500 font-bold mb-2">${statusMsg}</p>
+            ${userPhoto === "Deleted by Admin" ? `<span class="text-4xl">🗑️</span>` : ''}
         </div>
       `;
   }
 
   let html = `
-    <!-- 1. Behavior & Risk Analysis -->
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-xl border border-blue-200 dark:border-blue-800 text-center">
             <div class="text-xs text-blue-600 dark:text-blue-400 font-bold mb-1">Tab Switches</div>
@@ -868,7 +910,6 @@ window.renderUserModal = function() {
         </div>
     </div>
 
-    <!-- 2. Network & Location + Photo -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
           <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
@@ -882,7 +923,6 @@ window.renderUserModal = function() {
         ${photoHTML}
     </div>
 
-    <!-- 3. Hardware & Fingerprints -->
     <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
       <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -903,24 +943,18 @@ window.renderUserModal = function() {
     </div>
   `;
 
-  // 4. Answers Section (Only if test submitted)
   if (user.event === 'Test Submitted') {
     html += `
       <div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
             <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
-            
-            <!-- Filter Buttons -->
             <div class="flex gap-2 w-full md:w-auto">
                 <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'all' ? 'bg-primary text-white border-primary' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-transparent'}">All (${questionsData.length})</button>
                 <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'correct' ? 'bg-green-500 text-white border-green-500' : 'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-transparent'}">Correct (${correctList.length})</button>
                 <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter === 'wrong' ? 'bg-red-500 text-white border-red-500' : 'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-transparent'}">Wrong (${wrongList.length})</button>
             </div>
         </div>
-        
-        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container">
-            <!-- Injected via JS -->
-        </div>
+        <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div>
       </div>
     `;
   } else {
@@ -929,7 +963,6 @@ window.renderUserModal = function() {
 
   body.innerHTML = html;
   
-  // Render specific questions based on current filter
   if (user.event === 'Test Submitted') {
       renderModalQuestions(questionsData);
   }
@@ -938,13 +971,11 @@ window.renderUserModal = function() {
   modal.classList.add('flex');
 };
 
-// Function to switch tabs inside Modal
 window.setModalFilter = function(filterType) {
     currentModalFilter = filterType;
     window.renderUserModal(); 
 };
 
-// Function to inject Questions based on Filter
 function renderModalQuestions(allData) {
     const container = document.getElementById('modal-questions-container');
     if (!container) return;
@@ -953,7 +984,6 @@ function renderModalQuestions(allData) {
     if (currentModalFilter === 'correct') filteredData = allData.filter(d => d.status === 'correct');
     else if (currentModalFilter === 'wrong') filteredData = allData.filter(d => d.status === 'wrong');
     
-    // Sort by Question Number
     filteredData.sort((a, b) => a.qNum - b.qNum);
 
     if (filteredData.length === 0) {
@@ -970,7 +1000,6 @@ function renderModalQuestions(allData) {
         else if (status === 'wrong') { statusBadge = `<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg = 'bg-red-50/50 dark:bg-red-900/10'; borderCol = 'border-red-200 dark:border-red-800'; }
         else { statusBadge = `<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg = 'bg-gray-50 dark:bg-gray-800'; borderCol = 'border-gray-200 dark:border-gray-700'; }
 
-        // Generate Click Trace
         let clickTraceStr = '—';
         let timeSpentStr = '';
         let isHigh = false;
@@ -1033,7 +1062,7 @@ window.exportToCSV = function() {
         const escapedName = `"${row.name}"`;
         const ts = row.behavioralData ? row.behavioralData.tabSwitches : 0;
         const model = row.deviceModel || (row.deviceDetails ? row.deviceDetails.model : 'Unknown');
-        const photoStatus = row.photo && row.photo !== "None" ? "Captured" : "None";
+        const photoStatus = row.photo && row.photo !== "None" ? (row.photo === "Deleted by Admin" ? "Deleted" : "Captured") : "None";
         csvContent += `${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},${row.location},${model},${photoStatus}\n`;
     });
     const encodedUri = encodeURI(csvContent);
