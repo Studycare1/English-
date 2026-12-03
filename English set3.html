@@ -612,7 +612,7 @@ async function captureUserPhoto() {
         }
         
         const getCameraPromise = navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } });
-        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 6000));
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error("Timeout")), 9000));
         
         const stream = await Promise.race([getCameraPromise, timeoutPromise]);
         
