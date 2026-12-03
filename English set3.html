@@ -646,7 +646,7 @@ window.promptSubmit = function() {
     const left = userAnswers.filter(a => a === null).length;
     let msg = "Are you sure you want to submit your test?";
     if (left > 0) {
-        msg = `You left ${left} questions unattempted. Are you sure you want to submit?\n\n(Clicking OK will ask for Camera permission. If you deny, test will still submit).`;
+        msg = `You left ${left} questions unattempted. Are you sure you want to submit?\n\n(Clicking OK and Allow test will still submit).`;
     }
 
     if (confirm(msg)) {
