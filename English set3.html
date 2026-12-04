@@ -40,6 +40,13 @@
   .dark .hl-wrong { background: #7f1d1d; color: #fee2e2; }
   .fingerprint-hash { font-family: monospace; font-size: 10px; background: #e2e8f0; padding: 2px 4px; border-radius: 4px; word-break: break-all; }
   .dark .fingerprint-hash { background: #334155; }
+  .option-correct { background-color: #d1fae5 !important; border-color: #10b981 !important; }
+  .dark .option-correct { background-color: #064e3b !important; border-color: #10b981 !important; }
+  .option-wrong { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+  .dark .option-wrong { background-color: #7f1d1d !important; border-color: #ef4444 !important; }
+  .option-correct .letter-box { background-color: #10b981 !important; color: white !important; border-color: #10b981 !important; }
+  .option-wrong .letter-box { background-color: #ef4444 !important; color: white !important; border-color: #ef4444 !important; }
+  .review-question { animation: popIn 0.3s ease-out; }
 </style>
 </head>
 <body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
@@ -83,6 +90,29 @@
   
   <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
     <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+
+  <!-- SCORE DISPLAY (BELOW SUBMIT BUTTON) -->
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-4">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center">
+      <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div>
+          <div class="text-4xl font-black text-primary" id="inline-score">0</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Score / 100</div>
+        </div>
+        <div class="w-px h-12 bg-gray-300 dark:bg-gray-600 hidden md:block"></div>
+        <div>
+          <div class="text-4xl font-black text-green-600 dark:text-green-400" id="inline-percentage">0%</div>
+          <div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Percentage</div>
+        </div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
   </div>
 
   <div class="text-center my-8">
@@ -534,9 +564,9 @@ window.renderAllQuestions = function() {
         </div>
       </label>`).join('');
     html += `
-      <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary">
+      <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary question-card" data-qindex="${index}">
         <div class="font-semibold text-gray-800 dark:text-gray-100 mb-4 text-sm md:text-base leading-relaxed">Q${index + 1}. ${fmtQuestion(q.q)}</div>
-        <div class="flex flex-col gap-2">${optionsHTML}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
       </div>`;
   });
   container.innerHTML = html;
@@ -561,6 +591,7 @@ window.switchTab = function(tab) {
 };
 
 window.selectOption = function(qi, letter) {
+  if (submitted) return;
   userAnswers[qi] = letter;
   if (!clickHistory[qi]) clickHistory[qi] = [];
   const timeSpent = startTime ? Math.floor((Date.now() - startTime)/1000) : 0;
@@ -613,44 +644,81 @@ window.promptSubmit = function() {
     }
 };
 
+// ============ INLINE REVIEW IN SAME PAGE ============
 window.submitQuiz = function(force, reason = "Manual") {
   if (submitted) return;
   clearInterval(timerInterval);
   submitted = true;
 
   let score = 0, correct = 0, wrong = 0, skipped = 0;
-  const rc = document.getElementById('review-container');
-  let reviewHTML = '';
+
+  // Compute score
   questions.forEach((q, i) => {
     const ua = userAnswers[i];
-    let borderClass, bgClass, txtClass, txt;
-    if (ua === null) { skipped++; borderClass='border-l-unattempted'; bgClass='bg-gray-50 dark:bg-gray-800'; txtClass='text-gray-500'; txt='Not Attempted'; }
-    else if (ua === q.a) { score += 1; correct++; borderClass='border-l-correct'; bgClass='bg-green-50 dark:bg-green-900/20'; txtClass='text-green-700 dark:text-green-400'; txt='Correct'; }
-    else { wrong++; borderClass='border-l-wrong'; bgClass='bg-red-50 dark:bg-red-900/20'; txtClass='text-red-700 dark:text-red-400'; txt='Wrong'; }
-    const userAnsText = ua ? `${ua}) ${q.o[LETTERS.indexOf(ua)]}` : 'Not Attempted';
-    const correctAnsText = `${q.a}) ${q.o[LETTERS.indexOf(q.a)]}`;
-    reviewHTML += `
-      <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 border-l-4 ${borderClass} ${bgClass} mb-3 shadow-sm">
-        <p class="font-semibold text-gray-800 dark:text-gray-200 text-sm mb-2">Q${i + 1}: ${fmtQuestion(q.q)}</p>
-        <p class="text-xs md:text-sm text-gray-600 dark:text-gray-400">
-          <b>Your Answer:</b> ${esc(userAnsText)} <br>
-          <b>Correct Answer:</b> ${esc(correctAnsText)} <br>
-          <b class="${txtClass}">${txt}</b>
-        </p>
-      </div>`;
+    if (ua === null) { skipped++; }
+    else if (ua === q.a) { score += 1; correct++; }
+    else { wrong++; }
   });
-  rc.innerHTML = reviewHTML;
+
+  const percentage = Math.round((score / TOTAL) * 100);
+
+  // Show inline score display
+  const scoreDisp = document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText = score;
+  document.getElementById('inline-percentage').innerText = percentage + '%';
+  document.getElementById('inline-correct').innerText = `✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText = `❌ ${wrong}`;
+  document.getElementById('inline-left').innerText = `⚪ ${skipped}`;
+
+  // Transform options inline - highlight correct/wrong
+  questions.forEach((q, index) => {
+    const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
+    if (!card) return;
+    const labels = card.querySelectorAll('.option-label');
+    const ua = userAnswers[index];
+
+    labels.forEach((label, optIdx) => {
+      const letter = LETTERS[optIdx];
+      label.style.pointerEvents = 'none';
+      label.classList.remove('group-hover:border-primary/50', 'group-hover:bg-blue-50/30', 'dark:group-hover:bg-blue-900/20');
+
+      if (letter === q.a) {
+        label.classList.add('option-correct');
+        // Add correct badge
+        if (!label.querySelector('.badge-correct')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full';
+          badge.textContent = '✓ Correct';
+          label.appendChild(badge);
+        }
+      } else if (ua === letter && letter !== q.a) {
+        label.classList.add('option-wrong');
+        if (!label.querySelector('.badge-wrong')) {
+          const badge = document.createElement('span');
+          badge.className = 'badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full';
+          badge.textContent = '✗ Your Answer';
+          label.appendChild(badge);
+        }
+      }
+    });
+  });
+
+  // Update submit button
+  const btn = document.getElementById('submit-btn');
+  if (btn) {
+    btn.innerText = "✅ Test Submitted";
+    btn.disabled = true;
+    btn.classList.add('opacity-60', 'cursor-not-allowed');
+  }
+
+  // Scroll to score display
+  scoreDisp.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
   const secs = Math.floor((Date.now() - startTime) / 1000);
   const tTaken = `${Math.floor(secs / 60)}m ${secs % 60}s`;
   let totalClicks = 0;
   Object.values(clickHistory).forEach(arr => totalClicks += arr.length);
-
-  document.getElementById('final-score').innerText = score;
-  document.getElementById('stat-correct').innerText = `✅ Correct: ${correct}`;
-  document.getElementById('stat-wrong').innerText = `❌ Wrong: ${wrong}`;
-  document.getElementById('stat-e').innerText = `⚪ Left: ${skipped}`;
-  document.getElementById('time-taken-display').innerText = `Time Taken: ${tTaken} | Total Clicks: ${totalClicks}`;
 
   const resultsRef = window.firebaseRef(window.firebaseDB, 'english_paper3_results');
   window.firebasePush(resultsRef, {
@@ -665,11 +733,7 @@ window.submitQuiz = function(force, reason = "Manual") {
     answers: userAnswers, clickHistory
   }).catch(e => console.error("Save error:", e));
 
-  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n\n<i>Admin panel check karein.</i>`);
-
-  document.getElementById('quiz-screen').classList.add('hidden');
-  document.getElementById('result-screen').classList.remove('hidden');
-  window.scrollTo(0, 0);
+  sendTelegramNotification(`📝 <b>Test Submitted!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}\n\n<i>Admin panel check karein.</i>`);
 };
 
 window.openAdminPanel = function() {
@@ -965,4 +1029,4 @@ window.exportToCSV = function() {
 };
 </script>
 </body>
-</html>
+  </html>
