@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - English XII Model Paper 4 (MCQ)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444' } } }
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .dark body { background: linear-gradient(135deg,#0f172a 0%,#1e293b 100%); }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .dark .glass { background: rgba(30,41,59,.85); border:1px solid rgba(255,255,255,.1); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; }
+  .dark .option-radio:checked + .option-label { background:#0c4a6e; border-color:#0ea5e9; }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .dark .option-correct { background-color:#064e3b !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .dark .option-wrong { background-color:#7f1d1d !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+</style>
+</head>
+<body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
+
+<!-- Header -->
+<div class="text-center pt-6 pb-2 relative">
+  <button onclick="toggleDarkMode()" class="absolute right-4 top-6 text-2xl hover:scale-110 transition-transform">🌓</button>
+  <h1 class="text-3xl md:text-4xl font-bold text-primary drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700 dark:text-gray-300">English : XII Model Paper 4</p>
+</div>
+
+<!-- START -->
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-xl mb-6 border border-blue-200 dark:border-blue-800">
+    <h4 class="text-blue-700 dark:text-blue-400 font-bold mb-2">📝 Instructions</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700 dark:text-gray-300">
+      <li>Total MCQs: <b>100</b></li>
+      <li>Time: <b>50 Minutes</b></li>
+      <li>No negative marking.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Model Paper 4 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-red-500 font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">50:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-4">
+    <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center">
+      <h3 class="text-lg font-bold mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div class="w-px h-12 bg-gray-300 dark:bg-gray-600 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-green-600 bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-red-500 bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-gray-500 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+  <div class="text-center my-8">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+</div>
+
+<script>
+const LETTERS = ['A','B','C','D'];
+
+const questions = [
+  {q:"In winter people burn a lot of oil. (Change into passive voice)", o:["Oil is burned in winter by people.","People burn oil in winters a lot.","Oil is being burned in winter by people.","A lot of oil is burnt by people in winter."], a:"D"},
+  {q:"A very old friend helped me. (Change into passive voice)", o:["I was helped by a very old friend.","My friend helped me.","My old friend helped me.","My friend who was old helped me."], a:"A"},
+  {q:"The synonym of 'Gain'—", o:["loss","profit","help","poor"], a:"B"},
+  {q:"I said to my teacher, \"Good morning, madam.\" (Choose the correct indirect narration)", o:["I told my teacher to good morning.","I respectfully wished my teacher good morning.","I wished that my teacher have good morning.","I bid good morning to my teacher."], a:"B"},
+  {q:"Rashi said, \"My mother is my best friend.\" (Choose the correct indirect narration)", o:["Rashi said that my mother is my best friend.","Rashi said that my mother was my best friend.","Rashi said that her mother was her best friend.","Rashi thinks her mother to be best."], a:"C"},
+  {q:"Choose the Correct Sentence.", o:["America is ready to give us further help.","America is ready for give farther help.","America is ready to take farther help.","America will ready to give us farther help."], a:"A"},
+  {q:"Choose the Correct Sentence.", o:["I will going there tomorrow.","I has going there tomorrow.","I had going there tomorrow.","I will be going there tomorrow."], a:"D"},
+  {q:"'A sacred cow' means—", o:["a person never to be criticised","a saintly person","a very religious person","a helpful person"], a:"A"},
+  {q:"Choose the correctly spelt word.", o:["Governor","Govirnor","Givernor","Geever"], a:"A"},
+  {q:"'Matter written by hand' called", o:["Manuscripts","Sculpture","Inscription","Monument"], a:"A"},
+  {q:"Choose the incorrect sentence—", o:["He is seeking employment.","We hear radio employment.","She plays in the evening.","He have invited me to dinner."], a:"D"},
+  {q:"I ...... my application yesterday. (Choose the best verb form)", o:["written","has written","wrote","will write"], a:"C"},
+  {q:"His honesty and faithfulness ...... unquestionable. (Choose the best auxiliary verb)", o:["is","has","are","have"], a:"A"},
+  {q:"Choose the correctly spelt word—", o:["Exhebition","Exibition","Exhibition","Exabition"], a:"C"},
+  {q:"Choose the correctly spelt word—", o:["Futher","Ferther","Further","Fruther"], a:"C"},
+  {q:"You must start now. You will miss the bus. (Choose the correct combination of sentence)", o:["Unless you start now, you will miss the bus.","Will you start now, you will miss the bus.","Till you start now, you will miss the bus.","Until you start now, you will miss the bus."], a:"A"},
+  {q:"Success depends ...... hard labour. (Choose the correct preposition)", o:["by","of","in","on"], a:"D"},
+  {q:"Pravin rode straight ...... the arena. (Choose the correct preposition)", o:["into","in","with","at"], a:"A"},
+  {q:"Neeraj wrote this letter yesterday. (Choose the correct passive voice)", o:["Yesterday was written letter by Neeraj","This letter is written by Neeraj yesterday","This letter was written by Neeraj yesterday","This letter was wrote by Neeraj yesterday"], a:"C"},
+  {q:"Of all the students in the class, Ram is surely—", o:["the more intelligent","the most intelligent","the intelligent more","more the intelligent"], a:"B"},
+  {q:"Choose the incorrect sentence—", o:["Holi falls in March","Do you like cricket?","He speaks English","We saw dears in the zoo"], a:"D"},
+  {q:"He is happy of being here. (Choose the correct antonym of the underlined word 'happy')", o:["First","Sad","Jolly","Excited"], a:"B"},
+  {q:"I wish I ...... a minister. (Choose the best auxiliary verb)", o:["was","had","have","were"], a:"D"},
+  {q:"Why ........... you come to the party yesterday? (Choose the best option)", o:["haven't","didn't","shouldn't","wouldn't"], a:"B"},
+  {q:"He said, \"Where is my bicycle?\" (Choose the correct indirect speech)", o:["He says where is his bicycle","He asked where his bicycle was","He will ask where is my bicycle","He may ask where is my bicycle"], a:"B"},
+  {q:"Such conduct deserves reprimand. (Choose the correct meaning of the underlined word)", o:["praise","rebuke","reprisal","reward"], a:"B"},
+  {q:"Choose the correct synonym of 'Fragrance'—", o:["Taste","Aroma","Sight","Touch"], a:"B"},
+  {q:"Holi is ...... important festival. (Choose the best option)", o:["a","an","the","No Article"], a:"B"},
+  {q:"John or Mary ........... gone to Kolkata. (Choose the best auxiliary verb)", o:["is","has","have","were"], a:"B"},
+  {q:"Give one word substitution for— 'A person who presents a radio/television programme'", o:["Astronaut","Anthropologist","Anchor","Archer"], a:"C"},
+  {q:"I ...... be happy to meet you. (Choose the correct option)", o:["can","need","must","have"], a:"C"},
+  {q:"He ..... very politely with me. (Choose the correct option)", o:["dealing","deal","dealt","to deal"], a:"C"},
+  {q:"Sohan's mango is the ...... of all. (Choose the correct option)", o:["sweet","very sweet","sweetest","much sweet"], a:"C"},
+  {q:"We met a lot of people ..... our holidays. (Choose the correct option)", o:["on","at","by","during"], a:"D"},
+  {q:"The baby is still crying, ..... ? (Choose the correct Question tag)", o:["not is he","is he not","isn't he","wasn't he"], a:"C"},
+  {q:"Choose the correct sentence.", o:["They all love each other.","They all love one another.","They all love either.","They all love oneself."], a:"B"},
+  {q:"Choose the correct sentence.", o:["They hurt theirself.","They hurt themself.","They hurt themselves.","None of these"], a:"C"},
+  {q:"The antonym of 'Alive'—", o:["Walk","River","God","Dead"], a:"D"},
+  {q:"The shopkeeper deals ...... Nepalese goods. (Choose the correct preposition)", o:["in","over","besides","from"], a:"A"},
+  {q:"Mohan deals fairly ...... his friend. (Choose the correct preposition)", o:["with","into","in","over"], a:"A"},
+  {q:"Your answer is ...... the point. (Choose the correct preposition)", o:["besides","over","by","since"], a:"A"},
+  {q:"They waited her for ...... hour. (Choose the correct option)", o:["a","an","the","No Article"], a:"B"},
+  {q:"...... moon is shining in ...... sky. (Choose the correct option)", o:["A, the","An, the","The, the","No Article"], a:"C"},
+  {q:"...... you brush your teeth every morning. (Choose the correct option)", o:["Are","Have","Do","Was"], a:"C"},
+  {q:"They ....... talking at the top of their voice and disturbed us. (Choose the correct option)", o:["are","had","do","were"], a:"D"},
+  {q:"He has been absent ...... Monday. (Choose the correct preposition)", o:["since","for","from","by"], a:"A"},
+  {q:"I always ...... the car twice a week. (Choose the best verb form)", o:["washes","wash","washing","washed"], a:"B"},
+  {q:"Did you remember ...... the letter? (Choose the best verb form)", o:["post","posting","to post","to posting"], a:"C"},
+  {q:"He is ...... postman. (Choose the best article)", o:["a","an","the","No Article"], a:"A"},
+  {q:"Bring me ...... of water. (Choose the best verb form)", o:["some glass","a glass","a piece of glass","an glass"], a:"B"},
+  {q:"Wasted time ...... returns. (Choose the best verb form)", o:["never","forever","always","must not"], a:"A"},
+  {q:"Patna is situated ...... the bank of the Ganga. (Choose the correct preposition)", o:["at","on","of","to"], a:"B"},
+  {q:"The house was painted by Tom. (Choose the best active voice)", o:["Tom was painting the house.","Tom is painting the house.","Tom paints the house.","Tom painted the house."], a:"D"},
+  {q:"She was killed in ...... accident. (Choose the correct option)", o:["a","an","the","No Article"], a:"B"},
+  {q:"He never despaired ...... success. (Choose the correct preposition)", o:["of","over","into","in"], a:"A"},
+  {q:"She learns English. She learns Hindi. (Choose the correct option of combination)", o:["She learns English as well as Hindi.","She learns English and Hindi.","She learns both subjects.","None of these"], a:"A"},
+  {q:"This book is easier. That book is easy. (Choose the correct option of combination)", o:["This book is easier than that book.","This book is easier from that book.","This book is easier of that book.","None of these"], a:"A"},
+  {q:"Gandhiji ...... advise Nehru and Patel. (Choose the best auxiliary verb)", o:["ought to","would","used to","could"], a:"C"},
+  {q:"His eyes sight is weak. He ...... to wear glasses. (Choose the best auxiliary verb)", o:["had","does","has","was"], a:"B"},
+  {q:"You ...... to work in this branch. It is an order from the head office. (Choose the best option)", o:["are","had","do","did"], a:"A"},
+  {q:"The 18th century is known as the—", o:["Cavalier Age","Jacobean Age","Augustan Age","Romantic Age"], a:"C"},
+  {q:"Oliver Goldsmith emphasized on the purity of—", o:["city life","village life","town life","domestic life"], a:"B"},
+  {q:"When is censorship imposed in press on a country like Britain?", o:["During flood","During emergency","During election","During disasters"], a:"B"},
+  {q:"Nanukaka was coming to Delhi—", o:["to visit the Red Fort","to see some minister","to participate a conference","to spend the summer"], a:"B"},
+  {q:"Who 'run scolding for their food' in 'Now the Leaves are Falling Fast'?", o:["Trolls","Lions","Animals","Birds"], a:"A"},
+  {q:"\"Some of the immediate and brilliant results of modern inventions are too maddening to resist.\" is from—", o:["Bharat is My Home","A Pinch of Snuff","Indian Civilization and Culture","Ideas That Have Helped Mankind"], a:"C"},
+  {q:"The texts of which period are difficult to read and understand?", o:["Middle English","Old English","Modern English","Post-modern English"], a:"B"},
+  {q:"...... works include 'Leaves of Grass' and 'Drum Taps'.", o:["Walt Whitman's","D.H. Lawrence's","Walter de la Mare's","T.S. Eliot's"], a:"A"},
+  {q:"The soldier in the poem 'The Soldier' is—", o:["French","English","German","Spanish"], a:"B"},
+  {q:"'He lifted his head from his drinking' is from—", o:["Snake","Song of Myself","Ode to Autumn","An Epitaph"], a:"A"},
+  {q:"Who sits carelessly on the granary floor in 'Ode to Autumn'?", o:["Old man","Children","Young men","Who ever"], a:"D"},
+  {q:"India was a part of the background of—", o:["the doctor's life","the wife's life","the Kashmiri man's life","Pearl S. Buck's life"], a:"D"},
+  {q:"When we speak of 'the freedom of the press', we usually mean freedom in a ...... sense.", o:["broad","legal","technical","social"], a:"C"},
+  {q:"'However, rare—rare it be; And when I crumble ......' is taken from—", o:["Fire-Hymn","Ode to Autumn","Snake","An Epitaph"], a:"D"},
+  {q:"According to Bertrand Russell ...... die in large numbers in winter.", o:["Human beings","Plants","Animals","Birds"], a:"D"},
+  {q:"The tendency of Indian civilization is to elevate—", o:["immorality","partiality","moral being","dishonesty"], a:"C"},
+  {q:"Indian civilization is—", o:["godless","based on a belief in God","based on partiality","based on matter"], a:"B"},
+  {q:"Dr. Zakir Hussain died in—", o:["1959","1969","1979","1989"], a:"B"},
+  {q:"Nanukaka was installed in—", o:["the guest room","the drawing room","author's bedroom","the verandah"], a:"C"},
+  {q:"Who has written the story, 'The Artist'?", o:["P. S. Buck","M. Gandhi","S. Naoya","None of these"], a:"C"},
+  {q:"Shiga Naoya was born in—", o:["1873","1853","1883","1893"], a:"C"},
+  {q:"The news in the newspaper is generally—", o:["to the point","somewhat changed","completely changed","None of these"], a:"B"},
+  {q:"Decent journalists and responsible editors are not pleased with present affairs—", o:["true","not true","cannot be said","None of these"], a:"A"},
+  {q:"Buck's family doctor was the—", o:["English","Indian","American","Chinese"], a:"B"},
+  {q:"Gandhi's hold was upon—", o:["intellectuals","peasants","both","None of these"], a:"C"},
+  {q:"'Sweetest Love, I Do Not Goe' is ......", o:["a sonnet","an ode","a lyric","a ballad"], a:"C"},
+  {q:"'Sweetest Love, I Do Not Goe' has been addressed to ......", o:["Donne's sister","Donne's mother","Donne's friend","Donne's wife"], a:"D"},
+  {q:"Auden won the Pulitzer Prize in ......", o:["1947","1948","1949","1950"], a:"B"},
+  {q:"Auden was ......", o:["a poet","a verse dramatist","a critic","All of these"], a:"D"},
+  {q:"The term 'crumble' used in the poem, 'An Epitaph' means to ......", o:["die","live","suffer","None of these"], a:"A"},
+  {q:"The tone of the poem, 'An Epitaph' is ......", o:["happy","melancholy","romantic","None of these"], a:"B"},
+  {q:"Who has composed the poem, 'Fire-Hymn'?", o:["K.N. Daruwalla","Kamala Das","J. Mahapatra","None of these"], a:"A"},
+  {q:"K.N. Daruwalla received Sahitya Academy Award in......", o:["1983","1984","1985","1986"], a:"B"},
+  {q:"Who has composed the poem, 'My Grandmother's House'?", o:["Kamala Das","A.K. Ramanujan","Sarojini Naidu","None of these"], a:"A"},
+  {q:"Who is the speaker in 'My Grandmother's House'?", o:["Toru Dutta","Kamala Das","S.K. Kumar","None of these"], a:"B"},
+  {q:"...... was a dominant influence on Middle English.", o:["Latin","Sanskrit","Scandinavian","Greek"], a:"A"},
+  {q:"One who writes a drama is called ......", o:["Essayist","Novelist","Comedian","Playwright"], a:"D"},
+  {q:"Walter de la Mare belonged to the ...... century.", o:["19th","20th","18th","17th"], a:"B"},
+  {q:"Lomov asked for ..... hand in marriage.", o:["Matalia's","Satalia's","Natalia's","Retalia's"], a:"C"},
+  {q:"Buck had visited India ......", o:["to see the Taj Mahal","to see the Jama Masjid","to meet Gandhiji","to see and listen to two groups of Indian people"], a:"D"}
+];
+
+const TOTAL = questions.length;
+const LETTERS_MAP = ['A','B','C','D'];
+let userName = "", userAnswers = new Array(TOTAL).fill(null);
+let timeLeft = 50*60, timerInterval = null, submitted = false;
+
+if (localStorage.getItem('theme')==='dark') document.documentElement.classList.add('dark');
+window.toggleDarkMode = function(){
+  document.documentElement.classList.toggle('dark');
+  localStorage.setItem('theme', document.documentElement.classList.contains('dark')?'dark':'light');
+};
+
+window.startQuiz = function(){
+  userName = document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  renderAllQuestions();
+  updateProgress();
+  startTimer();
+};
+
+function renderAllQuestions(){
+  const container = document.getElementById('all-questions-container');
+  let html = '';
+  questions.forEach((q, index) => {
+    let optionsHTML = q.o.map((opt, i) => `
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS_MAP[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS_MAP[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm transition-all group-hover:border-primary/50">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm font-bold text-gray-600 dark:text-gray-300 mr-3 transition-colors">${LETTERS_MAP[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-snug">${opt}</span>
+        </div>
+      </label>`).join('');
+    html += `
+      <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 dark:text-gray-100 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${q.q}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML = html;
+}
+
+window.selectOption = function(qi, letter){
+  if(submitted) return;
+  userAnswers[qi] = letter;
+  updateProgress();
+};
+
+function updateProgress(){
+  document.getElementById('progress').innerText = `(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`;
+}
+
+function startTimer(){
+  const display = document.getElementById('timer-display');
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if(timeLeft <= 0){ clearInterval(timerInterval); alert("Time up! Test submitted."); submitQuiz(); return; }
+    timeLeft--;
+    const m = Math.floor(timeLeft/60), s = timeLeft%60;
+    display.innerText = `${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  }, 1000);
+}
+
+window.promptSubmit = function(){
+  if(submitted) return;
+  const left = userAnswers.filter(a=>a===null).length;
+  let msg = "Are you sure you want to submit your test?";
+  if(left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) submitQuiz();
+};
+
+function submitQuiz(){
+  if(submitted) return;
+  clearInterval(timerInterval);
+  submitted = true;
+  let score = 0, correct = 0, wrong = 0, skipped = 0;
+  questions.forEach((q, i) => {
+    const ua = userAnswers[i];
+    if(ua === null) skipped++;
+    else if(ua === q.a){ score++; correct++; }
+    else wrong++;
+  });
+  const percentage = Math.round((score/TOTAL)*100);
+  const scoreDisp = document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText = score;
+  document.getElementById('inline-percentage').innerText = percentage + '%';
+  document.getElementById('inline-correct').innerText = `✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText = `❌ ${wrong}`;
+  document.getElementById('inline-left').innerText = `⚪ ${skipped}`;
+
+  questions.forEach((q, index) => {
+    const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
+    if(!card) return;
+    const labels = card.querySelectorAll('.option-label');
+    const ua = userAnswers[index];
+    labels.forEach((label, optIdx) => {
+      const letter = LETTERS_MAP[optIdx];
+      label.style.pointerEvents = 'none';
+      if(letter === q.a){
+        label.classList.add('option-correct');
+        if(!label.querySelector('.badge-correct')){
+          const b = document.createElement('span');
+          b.className = 'badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full';
+          b.textContent = '✓ Correct';
+          label.appendChild(b);
+        }
+      } else if(ua === letter && letter !== q.a){
+        label.classList.add('option-wrong');
+        if(!label.querySelector('.badge-wrong')){
+          const b = document.createElement('span');
+          b.className = 'badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full';
+          b.textContent = '✗ Your Answer';
+          label.appendChild(b);
+        }
+      }
+    });
+  });
+
+  const btn = document.getElementById('submit-btn');
+  if(btn){ btn.innerText = "✅ Test Submitted"; btn.disabled = true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  scoreDisp.scrollIntoView({behavior:'smooth', block:'center'});
+}
+</script>
+</body>
+</html>
