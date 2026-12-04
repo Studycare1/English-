@@ -3,31 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Studycare - English XII Model Paper 4 (MCQ)</title>
+<title>Studycare - English XII Model Paper 4 (Forensic)</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
   tailwind.config = {
     darkMode: 'class',
-    theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444' } } }
+    theme: { extend: {
+      fontFamily: { sans: ['Poppins', 'sans-serif'] },
+      colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' }
+    }}
   }
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  body { background: linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
-  .dark body { background: linear-gradient(135deg,#0f172a 0%,#1e293b 100%); }
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .dark body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.3), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.2), transparent 40%), linear-gradient(135deg,#0f172a 0%,#1e293b 100%); }
   .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
   .dark .glass { background: rgba(30,41,59,.85); border:1px solid rgba(255,255,255,.1); }
   .option-radio { display:none; }
-  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
   .dark .option-radio:checked + .option-label { background:#0c4a6e; border-color:#0ea5e9; }
   .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .dark .hl-correct { background:#064e3b; color:#d1fae5; }
+  .dark .hl-wrong { background:#7f1d1d; color:#fee2e2; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .dark .fingerprint-hash { background:#334155; }
   .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
   .dark .option-correct { background-color:#064e3b !important; border-color:#10b981 !important; }
   .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
   .dark .option-wrong { background-color:#7f1d1d !important; border-color:#ef4444 !important; }
-  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; }
-  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; }
-  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  .review-question { animation: popIn .3s ease-out; }
 </style>
 </head>
 <body class="text-gray-800 dark:text-gray-200 pb-20 font-sans antialiased transition-colors duration-300">
@@ -35,21 +46,21 @@
 <!-- Header -->
 <div class="text-center pt-6 pb-2 relative">
   <button onclick="toggleDarkMode()" class="absolute right-4 top-6 text-2xl hover:scale-110 transition-transform">🌓</button>
-  <h1 class="text-3xl md:text-4xl font-bold text-primary drop-shadow-md">Studycare</h1>
-  <p class="text-lg font-semibold text-gray-700 dark:text-gray-300">English : XII Model Paper 4</p>
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700 dark:text-gray-300">English : XII (Model Paper 4 - Set 4)</p>
 </div>
 
 <!-- START -->
 <div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
   <div class="bg-blue-50 dark:bg-blue-900/30 p-4 rounded-xl mb-6 border border-blue-200 dark:border-blue-800">
-    <h4 class="text-blue-700 dark:text-blue-400 font-bold mb-2">📝 Instructions</h4>
+    <h4 class="text-blue-700 dark:text-blue-400 font-bold mb-2">📝 Instructions for Candidates:</h4>
     <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700 dark:text-gray-300">
-      <li>Total MCQs: <b>100</b></li>
-      <li>Time: <b>50 Minutes</b></li>
-      <li>No negative marking.</li>
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 50 Minutes</b></li>
+      <li>Section-B: Descriptive (Essay, Letters, Explanations, etc.)</li>
+      <li>No negative marking for wrong answers.</li>
     </ul>
   </div>
-  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 text-lg" placeholder="Enter Your Name">
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 dark:bg-gray-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
   <div class="text-center">
     <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
   </div>
@@ -59,32 +70,100 @@
 <div id="quiz-screen" class="hidden">
   <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
     <h3 class="text-sm md:text-lg font-semibold">Model Paper 4 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
-    <div class="bg-white text-red-500 font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">50:00</div>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">50:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
   </div>
   <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+
   <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-4">
     <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center">
-      <h3 class="text-lg font-bold mb-2">📊 Your Result</h3>
+      <h3 class="text-lg font-bold text-gray-800 dark:text-gray-200 mb-2">📊 Your Result</h3>
       <div class="flex justify-center flex-wrap gap-6 items-center">
-        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Score / 100</div></div>
         <div class="w-px h-12 bg-gray-300 dark:bg-gray-600 hidden md:block"></div>
-        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+        <div><div class="text-4xl font-black text-green-600 dark:text-green-400" id="inline-percentage">0%</div><div class="text-xs text-gray-500 dark:text-gray-400 font-semibold">Percentage</div></div>
       </div>
       <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
-        <span class="text-green-600 bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
-        <span class="text-red-500 bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
-        <span class="text-gray-500 bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+        <span class="text-correct bg-green-50 dark:bg-green-900/30 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 dark:bg-red-900/30 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 dark:bg-gray-700 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
       </div>
     </div>
   </div>
+
   <div class="text-center my-8">
     <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
   </div>
 </div>
 
-<script>
+<!-- ADMIN -->
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg dark:bg-gray-800 dark:border-gray-600 outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white dark:bg-gray-800">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white">
+        <tr>
+          <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+          <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+        </tr>
+      </thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200 dark:divide-gray-700"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+// ⚠️ YAHAN APNA FIREBASE CONFIG DAALEIN (set3 wala hi use kar sakte hain)
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+// ⚠️ TELEGRAM (optional) — apna token/chat id daalein
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
+
 const LETTERS = ['A','B','C','D'];
 
+// ================== MODEL PAPER 4 — 100 MCQs ==================
 const questions = [
   {q:"In winter people burn a lot of oil. (Change into passive voice)", o:["Oil is burned in winter by people.","People burn oil in winters a lot.","Oil is being burned in winter by people.","A lot of oil is burnt by people in winter."], a:"D"},
   {q:"A very old friend helped me. (Change into passive voice)", o:["I was helped by a very old friend.","My friend helped me.","My old friend helped me.","My friend who was old helped me."], a:"A"},
@@ -144,7 +223,7 @@ const questions = [
   {q:"She learns English. She learns Hindi. (Choose the correct option of combination)", o:["She learns English as well as Hindi.","She learns English and Hindi.","She learns both subjects.","None of these"], a:"A"},
   {q:"This book is easier. That book is easy. (Choose the correct option of combination)", o:["This book is easier than that book.","This book is easier from that book.","This book is easier of that book.","None of these"], a:"A"},
   {q:"Gandhiji ...... advise Nehru and Patel. (Choose the best auxiliary verb)", o:["ought to","would","used to","could"], a:"C"},
-  {q:"His eyes sight is weak. He ...... to wear glasses. (Choose the best auxiliary verb)", o:["had","does","has","was"], a:"B"},
+  {q:"His eyesight is weak. He ...... to wear glasses. (Choose the best auxiliary verb)", o:["had","does","has","was"], a:"B"},
   {q:"You ...... to work in this branch. It is an order from the head office. (Choose the best option)", o:["are","had","do","did"], a:"A"},
   {q:"The 18th century is known as the—", o:["Cavalier Age","Jacobean Age","Augustan Age","Romantic Age"], a:"C"},
   {q:"Oliver Goldsmith emphasized on the purity of—", o:["city life","village life","town life","domestic life"], a:"B"},
@@ -188,129 +267,335 @@ const questions = [
   {q:"Buck had visited India ......", o:["to see the Taj Mahal","to see the Jama Masjid","to meet Gandhiji","to see and listen to two groups of Indian people"], a:"D"}
 ];
 
+// ================== SECTION-B DESCRIPTIVE ==================
+const descriptiveQuestions = [
+  {q:`Q1. Write an essay in about 150-200 words on any one: (A) The Bihar of My Dreams (B) The Aim of My Life (C) Work is Worship (D) Women Education (E) Deepawali`,
+   a:`<b>Model Answer (A) The Bihar of My Dreams:</b><br>The Bihar of my dreams, every man will have a high moral sense and a deep love for the state. Our state is backward in the field of science and industry. I want Bihar to be a leading state in new technology so that our industries should grow fast. We should produce everything we need. The Bihar of my dream where every man will get a job of his choice. Education will get its due importance. Students will be devoted to their studies, politicians will not be allowed to misuse students.<br><br>Today we find a big gap between rich and poor. There is corruption in all walks of life. The Bihar of my dream will have social justice. The gap between the rich and the poor will be narrowed down. Everybody will get equal opportunity to be his best self. There will be no shortage of anything. There will be discipline, peace and progress all around. Nationalism will overcome the feelings of casteism and regionalism. There will be an atmosphere of equality, brotherhood and freedom all over the state. There will be 'Ram Rajya' in true sense of the term. May God fulfill my dream.`},
+  {q:`Q2. Explain any one of the following: (A) Nature without check with original energy. (B) A pulse in the eternal mind. (C) A certain degree of physical harmony and comfort is necessary but above a certain level, it becomes a hindrance instead of help. (D) I harbor for good or bad, I permit to speak at every hazard, Nature without check with original energy.`,
+   a:`<b>Model Answer (A):</b> This line is taken from the poem "Song of Myself" by Walt Whitman. The poet wants to convey that he is a part of nature and wants to live freely, without any boundaries or restrictions. He believes in the raw, unchecked energy of nature, which is pure and original. He wants to embrace this natural energy to fully experience life and connect with his inner self.`},
+  {q:`Q3. Explain any one of the following: (A) The life of the Negro is still sadly crippled by the manacles of segregation and the chains of discrimination. (B) Hoping to cease not till death. (C) "You're an idiot!" he shouted. "There is absolutely no future for a boy like you." (D) "What! That means he will be here for weeks! Ministers don't see people for weeks ...... months! My God!"`,
+   a:`<b>Model Answer (A):</b> This line is taken from Martin Luther King Jr.'s speech "I Have a Dream". The author means that despite the Emancipation Proclamation, the African American community (Negroes) is still not truly free. They are restricted by segregation laws and discrimination, which act like physical shackles (manacles) and chains, preventing them from living a dignified and equal life in American society.`},
+  {q:`Q4. Write a letter to your father describing him the hostel of your school. OR Write an application to the Headmaster of your school for help from the poor Boy's Fund.`,
+   a:`<b>Model Answer (Application):</b><br>To,<br>The Headmaster,<br>[School Name],<br>[City Name].<br>Date: [Date]<br><br>Subject: Application for financial help from the Poor Boy's Fund.<br><br>Sir,<br>Most respectfully, I beg to state that I am a student of Class XII of your school. I belong to a very poor family. My father is a daily wage laborer and his monthly income is very meager. It has become extremely difficult for him to pay my school fees and buy books.<br><br>I am a bright student and have always secured first division. I request you to kindly grant me financial assistance from the Poor Boy's Fund so that I can continue my studies.<br><br>I shall be highly obliged for your kind consideration.<br><br>Yours obediently,<br>[Your Name]<br>Roll No: [Roll No]`},
+  {q:`Q5. Answer in about 40-50 words, any five of the following: (A) What is parallelism? (B) What are the 'trials and tribulations' the author talks about? (C) Did language play a role in human development? (D) Why did Seibei wander about the town? (E) Why did Benjy want to marry Florence? (F) What is the belief prevailing in Sicily about a snake? (G) How did the snake drink water? (H) Make a list of crimes Macavity is capable of. (I) What does the poet mean when he says, 'And when I crumble'. (J) Name any three Indians writing verse in English and also name at least poem written by each of them.`,
+   a:`<b>Answers:</b><br><br><b>(A)</b> Parallelism is the use of successive verbal constructions in poetry or prose which correspond in grammatical structure, sound, meter, meaning, etc. It creates a rhythm and balance in the text.<br><br><b>(B)</b> The 'trials and tribulations' refer to the hardships and difficulties faced by the author or the characters in the story. It includes the struggles of everyday life and overcoming obstacles.<br><br><b>(C)</b> Yes, language played a crucial role in human development by enabling early humans to share knowledge, coordinate hunting, pass down traditions, and develop complex societies and cultures.<br><br><b>(D)</b> Seibei wandered about the town looking for peculiar and unique gourds. He was passionate about collecting gourds and spent his time searching for them in various places.`},
+  {q:`Q6. Answer any three of the following about 100-200 words: (A) Write the summary of any one (i) Song of Myself (ii) Now the leaves are falling fast (iii) Fire-hymn (B) Write the summary of any one (i) A marriage proposal (ii) Indian civilization and culture (iii) India through a Traveller's Eyes`,
+   a:`<b>Model Answer (A) (iii) Fire-Hymn by Keki N. Daruwala:</b><br>The poem "Fire-Hymn" by Keki N. Daruwala is a poignant reflection on the Parsi funeral rites, particularly the exposure of the dead to vultures in the Towers of Silence. The poet describes the scene at a ghat in Surat where a dead body is being cremated in an electric crematorium, which he calls a "sin." He feels guilty because as a Parsi, he is supposed to follow the tradition of leaving the dead for the vultures, but due to the extinction of vultures in India, he has to resort to cremation. He asks the fire to forgive him for breaking the tradition. Later, he takes a vow to save the vultures, symbolizing a return to traditional roots and ecological balance.`},
+  {q:`Q6. (D) Match the names given in Column-A with appropriate titles from Column-B— Column-A: (i) Julius Caesar (ii) Arms and the Man (iii) Old Man and The Sea. Column-B: (a) Ernest Hemingway (b) William Shakespeare (c) G.B. Shaw`,
+   a:`<b>Ans:</b><br>(i) Julius Caesar — (b) William Shakespeare<br>(ii) Arms and the Man — (c) G.B. Shaw<br>(iii) Old Man and The Sea — (a) Ernest Hemingway`},
+  {q:`Q6. (E) Translate any five of the following— (i) पहाड़ियों पर बारिश थी। (ii) मैंने कल एक सपना देखा। (iii) नदियों को प्रदूषित नहीं करना चाहिए। (iv) पटना एक पुराना शहर है। (v) क्या तुम चित्रकारी जानते हो? (vi) तुम्हें आराम करना चाहिए। (vii) कल किसने किसको देखा? (viii) मैं चाय पी रहा हूँ।`,
+   a:`<b>Ans:</b><br>(i) It rained on the hills.<br>(ii) I dreamt a dream yesterday.<br>(iii) The rivers should not be polluted.<br>(iv) Patna is an old city.<br>(v) Do you know painting?<br>(vi) You should take rest.<br>(vii) Who saw whom yesterday?<br>(viii) I am drinking tea.`},
+  {q:`Q7. Read the extract carefully and answer the following questions— Ashoka was one of the greatest emperors of the world. He was the king of Magadha. He fought a number of battles and got numerous victories. Once he attacked Kalinga. Thousands of innocent people were killed. A lot of human blood was shed. The horrible sights of blood and violence pricked the conscience of Ashoka. He bade a good-bye to war and battles. He adopted Buddhism. He sent his sons and daughter to different countries to spread Buddhism. Questions: (i) Who was Ashoka? (ii) In which battle were killed thousands of people? (iii) Why did Ashoka adopt Buddhism? What changed his heart? (iv) Who was sent by Ashoka to spread Buddhism?`,
+   a:`<b>Ans:</b><br>(i) Ashoka was the king of Magadha and one of the greatest emperors of the world.<br>(ii) In the battle of Kalinga, thousands of innocent people were killed.<br>(iii) The horrible sights of blood and violence in the Kalinga war pricked his conscience, which changed his heart. He realized the futility of war and adopted Buddhism.<br>(iv) Ashoka sent his sons and daughter to different countries to spread Buddhism.`}
+];
+
 const TOTAL = questions.length;
-const LETTERS_MAP = ['A','B','C','D'];
-let userName = "", userAnswers = new Array(TOTAL).fill(null);
-let timeLeft = 50*60, timerInterval = null, submitted = false;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=50*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified53=false;
 
-if (localStorage.getItem('theme')==='dark') document.documentElement.classList.add('dark');
-window.toggleDarkMode = function(){
-  document.documentElement.classList.toggle('dark');
-  localStorage.setItem('theme', document.documentElement.classList.contains('dark')?'dark':'light');
-};
+if (localStorage.getItem('theme')==='dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+window.toggleDarkMode=function(){ document.documentElement.classList.toggle('dark'); localStorage.setItem('theme', document.documentElement.classList.contains('dark')?'dark':'light'); };
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
 
-window.startQuiz = function(){
-  userName = document.getElementById('username').value.trim();
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById('desc-ans-container').innerHTML = descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm mb-3">
+      <p class="font-bold text-gray-800 dark:text-gray-200 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 dark:text-gray-300 bg-blue-50 dark:bg-blue-900/30 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('');
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_model4');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'english_model_paper4_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (Model Paper 4)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
   if(!userName){ alert("Please enter your name!"); return; }
   document.getElementById('start-screen').classList.add('hidden');
   document.getElementById('quiz-screen').classList.remove('hidden');
-  renderAllQuestions();
-  updateProgress();
-  startTimer();
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
 };
 
-function renderAllQuestions(){
-  const container = document.getElementById('all-questions-container');
-  let html = '';
-  questions.forEach((q, index) => {
-    let optionsHTML = q.o.map((opt, i) => `
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
       <label class="block relative mb-2 cursor-pointer group">
-        <input type="radio" name="q${index}" value="${LETTERS_MAP[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS_MAP[i]}')">
-        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm transition-all group-hover:border-primary/50">
-          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm font-bold text-gray-600 dark:text-gray-300 mr-3 transition-colors">${LETTERS_MAP[i]}</span>
-          <span class="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-snug">${opt}</span>
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30 dark:group-hover:bg-blue-900/20">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-700 text-sm font-bold text-gray-600 dark:text-gray-300 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 dark:text-gray-300 leading-snug">${esc(opt)}</span>
         </div>
       </label>`).join('');
-    html += `
-      <div class="bg-white/80 dark:bg-gray-800/80 rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary question-card" data-qindex="${index}">
-        <div class="font-semibold text-gray-800 dark:text-gray-100 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${q.q}</div>
+    html+=`
+      <div class="bg-white/80 dark:bg-gray-800/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 dark:border-gray-700 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 dark:text-gray-100 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
         <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
       </div>`;
   });
-  container.innerHTML = html;
-}
-
-window.selectOption = function(qi, letter){
-  if(submitted) return;
-  userAnswers[qi] = letter;
-  updateProgress();
+  container.innerHTML=html;
 };
 
-function updateProgress(){
-  document.getElementById('progress').innerText = `(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`;
-}
-
-function startTimer(){
-  const display = document.getElementById('timer-display');
-  clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    if(timeLeft <= 0){ clearInterval(timerInterval); alert("Time up! Test submitted."); submitQuiz(); return; }
-    timeLeft--;
-    const m = Math.floor(timeLeft/60), s = timeLeft%60;
-    display.innerText = `${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
-  }, 1000);
-}
-
-window.promptSubmit = function(){
-  if(submitted) return;
-  const left = userAnswers.filter(a=>a===null).length;
-  let msg = "Are you sure you want to submit your test?";
-  if(left > 0) msg = `You left ${left} questions unattempted. Are you sure you want to submit?`;
-  if(confirm(msg)) submitQuiz();
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','dark:bg-gray-700','text-gray-800','dark:text-gray-200'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','dark:bg-gray-700','text-gray-800','dark:text-gray-200');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else document.getElementById('subjective-container').classList.remove('hidden');
 };
 
-function submitQuiz(){
+window.selectOption=function(qi,letter){
   if(submitted) return;
-  clearInterval(timerInterval);
-  submitted = true;
-  let score = 0, correct = 0, wrong = 0, skipped = 0;
-  questions.forEach((q, i) => {
-    const ua = userAnswers[i];
-    if(ua === null) skipped++;
-    else if(ua === q.a){ score++; correct++; }
-    else wrong++;
-  });
-  const percentage = Math.round((score/TOTAL)*100);
-  const scoreDisp = document.getElementById('inline-score-display');
-  scoreDisp.classList.remove('hidden');
-  document.getElementById('inline-score').innerText = score;
-  document.getElementById('inline-percentage').innerText = percentage + '%';
-  document.getElementById('inline-correct').innerText = `✅ ${correct}`;
-  document.getElementById('inline-wrong').innerText = `❌ ${wrong}`;
-  document.getElementById('inline-left').innerText = `⚪ ${skipped}`;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===53 && !hasNotified53){ hasNotified53=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 53 attempt kar liye hain."); }
+};
 
-  questions.forEach((q, index) => {
-    const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
-    if(!card) return;
-    const labels = card.querySelectorAll('.option-label');
-    const ua = userAnswers[index];
-    labels.forEach((label, optIdx) => {
-      const letter = LETTERS_MAP[optIdx];
-      label.style.pointerEvents = 'none';
-      if(letter === q.a){
-        label.classList.add('option-correct');
-        if(!label.querySelector('.badge-correct')){
-          const b = document.createElement('span');
-          b.className = 'badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full';
-          b.textContent = '✓ Correct';
-          label.appendChild(b);
-        }
-      } else if(ua === letter && letter !== q.a){
-        label.classList.add('option-wrong');
-        if(!label.querySelector('.badge-wrong')){
-          const b = document.createElement('span');
-          b.className = 'badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full';
-          b.textContent = '✗ Your Answer';
-          label.appendChild(b);
-        }
-      }
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+  const scoreDisp=document.getElementById('inline-score-display'); scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30','dark:group-hover:bg-blue-900/20');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
     });
   });
 
-  const btn = document.getElementById('submit-btn');
-  if(btn){ btn.innerText = "✅ Test Submitted"; btn.disabled = true; btn.classList.add('opacity-60','cursor-not-allowed'); }
-  scoreDisp.scrollIntoView({behavior:'smooth', block:'center'});
+  const btn=document.getElementById('submit-btn'); if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  scoreDisp.scrollIntoView({behavior:'smooth',block:'center'});
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'english_model_paper4_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (Model Paper 4)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'english_model_paper4_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors border-b border-gray-100 dark:border-gray-700" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800 dark:text-gray-200">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500 dark:text-gray-400">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
 }
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-xl border border-blue-200 dark:border-blue-800 text-center"><div class="text-xs text-blue-600 dark:text-blue-400 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700 dark:text-blue-300'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 dark:bg-orange-900/20 p-3 rounded-xl border border-orange-200 dark:border-orange-800 text-center"><div class="text-xs text-orange-600 dark:text-orange-400 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700 dark:text-orange-300">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 dark:bg-red-900/20 p-3 rounded-xl border border-red-200 dark:border-red-800 text-center"><div class="text-xs text-red-600 dark:text-red-400 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700 dark:text-red-300">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 dark:bg-purple-900/20 p-3 rounded-xl border border-purple-200 dark:border-purple-800 text-center"><div class="text-xs text-purple-600 dark:text-purple-400 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700 dark:text-purple-300">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 dark:bg-gray-800 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 dark:bg-gray-900 p-4 rounded-xl border border-gray-200 dark:border-gray-700">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 dark:text-gray-200 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200 dark:border-gray-700"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white dark:bg-gray-800 p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-400 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-xl border border-blue-100 dark:border-blue-800 text-sm text-blue-800 dark:text-blue-300 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50 dark:bg-green-900/10'; borderCol='border-green-200 dark:border-green-800'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50 dark:bg-red-900/10'; borderCol='border-red-200 dark:border-red-800'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-300 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50 dark:bg-gray-800'; borderCol='border-gray-200 dark:border-gray-700'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 dark:bg-gray-700 px-1.5 py-0.5 rounded text-gray-600 dark:text-gray-300">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 dark:border-gray-700 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 dark:text-gray-100 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600 dark:text-gray-400"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600 dark:text-gray-400"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-700/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 dark:text-gray-400 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},${row.location},${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","english_model_paper4_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
 </script>
 </body>
 </html>
