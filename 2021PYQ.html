@@ -1,580 +1,570 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bihar Board 12th English PYQ (Glassmorphism UI)</title>
-    <style>
-        /* --- NEOMORPHIC & GLASSMORPHISM STYLES --- */
-        * { 
-            box-sizing: border-box; 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            margin: 0;
-            padding: 0;
-        }
-
-        body { 
-            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
-            min-height: 100vh;
-            display: flex; 
-            justify-content: center; 
-            padding: 20px;
-            color: #333;
-        }
-
-        .container { 
-            background: rgba(255, 255, 255, 0.35);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.5);
-            max-width: 900px; 
-            width: 100%; 
-            padding: 40px; 
-            border-radius: 20px; 
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
-            position: relative;
-        }
-        
-        h1, h2, h3 { text-align: center; color: #1a1a2e; margin-bottom: 20px;}
-        
-        .section { display: none; }
-        .active-section { display: block; animation: fadeIn 0.5s ease; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Inputs & Buttons */
-        input[type="text"], input[type="password"] { 
-            width: 100%; 
-            padding: 15px; 
-            margin: 15px 0; 
-            background: rgba(255, 255, 255, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 12px; 
-            font-size: 16px; 
-            outline: none;
-            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.05);
-            transition: 0.3s;
-        }
-        input[type="text"]:focus, input[type="password"]:focus {
-            background: rgba(255, 255, 255, 0.8);
-            box-shadow: inset 2px 2px 5px rgba(0,0,0,0.1), 0 0 10px rgba(255,255,255,0.5);
-        }
-
-        button { 
-            width: 100%; 
-            padding: 15px; 
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white; 
-            border: none; 
-            border-radius: 12px; 
-            font-size: 18px; 
-            cursor: pointer; 
-            transition: 0.3s; 
-            font-weight: bold; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            margin-top: 15px;
-        }
-        button:hover { 
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-        }
-        button:active {
-            transform: translateY(0);
-        }
-
-        /* Quiz Options */
-        .question-box { 
-            margin-bottom: 25px; 
-            padding: 20px; 
-            border-radius: 15px; 
-            background: rgba(255, 255, 255, 0.4);
-            border: 1px solid rgba(255, 255, 255, 0.6);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-        .question-text { font-weight: 700; margin-bottom: 15px; font-size: 17px; color: #1a1a2e; }
-        
-        .option { 
-            display: block; 
-            margin: 10px 0; 
-            padding: 15px; 
-            background: rgba(255, 255, 255, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            border-radius: 10px; 
-            cursor: pointer; 
-            transition: all 0.3s ease;
-            font-size: 15px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .option:hover:not(.locked) { 
-            background: rgba(255, 255, 255, 0.9);
-            transform: scale(1.01);
-        }
-
-        /* Instant Feedback Colors */
-        .option.correct-ans {
-            background: rgba(40, 167, 69, 0.8) !important;
-            color: white;
-            border-color: #28a745;
-            font-weight: bold;
-            box-shadow: 0 0 15px rgba(40, 167, 69, 0.4);
-        }
-        .option.wrong-ans {
-            background: rgba(220, 53, 69, 0.8) !important;
-            color: white;
-            border-color: #dc3545;
-            font-weight: bold;
-            box-shadow: 0 0 15px rgba(220, 53, 69, 0.4);
-        }
-        .option.locked {
-            cursor: not-allowed;
-        }
-
-        /* Instant Reason Box */
-        .instant-reason {
-            display: none;
-            margin-top: 15px;
-            padding: 15px;
-            background: rgba(255, 255, 255, 0.8);
-            border-left: 5px solid #ffc107;
-            border-radius: 5px;
-            font-size: 14px;
-            color: #333;
-            animation: fadeIn 0.3s ease;
-        }
-
-        /* Results */
-        .result-box { margin-bottom: 20px; padding: 20px; border-radius: 10px; background: rgba(255, 255, 255, 0.5); border: 1px solid rgba(255,255,255,0.8); }
-        .result-box.correct { border-left: 6px solid #28a745; }
-        .result-box.incorrect { border-left: 6px solid #dc3545; }
-        
-        /* Long Answers Box */
-        .long-ans-box { margin-top: 30px; padding: 25px; background: rgba(255, 243, 205, 0.6); border-radius: 15px; border: 1px solid rgba(255, 230, 156, 0.8); backdrop-filter: blur(5px); }
-        .long-ans-box h3 { text-align: left; border-bottom: 2px solid #ffc107; padding-bottom: 10px; margin-bottom: 15px; color: #856404; }
-        .ans-item { margin-bottom: 15px; font-size: 15px; line-height: 1.6; color: #333; }
-        .ans-item strong { color: #0056b3; }
-
-        /* Rank List */
-        .rank-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: rgba(255,255,255,0.4); border-radius: 10px; overflow: hidden; }
-        .rank-table th, .rank-table td { padding: 15px; border-bottom: 1px solid rgba(0,0,0,0.1); text-align: left; }
-        .rank-table th { background-color: rgba(102, 126, 234, 0.8); color: white; }
-        
-        .nav-links { text-align: center; margin-top: 25px; }
-        .nav-links span { color: #764ba2; cursor: pointer; font-weight: bold; text-decoration: underline; }
-
-        /* Scroll to top */
-        #scrollTopBtn {
-            display: none; position: fixed; bottom: 30px; right: 30px; z-index: 99;
-            font-size: 20px; border: none; outline: none; background: #764ba2; color: white;
-            cursor: pointer; padding: 15px; border-radius: 50%; width: 50px; height: 50px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            display: flex; justify-content: center; align-items: center;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - English XII PYQ (Bihar Board) (Forensic)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
+  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
+  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
+  #desc-ans-container th{background:#e0f2fe}
+</style>
 </head>
-<body>
+<body class="text-gray-800 pb-20 font-sans antialiased">
 
-<button onclick="topFunction()" id="scrollTopBtn" title="Go to top">↑</button>
-
-<div class="container">
-    
-    <!-- 1. Login Section -->
-    <div id="login-section" class="section active-section">
-        <h1>Bihar Board 12th English</h1>
-        <p style="text-align: center; margin-bottom: 20px;">Practice Test with Instant Feedback & Reasons</p>
-        <input type="text" id="studentName" placeholder="Enter your Name to Start">
-        <button onclick="startTest()">Start Test</button>
-        <div class="nav-links">
-            <span onclick="showRankListPrompt()">🔒 View </span>
-        </div>
-    </div>
-
-    <!-- 2. Quiz Section -->
-    <div id="quiz-section" class="section">
-        <h2>English PYQ Test</h2>
-        <p style="text-align: center; color: #444; margin-bottom: 20px; font-size: 14px;">
-            Click on an option to see the result instantly. You can submit the test at any time.
-        </p>
-        <div id="questions-container"></div>
-        <button id="submit-btn" class="submit-btn" onclick="submitTest()">Submit Test & Save Score</button>
-    </div>
-
-    <!-- 3. Result Section -->
-    <div id="result-section" class="section">
-        <h2 id="score-display" style="font-size: 28px; color: #1a1a2e;"></h2>
-        <h3>Detailed Analysis & Explanations</h3>
-        <div id="review-container"></div>
-        
-        <div class="long-ans-box">
-            <h3>Section B: Descriptive Answers (From Answer Key)</h3>
-            
-            <div class="ans-item">
-                <strong>Q2. Explain (a): "If in thine my life thou waste, Thou art the best of mee."</strong><br>
-                This line is from John Donne's poem "Sweetest Love, I Do Not Goe". The poet says to his beloved that if she wastes her life in sorrow after his death, it can't be true that she loves him. He means that she should not cry and waste her life in his memory.
-            </div>
-            
-            <div class="ans-item">
-                <strong>Q2. Explain (b): "Until they think warm days will never cease, For Summer has o'er-brimm'd their clammy cells."</strong><br>
-                These lines are from John Keats' poem "Ode to Autumn". The poet describes the abundance of autumn. The warmth of autumn days gives the illusion that warm days will never end. Summer has filled the honeycombs (clammy cells) to the brim.
-            </div>
-
-            <div class="ans-item">
-                <strong>Q5. Short Answers (Selected from Key):</strong><br>
-                <strong>(a) What did the Fire Hymn say to the speaker?</strong> The Fire-Hymn said to the speaker that he had forgiven him and now it has taken an oath to overlook and pardon him for the sin he committed.<br><br>
-                <strong>(c) How does Keats personify autumn in the poem?</strong> Autumn is personified as one conspiring with the sun to yield a rich, ripened harvest. Also, it is personified as having hair that is "soft lifted by the winnowing wind".<br><br>
-                <strong>(g) Write a short note on William Shakespeare.</strong> William Shakespeare was an English poet, playwright, and actor, born on 26 April 1564 in Stratford upon Avon. He is regarded as the greatest writer in the English language and is nicknamed the Bard of Avon. He wrote about 39 plays, 154 sonnets, and two long narrative poems. He wrote famous works like Hamlet, Othello, King Lear, and Macbeth.<br><br>
-                <strong>(h) What are the important elements of a drama?</strong> The important elements of a drama are Plot, Character, Dialogue, Gestures, Scenic effects, Music, and Soliloquy.
-            </div>
-        </div>
-
-        <button onclick="location.reload()" style="margin-top: 30px;">Take Test Again</button>
-    </div>
-
-    <!-- 4. Rank List Section -->
-    <div id="rank-section" class="section">
-        <h2>Admin: List</h2>
-        <div id="password-prompt">
-            <p style="text-align: center; margin-bottom: 15px;">Enter Password to view List</p>
-            <input type="password" id="adminPassword" placeholder="Enter Password">
-            <button onclick="checkPassword()">View List</button>
-        </div>
-        <div id="rank-list-data" style="display: none;">
-            <table class="rank-table">
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Student Name</th>
-                        <th>Score</th>
-                        <th>Date</th>
-                    </tr>
-                </thead>
-                <tbody id="rank-tbody">
-                    <!-- Data goes here -->
-                </tbody>
-            </table>
-            <button onclick="location.reload()" style="margin-top: 30px;">Back to Home</button>
-        </div>
-    </div>
-
+<div class="text-center pt-6 pb-2 relative">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">English : XII (PYQ2021)</p>
 </div>
 
-<script>
-    // --- DATABASE (All 100 Questions) ---
-    const questions = [
-        { id: 1, question: "Choose the correct sentence:", options: ["Junior employees need advice from their bosses now and then.", "Junior employees need an advice from their bosses now and then.", "Junior employees need an advise from their bosses now and then.", "Junior employees needs an advice from their bosses now and then."], correct: 0, reason: "'Advice' is an uncountable noun. Also, the subject is plural, so 'need' is correct." },
-        { id: 2, question: "He said something. I did not hear it. (Choose the correct combination):", options: ["I said something which he did not hear", "He did not hear what I said", "I did not hear what he said", "I did hear what he said"], correct: 2, reason: "The combined sentence uses a noun clause 'what he said' as the object of 'did not hear'." },
-        { id: 3, question: "One man's trash is another man's ........... (Choose the most suitable word):", options: ["pleasure", "treasure", "crash", "damage"], correct: 1, reason: "The correct proverb is 'One man's trash is another man's treasure'." },
-        { id: 4, question: "Smallpox has been eradicated ........... India. (Choose the correct preposition):", options: ["for", "from", "within", "out"], correct: 1, reason: "'Eradicated' is followed by the preposition 'from'." },
-        { id: 5, question: "Choose the correctly spelt word:", options: ["Athist", "Atheist", "Athest", "Athiast"], correct: 1, reason: "The correct spelling is A-t-h-e-i-s-t." },
-        { id: 6, question: "Choose the correct synonym of 'Fragrance':", options: ["Taste", "Aroma", "Sight", "Touch"], correct: 1, reason: "'Aroma' is the closest synonym for a pleasant smell." },
-        { id: 7, question: "The synonym of 'Annual' is:", options: ["Always", "Century", "Daily", "Yearly"], correct: 3, reason: "'Annual' means happening once every year." },
-        { id: 8, question: "Let a doctor be sent for. (Choose the active voice):", options: ["Sending for a doctor", "Doctor be sending for", "Send for a doctor", "Doctor may be sent"], correct: 2, reason: "The imperative passive converts to 'Send for a doctor'." },
-        { id: 9, question: "The antonym of 'Attractive' is:", options: ["Repugnant", "Bad", "Loathsome", "Repulsive"], correct: 3, reason: "'Repulsive' is the most standard direct opposite of 'Attractive'." },
-        { id: 10, question: "I am tired ........... waiting for him. (Choose the suitable preposition):", options: ["with", "by", "of", "from"], correct: 2, reason: "The correct phrase is 'tired of'." },
-        { id: 11, question: "The man who came ........... would not get seat. (Choose the most suitable option):", options: ["last", "nearest", "latest", "early"], correct: 0, reason: "'Came last' fits the context." },
-        { id: 12, question: "Choose the odd one:", options: ["Car", "Steamer", "Ship", "Kettle"], correct: 3, reason: "Car, Steamer, and Ship are modes of transport. Kettle is a vessel." },
-        { id: 13, question: "He wants Seema ........... the work. (Choose the correct option):", options: ["does", "did", "to do", "doing"], correct: 2, reason: "The verb 'want' is followed by an infinitive (to + verb)." },
-        { id: 14, question: "Choose the correct sentence:", options: ["The railways will compensate us for the loss", "The railways will compensate us with the loss", "The railways will compensate we for the loss", "The railways will compensate us with the loss"], correct: 0, reason: "'Compensate' takes the preposition 'for'." },
-        { id: 15, question: "I read the Ramayana (Choose the suitable phrase):", options: ["narrow escape", "more or less", "now and again", "neck and neck"], correct: 2, reason: "'Now and again' means occasionally." },
-        { id: 16, question: "You will get the prize ........... you deserve it. (Choose the correct conjunction):", options: ["if", "till", "than", "unless"], correct: 0, reason: "'If' acts as a conditional conjunction here." },
-        { id: 17, question: "I ........... eaten. (Choose the correct auxiliary verb):", options: ["have", "might", "may", "should"], correct: 0, reason: "'Have' forms the Present Perfect tense." },
-        { id: 18, question: "They were watching me. (Choose the best passive voice):", options: ["I was watched by them", "They were watched by me", "I was being watched", "Me was watched by them"], correct: 2, reason: "Past continuous passive is 'was/were being + past participle'." },
-        { id: 19, question: "Choose the correct sentence:", options: ["His bride is beautiful", "Beautiful bride is his", "Bride had beautiful", "He bride is beautiful"], correct: 0, reason: "Subject + Verb + Complement structure is correct in option (a)." },
-        { id: 20, question: "He was accused of (Choose the suitable option):", options: ["steal", "stole", "stealing", "stolen"], correct: 2, reason: "Preposition 'of' is followed by a gerund (stealing)." },
-        { id: 21, question: "He has read ........... Vedas. (Choose the correct option):", options: ["a", "an", "the", "no article"], correct: 2, reason: "Definite article 'the' is used before sacred texts." },
-        { id: 22, question: "Choose the correctly spelt word:", options: ["Remeins", "Remeuns", "Rimunes", "Remains"], correct: 3, reason: "Correct spelling is 'Remains'." },
-        { id: 23, question: "Rita did not clean the room. (Choose the suitable passive voice):", options: ["Rita not cleaning the room", "The room has not been cleaned by Rita", "The room was not cleaned by Rita", "Room-cleaning is not done by Rita"], correct: 2, reason: "Simple past passive is 'was/were + past participle'." },
-        { id: 24, question: "A place for luggage at a railway station is called:", options: ["Compartment", "Waiting room", "Cloak room", "Platform"], correct: 2, reason: "A cloakroom is used to leave luggage temporarily." },
-        { id: 25, question: "I will meet him ........... the way. (Choose the correct preposition):", options: ["on", "at", "by", "for"], correct: 0, reason: "The idiom is 'on the way'." },
-        { id: 26, question: "He labours hard. He has to survive. (Choose the suitable combination):", options: ["He labouring hard and has to survive", "He laboured hard and is surviving", "He is labouring hard and had to survive", "He labours hard to survive"], correct: 3, reason: "'To survive' expresses purpose." },
-        { id: 27, question: "I ........... to drive that car. (Choose the best option):", options: ["used to", "can", "need", "will"], correct: 0, reason: "'Used to' expresses a past habit." },
-        { id: 28, question: "He said, 'Where is my bicycle?' (Choose the correct indirect speech):", options: ["He says where is his bicycle", "He asked where his bicycle was", "He will ask where is my bicycle", "He may ask where is my bicycle"], correct: 1, reason: "Tense shifts back to past ('is' -> 'was')." },
-        { id: 29, question: "Are you aware ........... the danger? (Choose the correct preposition):", options: ["at", "by", "of", "on"], correct: 2, reason: "Aware takes the preposition 'of'." },
-        { id: 30, question: "If you ..........., I will help you. (Choose the correct option):", options: ["came", "will come", "come", "coming"], correct: 2, reason: "First conditional uses present simple in the 'if' clause." },
-        { id: 31, question: "Give one word substitution for: 'Fit to be chosen':", options: ["Eligible", "Suitable", "Capable", "Valuable"], correct: 0, reason: "Eligible means fit to be chosen." },
-        { id: 32, question: "Binita ........... know the answer. (Choose the correct option):", options: ["don't", "doesn't", "hasn't", "haven't"], correct: 1, reason: "Binita is singular, so 'doesn't' is correct." },
-        { id: 33, question: "We are going to talk with our enemies. (Choose the correct antonym of the underlined word):", options: ["Lost", "Friends", "Neighbours", "Rivals"], correct: 1, reason: "Antonym of enemies is friends." },
-        { id: 34, question: "The teacher says, 'Rose smells sweet'. (Choose the correct indirect narration):", options: ["The teacher says that rose smells sweet", "The teacher says that rose smelled sweet", "The teacher says roses smell sweet", "Roses smell sweet is said by the teacher"], correct: 0, reason: "Reporting verb 'says' keeps the tense unchanged." },
-        { id: 35, question: "Choose the correct spelt word:", options: ["Confes", "Confies", "Confess", "Contace"], correct: 2, reason: "Correct spelling is 'Confess'." },
-        { id: 36, question: "Miss Eliza speaks ........... Chinese. (Choose the correct option):", options: ["a", "an", "the", "no article"], correct: 3, reason: "No article before languages." },
-        { id: 37, question: "I ........... like listening classical music. (Choose the best option):", options: ["do not", "have not", "does not", "has not"], correct: 0, reason: "Simple present negative with 'I' uses 'do not'." },
-        { id: 38, question: "I ........... my application yesterday. (Choose the correct option):", options: ["written", "has written", "wrote", "will write"], correct: 2, reason: "'Yesterday' requires simple past." },
-        { id: 39, question: "There is a ........... over the Ganga. (Choose the suitable option):", options: ["ancient", "belief", "universe", "bridge"], correct: 3, reason: "A bridge is built over a river." },
-        { id: 40, question: "I saw two crows ........... poking their heads at the flowerpot. (Choose the suitable option):", options: ["play", "playing", "playfully", "played"], correct: 1, reason: "Present participle 'playing' describes ongoing action." },
-        { id: 41, question: "He is ........... of me. (Choose the suitable option):", options: ["zealous", "jealous", "puzzled", "confused"], correct: 1, reason: "Collocation is 'jealous of'." },
-        { id: 42, question: "Daylight ........... away. (Choose the suitable option):", options: ["faded", "fading", "far", "furthest"], correct: 1, reason: "'Fading away' describes the continuous process." },
-        { id: 43, question: "A teacher needs to discuss in the class, as it ........... curiosity in students. (Choose the correct option):", options: ["creates", "created", "create", "will creates"], correct: 0, reason: "Singular 'it' takes 'creates' in present tense." },
-        { id: 44, question: "Can the deaf hear? (Choose the correct negative sentence):", options: ["Can the deaf not hear?", "Could the deaf not hear?", "The deaf do not hear.", "The deaf can't hear."], correct: 3, reason: "Direct negative statement is 'The deaf can't hear'." },
-        { id: 45, question: "We can make no progress if we continue working ........... these conditions. (Choose the correct preposition):", options: ["into", "with", "under", "for"], correct: 2, reason: "Collocation is 'working under conditions'." },
-        { id: 46, question: "Choose the incorrect sentence:", options: ["He is seeking employment", "We hear radio in the morning", "She plays in the evening", "He invited me to dinner"], correct: 1, reason: "It should be 'listen to the radio'." },
-        { id: 47, question: "The picture ........... on the wall. (Choose the correct option):", options: ["hang", "hanging", "hanged", "was hung"], correct: 3, reason: "For objects, past participle is 'hung'." },
-        { id: 48, question: "Choose the correctly spelt word:", options: ["Procede", "Proccede", "Proceed", "Proced"], correct: 2, reason: "Correct spelling is 'Proceed'." },
-        { id: 49, question: "Neeraj wrote this letter yesterday. (Choose the correct passive voice):", options: ["Yesterday was written letter by Neeraj", "This letter is written by Neeraj yesterday", "This letter was written by Neeraj yesterday", "This letter was wrote by Neeraj yesterday"], correct: 2, reason: "Simple past passive is 'was written'." },
-        { id: 50, question: "Why ........... you come to the party yesterday. (Choose the correct option):", options: ["haven't", "didn't", "shouldn't", "wouldn't"], correct: 1, reason: "'Yesterday' requires past simple auxiliary 'did'." },
-        { id: 51, question: "I wish I ........... a minister. (Choose the correct tense form):", options: ["was", "had", "have", "were"], correct: 3, reason: "Subjunctive mood 'were' is used after 'I wish'." },
-        { id: 52, question: "He said, 'Be quiet and listen to my words'. (Choose the most suitable indirect speech):", options: ["He urged them to be quiet and listen to his words", "He urged them and said be quiet and listen to words", "He said they should be quiet and listen to his words", "He said you should be quiet and listen to my words"], correct: 0, reason: "Imperative becomes 'urged + to + infinitive'." },
-        { id: 53, question: "What are you ........... about? (Choose the correct tense form):", options: ["talk", "talking", "will talk", "talked"], correct: 1, reason: "Present continuous uses verb+ing." },
-        { id: 54, question: "Such conduct deserves reprimand. (Choose the correct meaning of the underlined word):", options: ["praise", "rebuke", "reprisal", "reward"], correct: 1, reason: "Reprimand means rebuke." },
-        { id: 55, question: "This is a kilo ........... rice for you. (Choose the correct preposition):", options: ["of", "for", "at", "on"], correct: 0, reason: "Measurements use 'of'." },
-        { id: 56, question: "Why don't ........... go outside? (Choose the best option):", options: ["he", "she", "it", "you"], correct: 3, reason: "Standard suggestion phrase is 'Why don't you'." },
-        { id: 57, question: "Of all the students in the class, Ram is surely: (Choose the best option):", options: ["the more intelligent", "the most intelligent", "the intelligent more", "more the intelligent"], correct: 1, reason: "Comparing to 'all' requires superlative 'most'." },
-        { id: 58, question: "I'd like ........... swimming this afternoon. (Choose the correct option):", options: ["go", "went", "going", "to go"], correct: 3, reason: "'Would like' takes an infinitive 'to go'." },
-        { id: 59, question: "The ruling party will have to put its own house ........... order. (Choose the correct preposition):", options: ["in", "on", "to", "into"], correct: 0, reason: "The idiom is 'put one's house in order'." },
-        { id: 60, question: "We've done our job, ........... ? (Choose the best question tag):", options: ["didn't we", "haven't we", "have we", "did we"], correct: 1, reason: "Positive statement 'We've' takes negative tag 'haven't we'." },
-        { id: 61, question: "According to T.S. Eliot Macavity is an/a:", options: ["master criminal", "convicted criminal", "ordinary criminal", "American criminal"], correct: 0, reason: "Macavity is described as a master criminal." },
-        { id: 62, question: "The soldier in the poem 'The Soldier' is:", options: ["French", "English", "German", "Spanish"], correct: 1, reason: "The poem is about an English soldier." },
-        { id: 63, question: "'I permit to speak at every hazard,' is taken from:", options: ["Song of Myself", "Snake", "The Soldier", "An Epitaph"], correct: 0, reason: "From Walt Whitman's 'Song of Myself'." },
-        { id: 64, question: "'However, rare - rare it be; And when I crumble....' is taken from:", options: ["Fire-Hymn", "Ode to Autumn", "Snake", "An Epitaph"], correct: 3, reason: "From Walter de la Mare's 'An Epitaph'." },
-        { id: 65, question: "Old English is characterised by (Choose the correct option):", options: ["syntax", "synthesis", "inflections", "linguistics"], correct: 2, reason: "Old English is highly inflected." },
-        { id: 66, question: "Today, it is impossible to think and imagine a world without the (Choose the correct option):", options: ["old methods of agriculture", "printing machine", "bullock carts", "illiterate people"], correct: 1, reason: "The printing machine is foundational to modern civilization." },
-        { id: 67, question: "The 18th century is known as the (Choose the correct option):", options: ["Cavalier Age", "Jacobean Age", "Augustan Age", "Romantic Age"], correct: 2, reason: "First half of 18th century is the Augustan Age." },
-        { id: 68, question: "Oliver Goldsmith emphasized on the purity of (Choose the correct option):", options: ["city life", "village life", "town life", "domestic life"], correct: 1, reason: "He idealized village life in 'The Deserted Village'." },
-        { id: 69, question: "'Come, My Beloved' is written by (Choose the correct option):", options: ["Pearl S. Buck", "Mahatma Gandhi", "Dr. Zakir Hussain", "Germaine Greer"], correct: 0, reason: "Written by Pearl S. Buck." },
-        { id: 70, question: "'But believe that I shall make speedier journeys,' is taken from (Choose the correct option):", options: ["To Autumn", "Fire-Hymn", "Macavity: The Mystery Cat", "Sweetest Love I Do Not Goe"], correct: 3, reason: "From John Donne's poem." },
-        { id: 71, question: "'To Autumn' is a/an (Choose the correct option):", options: ["Hymn", "Ode", "Ballad", "Elegy"], correct: 1, reason: "It is an ode." },
-        { id: 72, question: "'Her sights and sounds, dreams happy as her day' is taken from (Choose the correct option):", options: ["Snake", "Fir-Hymn", "The Soldier", "Now the Leaves are Falling Fast"], correct: 2, reason: "From Rupert Brooke's 'The Soldier'." },
-        { id: 73, question: "According to Bertrand Russell, ........... die in large numbers in winter. (Choose the correct option):", options: ["Human beings", "Plants", "Animals", "Birds"], correct: 1, reason: "Plants die in winter, as per the essay." },
-        { id: 74, question: "........... were satisfied with true Home Rule. (Choose the correct option):", options: ["Our ancestors", "Germans", "Italians", "Greeks"], correct: 0, reason: "Gandhi notes our ancestors were satisfied with true Home Rule." },
-        { id: 75, question: "'I swore to save fire, From the sin of forgetfulness' is taken from (Choose the correct option):", options: ["Snake", "Ode to Autumn", "Fire-Hymn", "The Soldier"], correct: 2, reason: "From Keki N. Daruwala's 'Fire-Hymn'." },
-        { id: 76, question: "Walt Whitman worked as a Volunteer nurse in (Choose the correct option):", options: ["the Civil war", "Crimean war", "Second World war", "First World war"], correct: 0, reason: "During the American Civil War." },
-        { id: 77, question: "Who is dumb in 'Now the Leaves are Falling Fast'? (Choose the correct option):", options: ["Angel", "Poet", "Trees", "Nightingale"], correct: 1, reason: "The poet is dumb/unable to express sorrow." },
-        { id: 78, question: "The poet in 'Snake' picked up a ........... log. (Choose the correct option):", options: ["hard", "clumsy", "soft", "metal"], correct: 1, reason: "He picked up a clumsy log." },
-        { id: 79, question: "Who sits carelessly on the granary floor in 'Ode to autumn'? (Choose the correct option):", options: ["Old man", "Children", "Young men", "Woman"], correct: 2, reason: "The personified Autumn is often depicted as sitting carelessly on the granary floor." },
-        { id: 80, question: "Seibi would examine the ........... as soon as he got up. (Choose the correct option):", options: ["gourds", "painting", "books", "food"], correct: 0, reason: "In 'The Artist', Seibi is obsessed with gourds." },
-        { id: 81, question: "When is censorship imposed on press in a country like Britain? (Choose the correct option):", options: ["During flood", "During emergency", "During election", "During disasters"], correct: 1, reason: "Censorship can be imposed during a state of emergency." },
-        { id: 82, question: "........... is sweltering with the heat of injustice and oppression. (Choose the correct option):", options: ["New York", "New Jersey", "Mississippi", "Chicago"], correct: 2, reason: "From MLK's speech, Mississippi is mentioned." },
-        { id: 83, question: "Lomov and ........... are quarrelling for the Ox Meadows. (Choose the correct option):", options: ["Natalia", "Choobookov", "Somov", "Natasha"], correct: 0, reason: "Lomov and Natalia argue over Ox Meadows." },
-        { id: 84, question: "The type of gourds that appealed to Seibi was (Choose the correct option):", options: ["unpolished", "peculiar", "even and symmetrical", "old and gnarled"], correct: 1, reason: "He preferred peculiar shapes." },
-        { id: 85, question: "India remains immovable and that is her (Choose the correct option):", options: ["independence", "glory", "honesty", "power"], correct: 1, reason: "Dr. Zakir Hussain says her immovability is her glory." },
-        { id: 86, question: "The food in Indian villages was served on ........... leaves. (Choose the correct option):", options: ["banana", "peepal", "mango", "papaya"], correct: 0, reason: "Served on banana leaves." },
-        { id: 87, question: "The ........... advised Benjy to keep hens. (Choose the correct option):", options: ["grandparents", "sister", "teacher", "doctor"], correct: 3, reason: "The doctor advised Benjy to keep hens." },
-        { id: 88, question: "A woman has to observe various customs and rituals during (Choose the correct option):", options: ["education", "cooking", "having bath", "pregnancy"], correct: 3, reason: "During pregnancy, as per 'A Child is Born'." },
-        { id: 89, question: "In the poem 'Snake', Lawrence exalts the values of ........... life. (Choose the correct option):", options: ["primitive", "city", "civilized", "artificial"], correct: 0, reason: "He exalts primitive, natural life." },
-        { id: 90, question: "Snakes were seen, among ........... in 'My Grandmother's House'. (Choose the correct option):", options: ["beds", "books", "tables", "chairs"], correct: 1, reason: "Among books." },
-        { id: 91, question: "Who wanted to kill the Snake? (Choose the correct option):", options: ["The poet", "The neighbour", "The gardener", "The children"], correct: 0, reason: "The poet himself felt the urge to kill it." },
-        { id: 92, question: "Who wrote 'Hyperion' and 'Endymion'? (Choose the correct option):", options: ["William Wordsworth", "John Keats", "P. B. Shelley", "S. T. Coleridge"], correct: 1, reason: "John Keats wrote both." },
-        { id: 93, question: "'The more we indulge in our passions, the more unbridled they become' is taken from (Choose the correct option):", options: ["Bharat is My Home", "Indian Civilization and Culture", "How Free is the Press", "A Child is Born"], correct: 1, reason: "From Gandhi's essay." },
-        { id: 94, question: "The mother in 'A Pinch of Snuff' was waiting at the ........... for her brother. (Choose the correct option):", options: ["room", "gate", "doorstep", "verandah"], correct: 2, reason: "Waiting at the doorstep." },
-        { id: 95, question: "The editorial policy of a popular daily is controlled by ........... chief factors. (Choose the correct option):", options: ["two", "three", "four", "five"], correct: 2, reason: "Four chief factors." },
-        { id: 96, question: "Benjy owned a (Choose the correct option):", options: ["Contessa Car", "Hyundai Car", "Honda City", "Ford Van"], correct: 0, reason: "He owned a Contessa car." },
-        { id: 97, question: "The texts of which period are difficult to read and understand? (Choose the correct option):", options: ["Middle English", "Old English", "Modern English", "Post-modern English"], correct: 1, reason: "Old English is difficult." },
-        { id: 98, question: "Langland and Chaucer belonged to the ........... period. (Choose the correct option):", options: ["Old English", "Modern English", "Post-modern English", "Middle English"], correct: 3, reason: "Middle English period." },
-        { id: 99, question: "Who wrote 'A Passage to India'? (Choose the correct option):", options: ["E. M. Forster", "W. B. Yeats", "T. S. Eliot", "D. H. Lawrence"], correct: 0, reason: "E. M. Forster wrote it." },
-        { id: 100, question: "Spelling 'Color' is used in (Choose the correct option):", options: ["Indian English", "French", "British English", "American English"], correct: 3, reason: "American English drops the 'u'." }
-    ];
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 3h 15m</b></li>
+      <li>Section-B: Descriptive answers (from answer key)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
 
-    let currentStudentName = "";
-    let userAnswers = {}; // Stores user's answers
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">English PYQ <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">50:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
 
-    // --- SCROLL TO TOP LOGIC ---
-    let mybutton = document.getElementById("scrollTopBtn");
-    window.onscroll = function() { scrollFunction() };
-    function scrollFunction() {
-        if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-            mybutton.style.display = "flex";
-        } else {
-            mybutton.style.display = "none";
-        }
-    }
-    function topFunction() {
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-    }
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
 
-    // --- NAVIGATION FUNCTIONS ---
-    function showSection(sectionId) {
-        document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active-section'));
-        document.getElementById(sectionId).classList.add('active-section');
-        topFunction();
-    }
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
+      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
 
-    // --- 1. LOGIN / START TEST ---
-    function startTest() {
-        const nameInput = document.getElementById('studentName').value.trim();
-        if (nameInput === "") {
-            alert("Please enter your name!");
-            return;
-        }
-        currentStudentName = nameInput;
-        renderQuestions();
-        showSection('quiz-section');
-    }
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr>
+        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+      </tr></thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
+    </table>
+  </div>
+</div>
 
-    // --- 2. RENDER QUESTIONS (WITH INSTANT FEEDBACK LOGIC) ---
-    function renderQuestions() {
-        const container = document.getElementById('questions-container');
-        container.innerHTML = "";
-        
-        questions.forEach((q, index) => {
-            let html = `<div class="question-box" id="qbox-${q.id}">`;
-            html += `<div class="question-text">Q${q.id}. ${q.question}</div>`;
-            
-            // Options
-            q.options.forEach((opt, optIndex) => {
-                html += `
-                    <div class="option" id="opt-${q.id}-${optIndex}" onclick="checkAnswerInstant(${q.id}, ${optIndex})">
-                        <strong>${String.fromCharCode(65 + optIndex)}.</strong> ${opt}
-                    </div>
-                `;
-            });
-            
-            // Reason Box (Hidden initially)
-            html += `<div class="instant-reason" id="reason-${q.id}">
-                        <strong>Reason:</strong> ${q.reason}
-                     </div>`;
-            
-            html += `</div>`;
-            container.innerHTML += html;
-        });
-    }
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
 
-    // --- 3. INSTANT FEEDBACK ON CLICK ---
-    function checkAnswerInstant(qId, selectedIndex) {
-        // If already answered, do nothing (lock)
-        if (userAnswers[qId] !== undefined) return;
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-        const qData = questions.find(q => q.id === qId);
-        const correctIndex = qData.correct;
-        
-        // Record answer
-        userAnswers[qId] = selectedIndex;
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
 
-        // Visual updates
-        const selectedOptElement = document.getElementById(`opt-${qId}-${selectedIndex}`);
-        const correctOptElement = document.getElementById(`opt-${qId}-${correctIndex}`);
-        const reasonElement = document.getElementById(`reason-${qId}`);
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
 
-        // Lock all options for this question
-        qData.options.forEach((_, i) => {
-            document.getElementById(`opt-${qId}-${i}`).classList.add('locked');
-        });
+const LETTERS = ['A','B','C','D'];
 
-        if (selectedIndex === correctIndex) {
-            selectedOptElement.classList.add('correct-ans');
-        } else {
-            selectedOptElement.classList.add('wrong-ans');
-            correctOptElement.classList.add('correct-ans');
-        }
+// ================== ENGLISH PYQ (Bihar Board) — 100 MCQs with reasons ==================
+const D=`Choose the correct sentence:|Junior employees need advice from their bosses now and then.|Junior employees need an advice from their bosses now and then.|Junior employees need an advise from their bosses now and then.|Junior employees needs an advice from their bosses now and then.|A|'Advice' is an uncountable noun. Also, the subject is plural, so 'need' is correct.
+He said something. I did not hear it. (Choose the correct combination):|I said something which he did not hear|He did not hear what I said|I did not hear what he said|I did hear what he said|C|The combined sentence uses a noun clause 'what he said' as the object of 'did not hear'.
+One man's trash is another man's ........... (Choose the most suitable word):|pleasure|treasure|crash|damage|B|The correct proverb is 'One man's trash is another man's treasure'.
+Smallpox has been eradicated ........... India. (Choose the correct preposition):|for|from|within|out|B|'Eradicated' is followed by the preposition 'from'.
+Choose the correctly spelt word:|Athist|Atheist|Athest|Athiast|B|The correct spelling is A-t-h-e-i-s-t.
+Choose the correct synonym of 'Fragrance':|Taste|Aroma|Sight|Touch|B|'Aroma' is the closest synonym for a pleasant smell.
+The synonym of 'Annual' is:|Always|Century|Daily|Yearly|D|'Annual' means happening once every year.
+Let a doctor be sent for. (Choose the active voice):|Sending for a doctor|Doctor be sending for|Send for a doctor|Doctor may be sent|C|The imperative passive converts to 'Send for a doctor'.
+The antonym of 'Attractive' is:|Repugnant|Bad|Loathsome|Repulsive|D|'Repulsive' is the most standard direct opposite of 'Attractive'.
+I am tired ........... waiting for him. (Choose the suitable preposition):|with|by|of|from|C|The correct phrase is 'tired of'.
+The man who came ........... would not get seat. (Choose the most suitable option):|last|nearest|latest|early|A|'Came last' fits the context.
+Choose the odd one:|Car|Steamer|Ship|Kettle|D|Car, Steamer, and Ship are modes of transport. Kettle is a vessel.
+He wants Seema ........... the work. (Choose the correct option):|does|did|to do|doing|C|The verb 'want' is followed by an infinitive (to + verb).
+Choose the correct sentence:|The railways will compensate us for the loss|The railways will compensate us with the loss|The railways will compensate we for the loss|The railways will compensate us with the loss|A|'Compensate' takes the preposition 'for'.
+I read the Ramayana (Choose the suitable phrase):|narrow escape|more or less|now and again|neck and neck|C|'Now and again' means occasionally.
+You will get the prize ........... you deserve it. (Choose the correct conjunction):|if|till|than|unless|A|'If' acts as a conditional conjunction here.
+I ........... eaten. (Choose the correct auxiliary verb):|have|might|may|should|A|'Have' forms the Present Perfect tense.
+They were watching me. (Choose the best passive voice):|I was watched by them|They were watched by me|I was being watched|Me was watched by them|C|Past continuous passive is 'was/were being + past participle'.
+Choose the correct sentence:|His bride is beautiful|Beautiful bride is his|Bride had beautiful|He bride is beautiful|A|Subject + Verb + Complement structure is correct in option (a).
+He was accused of (Choose the suitable option):|steal|stole|stealing|stolen|C|Preposition 'of' is followed by a gerund (stealing).
+He has read ........... Vedas. (Choose the correct option):|a|an|the|no article|C|Definite article 'the' is used before sacred texts.
+Choose the correctly spelt word:|Remeins|Remeuns|Rimunes|Remains|D|Correct spelling is 'Remains'.
+Rita did not clean the room. (Choose the suitable passive voice):|Rita not cleaning the room|The room has not been cleaned by Rita|The room was not cleaned by Rita|Room-cleaning is not done by Rita|C|Simple past passive is 'was/were + past participle'.
+A place for luggage at a railway station is called:|Compartment|Waiting room|Cloak room|Platform|C|A cloakroom is used to leave luggage temporarily.
+I will meet him ........... the way. (Choose the correct preposition):|on|at|by|for|A|The idiom is 'on the way'.
+He labours hard. He has to survive. (Choose the suitable combination):|He labouring hard and has to survive|He laboured hard and is surviving|He is labouring hard and had to survive|He labours hard to survive|D|'To survive' expresses purpose.
+I ........... to drive that car. (Choose the best option):|used to|can|need|will|A|'Used to' expresses a past habit.
+He said, 'Where is my bicycle?' (Choose the correct indirect speech):|He says where is his bicycle|He asked where his bicycle was|He will ask where is my bicycle|He may ask where is my bicycle|B|Tense shifts back to past ('is' -> 'was').
+Are you aware ........... the danger? (Choose the correct preposition):|at|by|of|on|C|Aware takes the preposition 'of'.
+If you ..........., I will help you. (Choose the correct option):|came|will come|come|coming|C|First conditional uses present simple in the 'if' clause.
+Give one word substitution for: 'Fit to be chosen':|Eligible|Suitable|Capable|Valuable|A|Eligible means fit to be chosen.
+Binita ........... know the answer. (Choose the correct option):|don't|doesn't|hasn't|haven't|B|Binita is singular, so 'doesn't' is correct.
+We are going to talk with our enemies. (Choose the correct antonym of the underlined word):|Lost|Friends|Neighbours|Rivals|B|Antonym of enemies is friends.
+The teacher says, 'Rose smells sweet'. (Choose the correct indirect narration):|The teacher says that rose smells sweet|The teacher says that rose smelled sweet|The teacher says roses smell sweet|Roses smell sweet is said by the teacher|A|Reporting verb 'says' keeps the tense unchanged.
+Choose the correct spelt word:|Confes|Confies|Confess|Contace|C|Correct spelling is 'Confess'.
+Miss Eliza speaks ........... Chinese. (Choose the correct option):|a|an|the|no article|D|No article before languages.
+I ........... like listening classical music. (Choose the best option):|do not|have not|does not|has not|A|Simple present negative with 'I' uses 'do not'.
+I ........... my application yesterday. (Choose the correct option):|written|has written|wrote|will write|C|'Yesterday' requires simple past.
+There is a ........... over the Ganga. (Choose the suitable option):|ancient|belief|universe|bridge|D|A bridge is built over a river.
+I saw two crows ........... poking their heads at the flowerpot. (Choose the suitable option):|play|playing|playfully|played|B|Present participle 'playing' describes ongoing action.
+He is ........... of me. (Choose the suitable option):|zealous|jealous|puzzled|confused|B|Collocation is 'jealous of'.
+Daylight ........... away. (Choose the suitable option):|faded|fading|far|furthest|B|'Fading away' describes the continuous process.
+A teacher needs to discuss in the class, as it ........... curiosity in students. (Choose the correct option):|creates|created|create|will creates|A|Singular 'it' takes 'creates' in present tense.
+Can the deaf hear? (Choose the correct negative sentence):|Can the deaf not hear?|Could the deaf not hear?|The deaf do not hear.|The deaf can't hear.|D|Direct negative statement is 'The deaf can't hear'.
+We can make no progress if we continue working ........... these conditions. (Choose the correct preposition):|into|with|under|for|C|Collocation is 'working under conditions'.
+Choose the incorrect sentence:|He is seeking employment|We hear radio in the morning|She plays in the evening|He invited me to dinner|B|It should be 'listen to the radio'.
+The picture ........... on the wall. (Choose the correct option):|hang|hanging|hanged|was hung|D|For objects, past participle is 'hung'.
+Choose the correctly spelt word:|Procede|Proccede|Proceed|Proced|C|Correct spelling is 'Proceed'.
+Neeraj wrote this letter yesterday. (Choose the correct passive voice):|Yesterday was written letter by Neeraj|This letter is written by Neeraj yesterday|This letter was written by Neeraj yesterday|This letter was wrote by Neeraj yesterday|C|Simple past passive is 'was written'.
+Why ........... you come to the party yesterday. (Choose the correct option):|haven't|didn't|shouldn't|wouldn't|B|'Yesterday' requires past simple auxiliary 'did'.
+I wish I ........... a minister. (Choose the correct tense form):|was|had|have|were|D|Subjunctive mood 'were' is used after 'I wish'.
+He said, 'Be quiet and listen to my words'. (Choose the most suitable indirect speech):|He urged them to be quiet and listen to his words|He urged them and said be quiet and listen to words|He said they should be quiet and listen to his words|He said you should be quiet and listen to my words|A|Imperative becomes 'urged + to + infinitive'.
+What are you ........... about? (Choose the correct tense form):|talk|talking|will talk|talked|B|Present continuous uses verb+ing.
+Such conduct deserves reprimand. (Choose the correct meaning of the underlined word):|praise|rebuke|reprisal|reward|B|Reprimand means rebuke.
+This is a kilo ........... rice for you. (Choose the correct preposition):|of|for|at|on|A|Measurements use 'of'.
+Why don't ........... go outside? (Choose the best option):|he|she|it|you|D|Standard suggestion phrase is 'Why don't you'.
+Of all the students in the class, Ram is surely: (Choose the best option):|the more intelligent|the most intelligent|the intelligent more|more the intelligent|B|Comparing to 'all' requires superlative 'most'.
+I'd like ........... swimming this afternoon. (Choose the correct option):|go|went|going|to go|D|'Would like' takes an infinitive 'to go'.
+The ruling party will have to put its own house ........... order. (Choose the correct preposition):|in|on|to|into|A|The idiom is 'put one's house in order'.
+We've done our job, ........... ? (Choose the best question tag):|didn't we|haven't we|have we|did we|B|Positive statement 'We've' takes negative tag 'haven't we'.
+According to T.S. Eliot Macavity is an/a:|master criminal|convicted criminal|ordinary criminal|American criminal|A|Macavity is described as a master criminal.
+The soldier in the poem 'The Soldier' is:|French|English|German|Spanish|B|The poem is about an English soldier.
+'I permit to speak at every hazard,' is taken from:|Song of Myself|Snake|The Soldier|An Epitaph|A|From Walt Whitman's 'Song of Myself'.
+'However, rare - rare it be; And when I crumble....' is taken from:|Fire-Hymn|Ode to Autumn|Snake|An Epitaph|D|From Walter de la Mare's 'An Epitaph'.
+Old English is characterised by (Choose the correct option):|syntax|synthesis|inflections|linguistics|C|Old English is highly inflected.
+Today, it is impossible to think and imagine a world without the (Choose the correct option):|old methods of agriculture|printing machine|bullock carts|illiterate people|B|The printing machine is foundational to modern civilization.
+The 18th century is known as the (Choose the correct option):|Cavalier Age|Jacobean Age|Augustan Age|Romantic Age|C|First half of 18th century is the Augustan Age.
+Oliver Goldsmith emphasized on the purity of (Choose the correct option):|city life|village life|town life|domestic life|B|He idealized village life in 'The Deserted Village'.
+'Come, My Beloved' is written by (Choose the correct option):|Pearl S. Buck|Mahatma Gandhi|Dr. Zakir Hussain|Germaine Greer|A|Written by Pearl S. Buck.
+'But believe that I shall make speedier journeys,' is taken from (Choose the correct option):|To Autumn|Fire-Hymn|Macavity: The Mystery Cat|Sweetest Love I Do Not Goe|D|From John Donne's poem.
+'To Autumn' is a/an (Choose the correct option):|Hymn|Ode|Ballad|Elegy|B|It is an ode.
+'Her sights and sounds, dreams happy as her day' is taken from (Choose the correct option):|Snake|Fir-Hymn|The Soldier|Now the Leaves are Falling Fast|C|From Rupert Brooke's 'The Soldier'.
+According to Bertrand Russell, ........... die in large numbers in winter. (Choose the correct option):|Human beings|Plants|Animals|Birds|B|Plants die in winter, as per the essay.
+........... were satisfied with true Home Rule. (Choose the correct option):|Our ancestors|Germans|Italians|Greeks|A|Gandhi notes our ancestors were satisfied with true Home Rule.
+'I swore to save fire, From the sin of forgetfulness' is taken from (Choose the correct option):|Snake|Ode to Autumn|Fire-Hymn|The Soldier|C|From Keki N. Daruwala's 'Fire-Hymn'.
+Walt Whitman worked as a Volunteer nurse in (Choose the correct option):|the Civil war|Crimean war|Second World war|First World war|A|During the American Civil War.
+Who is dumb in 'Now the Leaves are Falling Fast'? (Choose the correct option):|Angel|Poet|Trees|Nightingale|D|The poem says 'And the nightingale is dumb'; the nightingale is silent.
+The poet in 'Snake' picked up a ........... log. (Choose the correct option):|hard|clumsy|soft|metal|B|He picked up a clumsy log.
+Who sits carelessly on the granary floor in 'Ode to autumn'? (Choose the correct option):|Old man|Children|Young men|Woman|C|The personified Autumn is often depicted as sitting carelessly on the granary floor.
+Seibi would examine the ........... as soon as he got up. (Choose the correct option):|gourds|painting|books|food|A|In 'The Artist', Seibi is obsessed with gourds.
+When is censorship imposed on press in a country like Britain? (Choose the correct option):|During flood|During emergency|During election|During disasters|B|Censorship can be imposed during a state of emergency.
+........... is sweltering with the heat of injustice and oppression. (Choose the correct option):|New York|New Jersey|Mississippi|Chicago|C|From MLK's speech, Mississippi is mentioned.
+Lomov and ........... are quarrelling for the Ox Meadows. (Choose the correct option):|Natalia|Choobookov|Somov|Natasha|A|Lomov and Natalia argue over Ox Meadows.
+The type of gourds that appealed to Seibi was (Choose the correct option):|unpolished|peculiar|even and symmetrical|old and gnarled|B|He preferred peculiar shapes.
+India remains immovable and that is her (Choose the correct option):|independence|glory|honesty|power|B|Dr. Zakir Hussain says her immovability is her glory.
+The food in Indian villages was served on ........... leaves. (Choose the correct option):|banana|peepal|mango|papaya|A|Served on banana leaves.
+The ........... advised Benjy to keep hens. (Choose the correct option):|grandparents|sister|teacher|doctor|D|The doctor advised Benjy to keep hens.
+A woman has to observe various customs and rituals during (Choose the correct option):|education|cooking|having bath|pregnancy|D|During pregnancy, as per 'A Child is Born'.
+In the poem 'Snake', Lawrence exalts the values of ........... life. (Choose the correct option):|primitive|city|civilized|artificial|A|He exalts primitive, natural life.
+Snakes were seen, among ........... in 'My Grandmother's House'. (Choose the correct option):|beds|books|tables|chairs|B|Among books.
+Who wanted to kill the Snake? (Choose the correct option):|The poet|The neighbour|The gardener|The children|A|The poet himself felt the urge to kill it.
+Who wrote 'Hyperion' and 'Endymion'? (Choose the correct option):|William Wordsworth|John Keats|P. B. Shelley|S. T. Coleridge|B|John Keats wrote both.
+'The more we indulge in our passions, the more unbridled they become' is taken from (Choose the correct option):|Bharat is My Home|Indian Civilization and Culture|How Free is the Press|A Child is Born|B|From Gandhi's essay.
+The mother in 'A Pinch of Snuff' was waiting at the ........... for her brother. (Choose the correct option):|room|gate|doorstep|verandah|C|Waiting at the doorstep.
+The editorial policy of a popular daily is controlled by ........... chief factors. (Choose the correct option):|two|three|four|five|C|Four chief factors.
+Benjy owned a (Choose the correct option):|Contessa Car|Hyundai Car|Honda City|Ford Van|A|He owned a Contessa car.
+The texts of which period are difficult to read and understand? (Choose the correct option):|Middle English|Old English|Modern English|Post-modern English|B|Old English is difficult.
+Langland and Chaucer belonged to the ........... period. (Choose the correct option):|Old English|Modern English|Post-modern English|Middle English|D|Middle English period.
+Who wrote 'A Passage to India'? (Choose the correct option):|E. M. Forster|W. B. Yeats|T. S. Eliot|D. H. Lawrence|A|E. M. Forster wrote it.
+Spelling 'Color' is used in (Choose the correct option):|Indian English|French|British English|American English|D|American English drops the 'u'.`;
+const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim(),r:a[6]};});
 
-        // Show Reason
-        reasonElement.style.display = "block";
-    }
+// ================== SECTION-B (from answer key) ==================
+const descriptiveQuestions = [
+{q:`Q2(a). Explain: "If in thine my life thou waste, Thou art the best of mee."`, a:`This line is from John Donne's poem "Sweetest Love, I Do Not Goe". The poet says to his beloved that if she wastes her life in sorrow after his death, it can't be true that she loves him. He means that she should not cry and waste her life in his memory.`},
+{q:`Q2(b). Explain: "Until they think warm days will never cease, For Summer has o'er-brimm'd their clammy cells."`, a:`These lines are from John Keats' poem "Ode to Autumn". The poet describes the abundance of autumn. The warmth of autumn days gives the illusion that warm days will never end. Summer has filled the honeycombs (clammy cells) to the brim.`},
+{q:`Q5(a). What did the Fire Hymn say to the speaker?`, a:`The Fire-Hymn said to the speaker that he had forgiven him and now it has taken an oath to overlook and pardon him for the sin he committed.`},
+{q:`Q5(c). How does Keats personify autumn in the poem?`, a:`Autumn is personified as one conspiring with the sun to yield a rich, ripened harvest. Also, it is personified as having hair that is "soft lifted by the winnowing wind".`},
+{q:`Q5(g). Write a short note on William Shakespeare.`, a:`William Shakespeare was an English poet, playwright, and actor, born on 26 April 1564 in Stratford upon Avon. He is regarded as the greatest writer in the English language and is nicknamed the Bard of Avon. He wrote about 39 plays, 154 sonnets, and two long narrative poems. He wrote famous works like Hamlet, Othello, King Lear, and Macbeth.`},
+{q:`Q5(h). What are the important elements of a drama?`, a:`The important elements of a drama are Plot, Character, Dialogue, Gestures, Scenic effects, Music, and Soliloquy.`}
+];
 
-    // --- 4. SUBMIT TEST ---
-    function submitTest() {
-        const answeredCount = Object.keys(userAnswers).length;
-        const totalQuestions = questions.length;
-        
-        // Allow submission anytime, but warn if incomplete
-        if (answeredCount < totalQuestions) {
-            const confirmSubmit = confirm(`You have answered ${answeredCount} out of ${totalQuestions} questions.\n\nDo you want to submit anyway? Unanswered questions will be marked wrong.`);
-            if (!confirmSubmit) return;
-        }
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
 
-        // Calculate Score
-        let score = 0;
-        questions.forEach(q => {
-            if (userAnswers[q.id] === q.correct) {
-                score++;
-            }
-        });
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
 
-        saveToDatabase(currentStudentName, score, totalQuestions);
-        showResults(score, totalQuestions);
-    }
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
 
-    // --- 5. SHOW RESULTS ---
-    function showResults(score, totalQuestions) {
-        document.getElementById('score-display').innerText = `${currentStudentName}, your score is: ${score} / ${totalQuestions}`;
-        
-        const reviewContainer = document.getElementById('review-container');
-        reviewContainer.innerHTML = "";
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
 
-        questions.forEach((q, index) => {
-            const userAns = userAnswers[q.id];
-            const isCorrect = userAns === q.correct;
-            
-            // For unanswered questions
-            let userAnswerText = userAns !== undefined ? q.options[userAns] : "Not Answered";
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
 
-            let html = `<div class="result-box ${isCorrect ? 'correct' : 'incorrect'}">`;
-            html += `<strong>Q${q.id}. ${q.question}</strong><br><br>`;
-            
-            html += `<span style="color: ${isCorrect ? '#28a745' : '#dc3545'};"><strong>Your Answer:</strong> ${userAnswerText}</span><br>`;
-            
-            if (!isCorrect) {
-                html += `<span style="color: #28a745;"><strong>Correct Answer:</strong> ${q.options[q.correct]}</span><br>`;
-            }
-            
-            html += `<div style="margin-top: 10px; padding: 10px; background: rgba(255,255,255,0.6); border-radius: 8px;"><strong>Reason:</strong> ${q.reason}</div>`;
-            html += `</div>`;
-            
-            reviewContainer.innerHTML += html;
-        });
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_englishpyq');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'english_pyq_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (English PYQ)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
 
-        showSection('result-section');
-    }
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
 
-    // --- 6. DATABASE (LOCAL STORAGE) & RANK LIST ---
-    function saveToDatabase(name, score, total) {
-        let students = JSON.parse(localStorage.getItem('pyq_students')) || [];
-        const date = new Date().toLocaleDateString();
-        
-        students.push({ name, score, total, date });
-        
-        // Sort by score descending
-        students.sort((a, b) => b.score - a.score);
-        
-        localStorage.setItem('pyq_students', JSON.stringify(students));
-    }
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
 
-    function showRankListPrompt() {
-        showSection('rank-section');
-        document.getElementById('password-prompt').style.display = 'block';
-        document.getElementById('rank-list-data').style.display = 'none';
-        document.getElementById('adminPassword').value = '';
-    }
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
 
-    function checkPassword() {
-        const password = document.getElementById('adminPassword').value;
-        
-        // PASSWORD LOGIC
-        if (password === "Alisha123") {
-            document.getElementById('password-prompt').style.display = 'none';
-            document.getElementById('rank-list-data').style.display = 'block';
-            renderRankList();
-        } else {
-            alert("Incorrect Password!");
-        }
-    }
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else document.getElementById('subjective-container').classList.remove('hidden');
+};
 
-    function renderRankList() {
-        const tbody = document.getElementById('rank-tbody');
-        tbody.innerHTML = "";
-        
-        let students = JSON.parse(localStorage.getItem('pyq_students')) || [];
-        
-        if (students.length === 0) {
-            tbody.innerHTML = "<tr><td colspan='4' style='text-align:center;'>No students have taken the test yet.</td></tr>";
-            return;
-        }
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
+};
 
-        students.forEach((student, index) => {
-            let tr = document.createElement('tr');
-            tr.innerHTML = `
-                <td>${index + 1}</td>
-                <td>${student.name}</td>
-                <td>${student.score} / ${student.total}</td>
-                <td>${student.date}</td>
-            `;
-            tbody.appendChild(tr);
-        });
-    }
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    if(q.r && !card.querySelector('.rsn')){ const rd=document.createElement('div'); rd.className='rsn mt-2 text-xs bg-yellow-50 border-l-4 border-yellow-400 p-2 rounded text-gray-700'; rd.innerHTML='<b>Reason:</b> '+esc(q.r); card.appendChild(rd); }
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'english_pyq_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (English PYQ)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'english_pyq_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","english_pyq_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
 </script>
-
 </body>
 </html>
