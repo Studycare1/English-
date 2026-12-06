@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - A-ONE Model Paper 1 (English XII) (Forensic)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
+  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
+  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
+  #desc-ans-container th{background:#e0f2fe}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2 relative">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">English : XII (A-ONE Model Paper 1)</p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time: 3h 15m</b></li>
+      <li>Section-B: Descriptive Type Questions (Essay, Letter, Short &amp; Long Answers)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">English A-ONE Model 1 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
+      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr>
+        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+      </tr></thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== A-ONE MODEL PAPER 1 — 100 MCQs ==================
+const D=`They were being interviewed for the job by her. (Choose the correct active voice)|She had been interviewing them for the job.|She will have interview them for the job.|She was interviewing them for the job.|She had to interview them for the job.|C
+The king gave him a reward. (Choose the correct passive voice)|A reward was being given to him by the king.|He was given a reward by the king.|He was given the reward by the king.|He had been given by the king a reward.|B
+Please be quiet. The baby .......... (Choose the correct tense form)|has slept|sleeps|sleep|is sleeping|D
+What .......... she do in her free time? (Choose the correct option)|Done|Have|Does|Had|C
+He told me that he .......... ill for six days.|was|is|had been|have been|C
+He was tired of walking. He sat down to rest. (Choose the correct combination)|Tired of walking, he sat down to rest.|Tired of been on walk, he sat down to rest.|Tired because of walk, he sat down to rest.|Tired of walking, he has sit down to rest.|A
+.......... you speak English? (Choose the correct auxiliary verb)|Ought|Shall|Can|Are|C
+The Principal ordered me not to conduct any test the next day. (Choose the correct direct speech)|The Principal said to me, "Don't conduct any test tomorrow."|The Principal told me, "Don't conduct any test yesterday."|The Principal says, "Don't conduct any test tomorrow."|The Principal tells, "Don't conduct any test tomorrow."|A
+I wanted .......... some presents, but we didn't have much time.|to buy|to be|buying|to buying|A
+As far as I am concerned, I prefer reading .......... (Choose the correct option)|than rest|for joy|to sleeping|over watching T.V.|C
+I said to him, "Why are you working so hard?" (Choose the correct indirect speech)|I asked him why he was working so hard.|I asked him why was he working so hard.|I asked him why had he been working so hard.|I asked him why he had been working so hard.|A
+They ran .......... the hill. (Choose the correct preposition)|above|down|on|through|B
+There is a shop in front .......... my house.|opposite|on|of|to|C
+Stop .......... this terrible noise at once.|make|to make|making|to making|C
+It fell .......... the table and broke.|of|off|behind|at|B
+Choose the correct sentence.|They invited my friend and I to tea.|They invite me and my friend to tea.|They invited my friend and me to tea.|I and my friend was invited by them to tea.|C
+Would you like .......... to market?|go|going|to going|will go|B
+My father taught me .......... (Choose the correct option)|dance|how to dance|will dance|to dancing|B
+Choose the correct sentence.|Let us stop playing now.|Let us to stop playing now.|Let us stop played now.|Let us stopping to play now.|A
+Choose the correct sentence.|The poors are miserable.|The poor are miserables.|The miserable are poor.|The poor are miserable.|D
+How many people .......... in your family?|is there|are there|there are|there|B
+You must .......... this book.|read|reading|to read|had to read|A
+One must do .......... work.|his|one's|self|oneself|B
+This car isn't .......... for us.|enough big|too big|big enough|much big|C
+A person who does not believe in the existence of God is called ...........|Theist|Heretic|Atheist|Fanatic|C
+She can't come to college as she .......... fever.|having|have|has having|has|D
+Choose the correctly spelt word.|Affedevit|Afedevit|Affidavit|Affidevit|C
+.......... heavily in winter in Shimla.|It snows|It snowing|It is nowing|It is now|A
+Choose the correctly spelt word.|comitee|comittee|committee|commiti|C
+The students .......... about the weather.|spoke|told|said|talked|D
+I saw .......... one-eyed man.|a|an|the|any|A
+He .......... completely.|recovers|recovering|has recovered|have recovered|C
+Choose the correct sentence.|He should guard form danger.|He should guard with danger.|He should guard against danger.|He should guard in danger.|C
+Rita said, "Man is mortal." (Choose the correct indirect narration)|Rita said that man is mortal.|Rita said that man was mortal.|Rita said that the man is mortal.|Rita says that man was mortal.|A
+We .......... him the money.|has paid|will paid|has pay|have paid|D
+They .......... finished the work.|has been|have|will be|having|B
+I want .......... cup of tea.|a|an|the|no article|A
+Coffee is .......... good drink.|a|an|the|no article|A
+Anup together with his father and mother, .......... gone to Rajgir.|has|are|was|have|A
+To err is human, to forgive divine.|is|are|was|were|A
+May he be a great man!|possibility|wish|permission|uncertainty|B
+It might rain today.|purpose|possibility|politeness|good reason|B
+The shoe-maker has mended my shoes.|My shoes has been mended by the shoe-maker.|My shoes had been mended by the shoe-maker.|My shoes are being mended by the shoe-maker.|My shoes have been mended by the shoe-maker.|D
+My friend Ravi is well spoken of.|They speak my boy friend Ravi well.|They have spoken well of my boy friend Ravi.|They speak well of my boy friend Ravi.|They will speak well of my boy friend Ravi.|C
+Are you ever helped by your friend?|Does your friend help you?|Does your friend ever help you?|Your friend ever helps you?|You ever helped your friend?|B
+Many people believe in brandy as a cure .......... cold.|to|in|for|none|C
+We must beware .......... false friends.|in|for|of|none|C
+Choose the correct sentence.|He killed himself.|He killed his self.|He killed himself down.|He did killed himself.|C
+Doubt|ignorance|dullness|mistake|disbelief|D
+Miserly|extravagant|hospitable|generous|philanthropic|A
+Lament|rejoice|enjoy|laugh|smile|A
+Triumph|excitement|victory|gain|joy|B
+Outstanding|admirable|prominent|notorious|interesting|B
+In the meeting he took offence .......... my remark.|upon|for|at|none|C
+She has a passion .......... dance and music.|upon|at|in|none|D
+Do you still .......... to the club?|belongs|are belong|belong|belonging|C
+Choose the correct sentence.|We have to reach on time for the play.|We have to reach at time for play.|We have to reach at time for the play.|We have to reach at time to play.|A
+Who .......... on the phone?|is|were|am|are|A
+What type of sentence is this? "How sweet it smells!"|Declarative|Interrogative|Exclamatory|Imperative|C
+She interrupted me .......... through my speech.|meanwhile|sometimes|midway|otherwise|C
+The name of Benjy's wife was ...........|Natalia|Florence|Jessica|Mary|B
+"O how feeble is man's power" is from ...........|Fire-Hymn|Snake|To Autumn|Sweetest Love, I Do Not Goe|D
+Lomov and Natalia are characters in ...........|A Pinch of Snuff|A Marriage Proposal|The Artist|The Earth|B
+'Leaves of Grass' is a collection of poems by ...........|John Donne|T. S. Eliot|W. H. Auden|Walt Whitman|D
+Who is 'I' in the poem 'My Grand Mother's House'?|Poetess|Grandmother|Aunt|Mother|A
+'Lamia' and 'Hyperion' are written by ...........|William Wordsworth|John Keats|P. B. Shelley|S. T. Coleridge|B
+T. S. Eliot was awarded the Nobel Prize in Literature in ...........|1942|1944|1946|1948|D
+'Travellers in their last distress' is from ...........|Now the Leaves are Falling Fast|Snake|An Epitaph|The Soldier|A
+'But beauty vanishes; beauty passes' is from ...........|Snake|Fire-Hymn|An Epitaph|The Soldier|C
+'The Rape of the Lock' is written by ...........|Alexander Pope|John Dryden|John Donne|John Milton|A
+Who among the following was a romantic poet?|John Donne|John Keats|W. H. Auden|Rupert Brooke|B
+English is studied as a .......... language in Saudi Arabia.|First|Foreign|Second|Native|B
+'The Canterbury Tales' is written by ...........|Langland|Gower|Wycliff|Chaucer|D
+The word 'drama' comes from a .......... word.|Latin|Indian|Scandinavian|Greek|D
+The 'Romantic Revival' is often associated with ...........|John Dryden|Alexander Pope|William Wordsworth|John Milton|C
+The poet in 'Song of Myself' .......... for himself.|laughs|shouts|sings|cries|C
+.......... is a metaphysical poet.|T. S. Eliot|John Donne|John Keats|Walt Whitman|B
+Benjy's father was a local ...........|teacher|preacher|farmer|doctor|B
+Who is known as 'The Nightingale of India'?|Sarojini Naidu|Toru Dutt|Kamala Das|Anita Desai|A
+John Donne was born on ...........|1520|1572|1581|1590|B
+The poet in 'Song of Myself' .......... for himself.|cries|sings|laughs|shouts|B
+W. H. Auden is ...........|a modern poet|classical poet|metaphysical poet|none of these|A
+The fruits ripen in ...........|summer|spring|autumn|none of these|C
+'An Epitaph' is the poem of ...........|John Keats|Walter De La Mare|John Donne|none of these|B
+'The Soldier' is written by ...........|Thomas Stearns Eliot|John Donne|Rupert Brooke|John Keats|C
+'Macavity: The Mystery Cat' is written by ...........|Walter De La Mare|David Herbert Lawrence|Keki N. Daruwala|Thomas Stearns Eliot|D
+The poem 'Fire Hymn' describes the .......... of a burning ghat.|scenery|seen|scene|shine|C
+The snake looked at the poet ...........|interestingly|vaguely|happily|angrily|B
+Kamala Das is an .......... poetess.|American|African|Indian|Nigerian|C
+Mahatma Gandhi in his essay deals with ...........|Customs and traditions|Poverty and unemployment|Civilization and culture|The Earth|B
+Dr. Zakir Hussain took over as a ...........|Prime Minister|Chief of the Army Staff|President of India|Chief Minister|C
+Manohar Malgaonkar was a ...........|A playwright/dramatist|Journalist|Novelist and short story writer|Poet|C
+'I Have a Dream' is written by ...........|Pearl S. Buck|Shiga Naoya|Martin Luther King, Jr.|Germaine Greer|C
+What is our attitude towards those outside our circle?|Sympathetic|Religious|Social|Ferocious|D
+'The Artist' is ...........|an essay|a poetry|a short story|a drama|C
+In many societies women still go forth from their mother's houses at marriage to live with ...........|her sister|her uncle and aunt|her neighbour|her mother-in-law|D
+Press under ordinary condition is free ...........|nowhere|everywhere|in some places|Britain|D
+Benjy was a ...........|an evil-minded person|a simple-minded person|an insane person|a short-tempered man|D
+Pearl S. Buck visited India to see ...........|the Taj Mahal|Fatehpur Sikri|the young intellectuals and the peasants|glories of empire in New Delhi|C
+Lomov was Natalia's ...........|friend|brother|neighbour|husband|C`;
+const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+
+// ================== SECTION-B (subjective, answers written) ==================
+const descriptiveQuestions = [
+{q:`Q1. Write an essay on any one of the following in about 150–200 words: (A) Discipline (B) Online Shopping (C) Importance of Education (D) Swachh Bharat Abhiyan (E) Terrorism`, a:`<b>Model essay — Importance of Education</b><br>Education is the most powerful tool for the progress of a person and a nation. It removes ignorance, develops the mind and builds character. An educated person gets good jobs, respect and a better understanding of the world. Education makes citizens aware of their rights and duties and helps to remove superstition, poverty and social evils.<br>Education is especially important for girls because an educated woman educates her whole family. The Government has started schemes like Sarva Shiksha Abhiyan and the Right to Education Act to spread education.<br>But true education is not only about marks; it should teach honesty, discipline and service to others. As Mahatma Gandhi said, education should develop the best in body, mind and spirit.<br><br><b>(A) Discipline</b> — Discipline is the training of mind and body to follow rules and order. It is needed in every walk of life: a student must study regularly, a soldier must obey orders, a player must practise daily. Discipline means self-control and sacrifice of present pleasure for future gain. It is the foundation of character and success.<br><b>(B) Online Shopping</b> — Online shopping has become very popular. Sites like Amazon and Flipkart offer everything at our doorstep. It saves time, gives choice and discounts, and is convenient. But it also has risks: fake products, fraud, and waste of money on unnecessary things. It is useful if used wisely.<br><b>(D) Swachh Bharat Abhiyan</b> — Swachh Bharat Abhiyan was launched on 2 October 2014 to make India clean. It aims at cleanliness, toilets for all, and proper waste management. Cleanliness keeps us healthy and makes our country beautiful. Every citizen must take part in it.<br><b>(E) Terrorism</b> — Terrorism is the use of violence to spread fear and achieve political aims. It kills innocent people and destroys peace and property. It has no religion. Terrorism can be fought by strong security, education, and by removing poverty and injustice.`},
+{q:`Q2. Explain any one of the following. (1 × 4 = 4)\n(A) Even more important than the domestication of animals was the invention of agriculture, which, however, introduced blood-thirsty practices into religion that lasted for many centuries.\n(B) I have full faith in my people that they will bring forth the energy requisite for the satisfactory performance of this dual task.\n(C) When we speak of the 'freedom of the press', we usually mean freedom in a very technical and restricted sense.\n(D) Benjy needed a woman to help with the hens, and soon he was saying that he and Florence would be married.`, a:`<b>(A)</b> These lines are from 'Ideas That Have Helped Mankind' by Bertrand Russell. The writer says that the invention of agriculture was a greater step than the taming of animals, because it gave man a settled life and regular food. But agriculture also led to the idea of sacrifice — killing animals and even human beings to please the gods for good crops. This cruel practice continued in religion for many centuries.<br><b>(B)</b> These words are from Dr. Zakir Hussain's 'Bharat is My Home'. He says that he has full confidence in the people of India. He believes that they will produce the energy and hard work needed to do two tasks well — building a modern nation and preserving the country's culture. <i>(Textbook se match kar lena.)</i><br><b>(C)</b> These lines are from 'How Free is the Press' by Dorothy L. Sayers. She says that when people talk of the freedom of the press, they usually mean only a narrow, legal kind of freedom — the right to print without government control. But true freedom is much wider: freedom from the pressure of owners, advertisers and the public.<br><b>(D)</b> These lines are from 'The Earth' by H. E. Bates. Benjy was a simple-minded man who could not manage his hens alone. So his father got him married to Florence, a practical and hard-working woman. The marriage shows how Benjy's family managed his life for him.`},
+{q:`Q3. Explain any one of the following. (1 × 4 = 4)\n(A) Where are the songs of spring? Ay, where are they? / Think not of them, thou hast thy music too.\n(B) Whose white waterfall could bless / Travellers in their last distress.\n(C) I who have lost / My way and beg now at strangers' doors to / Receive love, at least in small change?\n(D) He drank enough! / And lifted his head dreamily, as one who has drunken.`, a:`<b>(A)</b> These lines are from John Keats' 'Ode to Autumn'. The poet asks where the songs of spring have gone and tells autumn not to think of them. Autumn has its own music — the sounds of the wind, the gnats, the lambs and the swallows. It means that every season has its own beauty and song.<br><b>(B)</b> These lines are from W. H. Auden's 'Now the Leaves are Falling Fast'. The white waterfall is a symbol of something pure and holy that can bless the tired and suffering travellers. It shows man's wish to find comfort and peace at the end of life's difficult journey.<br><b>(C)</b> These lines are from Kamala Das' 'My Grandmother's House'. The poet says that she has lost her way in life and begs for love at strangers' doors, like a beggar asking for small coins. It shows her deep loneliness and her longing for love and a real home.<br><b>(D)</b> These lines are from D. H. Lawrence's 'Snake'. The poet describes how the snake drank water from his trough and then raised his head slowly and dreamily, like a man who is drunk. It shows the snake's calm, relaxed and almost human grace.`},
+{q:`Q4. Letter/Application Writing (5 Marks)\nWrite a letter to your brother, telling him to study hard for his coming examination. OR Write an application to the Principal of your college, requesting him for some financial help.`, a:`<b>Letter to brother:</b><br>Patna<br>20 June 2024<br><br>My dear Rahul,<br>I hope you are fine. Your examination is near, so I want to advise you to study hard from now. Make a timetable and study daily without wasting time on the mobile or TV. Revise your notes and solve old papers. Do not worry about results; just give your best. With hard work and confidence you will surely succeed.<br>Write to me after your exams. Do take care of your health.<br><br>Yours affectionately,<br>Anuj<br><br><b>Application for financial help:</b><br>To,<br>The Principal,<br>Patna College, Patna<br>Date: 20 June 2024<br><br>Subject: Request for financial help<br><br>Sir,<br>With due respect, I beg to state that I am a student of Class XII of your college. My father is a poor farmer and cannot pay my fees and buy books. I am a good student and have always passed with first division. I therefore request you to kindly give me some financial help from the college welfare fund or recommend me for a scholarship.<br>I shall be grateful for your help.<br><br>Yours obediently,<br>Rajesh Kumar<br>Class XII`},
+{q:`Q5. Answer any five in about 40–50 words. (5 × 2 = 10)\n(A) What does our civilization depend upon? (B) How did Nanukaka impress Sohanlal Ratiram? (C) What are the trials and tribulations that Martin Luther King Jr. talks about? (D) Why did the house in 'My Grand Mother's House' go into silence? (E) In what sense does the fire forget its dead? (F) Is the speaker in 'The Soldier' afraid of death? (G) Name two countries in which English is used extensively. (H) Which speech came to be known as 'Received Pronunciation'? (I) Name the Middle English dialects. (J) Why is Macavity termed a "Criminal"?`, a:`<b>(A)</b> Our civilization depends on the domestication of animals and the invention of agriculture, and on the ideas of knowledge, speech, use of tools and writing that early man developed with great effort.<br><b>(B)</b> Nanukaka impressed Sohanlal Ratiram by his clever talk and grand manner. He posed as a person of great influence in Delhi and promised him impossible favours, which won Sohanlal's respect.<br><b>(C)</b> Martin Luther King Jr. talks of the trials and tribulations — the hardship, poverty, segregation and injustice — that Negroes have suffered for ages. He asks them to bear them bravely and without violence.<br><b>(D)</b> The house in 'My Grandmother's House' went into silence because the grandmother, who filled it with love and activity, died. After her death the house lost its life and became still and quiet.<br><b>(E)</b> The fire forgets its dead in the sense that it goes on burning new bodies without remembering those it has already burnt. The poet is pained by this forgetfulness and cruelty of the fire.<br><b>(F)</b> No, the speaker in 'The Soldier' is not afraid of death. He accepts it calmly and proudly, believing that his death on foreign soil will make that corner for ever England.<br><b>(G)</b> India and Nigeria are two countries where English is used extensively as a second language.<br><b>(H)</b> The speech of educated people in southern England, especially at the public schools and Oxford and Cambridge, came to be known as 'Received Pronunciation'.<br><b>(I)</b> The main Middle English dialects were Northern, East Midland, West Midland and Southern.<br><b>(J)</b> Macavity is termed a criminal because he is the master mind behind every crime in London — he steals important papers, the jewels and the milk — yet no one ever finds him at the place of the crime.`},
+{q:`Q6. Answer any three in about 100–200 words. (3 × 5 = 15)\n(A) Summary of poem: (i) Fire-Hymn (ii) Song of Myself (iii) Snake\n(B) Summary of prose: (i) How Free is the Press (ii) The Earth (iii) India Through a Traveller's Eyes\n(C) Note on Indian English / Indian Novel in English / English as a World Language\n(D) Match poets and works\n(E) Translate any five sentences into English`, a:`<b>(A)(i) Fire-Hymn:</b> K. N. Daruwala's poem describes the burning ghat where dead bodies are cremated. The poet has lost his child, who was burnt there. He feels that the fire has forgotten the dead it burnt, and he asks the fire to forgive him. The poem is a prayer for mercy and a protest against the cruelty of death.<br><b>(A)(ii) Song of Myself:</b> Walt Whitman's long poem celebrates himself and everything around him. He says 'I celebrate myself, and sing myself', and finds God and the soul in every object and creature. The poem praises nature, work, the body and democracy, and teaches that life is a continuous journey and death is only a change.<br><b>(A)(iii) Snake:</b> D. H. Lawrence describes how a snake came to his water-trough and drank. The poet liked the snake and felt honoured by its visit. But the voice of his education told him to kill it, and he threw a log at it. The snake vanished, and the poet was filled with regret, feeling he had missed a chance to be a king.<br><br><b>(B)(i) How Free is the Press:</b> Dorothy L. Sayers shows that the press is not really free. It is controlled by the owners, the advertisers and the public. The editor must please the money power and often hides or twists the truth. Real freedom of the press means the duty to tell the truth fearlessly, and very few papers have it.<br><b>(B)(ii) The Earth:</b> H. E. Bates tells the story of Benjy, a simple-minded man who is given hens by his parents and married to Florence. He works hard and becomes rich by the sale of eggs. But he becomes greedy for money and land. In the end he kills his own son's pet pigeons by mistake, and so loses his son's love.<br><b>(B)(iii) India Through a Traveller's Eyes:</b> Pearl S. Buck describes her visit to India. She met peasants, students and leaders and noticed the deep presence of religion in Indian life. She admired the simplicity and spirit of the people but also saw their poverty. She felt that India was a land of great contrasts, ruled by tradition and religion.<br><br><b>(C) Indian English:</b> Indian English is the variety of English used in India. It has its own vocabulary, pronunciation and style, and many Hindi and regional words have entered it. Writers like R. K. Narayan, Mulk Raj Anand, Raja Rao and Kamala Das have written in it, and it is used in education, law, media and business.<br><br><b>(D) Matching:</b><br>(a) K. N. Daruwala → (iii) Fire-Hymn<br>(b) Kamala Das → (v) My Grandmother's House<br>(c) Rupert Brooke → (iv) The Soldier<br>(d) D. H. Lawrence → (i) Snake<br>(e) John Keats → (ii) To Autumn<br><br><b>(E) Translation:</b><br>(i) Give the child an art.<br>(ii) The Ganga is a holy river.<br>(iii) I am going to the market.<br>(iv) When will you return home?<br>(v) He will go to Delhi today.<br>(vi) He has been ill for three days.<br>(vii) Patna is the capital of Bihar.<br>(viii) Do not sit here.`},
+{q:`Q7. Read the passage and answer the questions. OR Write a precis and give a suitable title.`, a:`<b>Passage answers:</b><br>(i) Floods and fire are the most common of all natural disasters.<br>(ii) At best scientists can recognize the potential for flooding in certain conditions.<br>(iii) Floods cause widespread damage and even death.<br>(iv) <i>Condition:</i> The condition of the patient is serious. <i>Disaster:</i> The flood was a great disaster.<br><br><b>OR — Précis of the passage on forgiveness:</b><br>Man is a mixture of good and evil and naturally commits mistakes. Jesus Christ forgave his tormentors, believing that they were ignorant. His life teaches us to forgive wrong-doers so that they may reform. By showing mercy to others, we rise to godliness.<br><b>Title:</b> The Power of Forgiveness`}
+];
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_aone_model1');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'aone_model1_english_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (A-ONE Model 1 English)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else document.getElementById('subjective-container').classList.remove('hidden');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Model paper me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
+};
+
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    if(q.r && !card.querySelector('.rsn')){ const rd=document.createElement('div'); rd.className='rsn mt-2 text-xs bg-yellow-50 border-l-4 border-yellow-400 p-2 rounded text-gray-700'; rd.innerHTML='<b>Reason:</b> '+esc(q.r); card.appendChild(rd); }
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'aone_model1_english_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (A-ONE Model 1 English)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'aone_model1_english_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","aone_model1_english_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+
+</body>
+</html>
