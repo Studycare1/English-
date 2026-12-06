@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - English XII A-ONE Model Paper 5</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Poppins','sans-serif']},colors:{primary:'#0ea5e9',primaryDark:'#0284c7',correct:'#10b981',wrong:'#ef4444'}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{background:radial-gradient(circle at 15% 20%,rgba(14,165,233,.15),transparent 40%),linear-gradient(135deg,#f0f9ff,#e0f2fe);min-height:100vh}
+.glass{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8)}
+.option-radio{display:none}
+.option-radio:checked+.option-label{background:#e0f2fe;border-color:#0ea5e9;font-weight:600}
+.option-radio:checked+.option-label .letter-box{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+.option-correct{background:#d1fae5!important;border-color:#10b981!important}
+.option-wrong{background:#fee2e2!important;border-color:#ef4444!important}
+.option-correct .letter-box{background:#10b981!important;color:#fff!important}
+.option-wrong .letter-box{background:#ef4444!important;color:#fff!important}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary inline-block select-none">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">English : XII (A-ONE Model Paper 5)</p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Section-A: 100 Objective Questions (attempt any 50) | <b>Time: 3h 15m</b></li>
+      <li>Section-B: Subjective questions (for reference)</li>
+      <li>No negative marking.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none mb-6 text-lg" placeholder="Enter Your Name">
+  <div class="text-center"><button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg text-lg" onclick="startQuiz()">Start Test</button></div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Model Paper 5 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Subjective)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2"><div id="desc-ans-container" class="space-y-3"></div></div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center">
+      <h3 class="text-lg font-bold mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-gray-500 bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-6xl mx-auto my-6 p-4 rounded-2xl shadow-xl" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name / IP / device" class="px-3 py-2 border rounded-lg text-sm w-64">
+    <button class="bg-primary text-white font-bold py-2 px-4 rounded-lg text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-gray-200 font-bold py-2 px-4 rounded-lg text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Tab Sw.</th><th class="p-3">Device</th><th class="p-3">IP</th></tr></thead>
+      <tbody id="admin-table-body" class="divide-y"></tbody>
+    </table>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+const app=initializeApp({
+  apiKey:"AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",authDomain:"studycare-physics.firebaseapp.com",
+  databaseURL:"https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"studycare-physics",
+  storageBucket:"studycare-physics.firebasestorage.app",messagingSenderId:"72712119080",appId:"1:72712119080:web:4476868e6eb2b4ad28661d"});
+const db=getDatabase(app);
+const NODE='english_model5_results';
+
+const LETTERS=['A','B','C','D'];
+// Format: question|A|B|C|D|answer
+const D=`He was pleased with the news. (Choose the correct active voice)|The news pleased him.|The news will please him.|The news should please him.|Him pleased by the news.|A
+You ........ drive fast; there is speed limit here. (Choose the best auxiliary verb)|ought not|need not|must not|used not|C
+I ........ all day but I haven't finished my task yet. (Choose the correct tense form)|am working|will be working|was working|have been working|D
+She said that she had lost her key. (Choose the correct direct narration)|She said, "I have lost my key."|She says, "I have lost my key."|She is saying, "I have lost her key."|She was saying, "I have lost my key."|A
+She ........ a beautiful dress. (Choose the correct tense form)|have bought|might bought|has bought|will bought|C
+The culprit was sentenced to five years in prison. (Meaning of 'sentenced')|disappointed|cheated|convicted|avoided|C
+Choose the correct sentence:|The air in these classrooms smells fresh.|The air in the classroom smelling fresh.|The air in classrooms smell fresh.|The air in these classrooms smelled fresh.|A
+Tell the truth. Be silent. (Choose the correct combination)|Truth tell or be silent.|Silent be or tell the truth.|Telling the truth and be silent.|Tell the truth or be silent.|D
+He ........ of the deal at the last moment. (Choose the correct option)|act on|backed out|ask for|back up|B
+A soldier should value honour ........ life. (Choose the correct preposition)|after|against|above|about|C
+Choose the correctly spelt word:|Supply|Saply|Supli|Sapley|A
+Choose the correct synonym of 'Barren':|Sterile|Approach|Parcel|Punish|A
+Give one word substitution 'One who eats flesh':|Incorrigible|Vegetarian|Cannibal|Parasite|C
+The rise and fall ........ caused by the storm. (Choose the correct option)|is|has|were|have|A
+His garden is very large. (Choose the correct antonym of 'large')|small|big|enormous|huge|A
+He said to me, "You needn't wait." (Choose the correct indirect narration)|He told me that I didn't need to wait.|He says to me to not wait.|He asked me to not wait.|He said to me to not wait.|A
+Choose the correctly spelt word:|Necessary|Nissasary|Nicsisary|Necessary|A
+Try to come ........ hour before the class starts. (Choose the correct option)|a|an|the|no article|B
+One of the teachers ........ next door to my uncle. (Choose the correct option)|live|lives|live in|living|B
+Choose the correct sentence:|They don't like to him.|Don't like to him.|They don't like him.|They not liking him.|C
+I want to ........ in America. (Choose the correct phrase)|settle down|set apart|see about|set forth|A
+Spread a cloth ........ the table. (Choose the correct option)|at|in|for|over|D
+........ I use your phone? (Choose the correct auxiliary verb)|May|Need|Ought|Have|A
+Shut all the doors. (Choose the correct passive voice)|Let all the doors be shut.|Shut the doors all should be.|Doors should be shut.|Must the doors be shut.|A
+Tibet is ........ the north of India. (Choose the correct preposition)|at|for|above|to|D
+The poor lady poisoned ........ (Choose the correct reflexive pronoun)|herself|itself|himself|themselves|A
+We should ........ our elders. (Choose the correct option)|respecting|respected|to respect|respect|D
+Let us do this work, ........? (Choose the correct option)|shall we|should we|shan't we|won't we|A
+She ........ her hand. (Choose the correct option)|waive|waived|weave|wave|D
+A large number of cattle ........ grazing in the field. (Choose the correct option)|is|are|have|had|B
+The committee ........ divided on the issue. (Choose the correct option)|was|were|has|have|A
+Where there is smoke there is fire. (Choose the correct negative sentence)|There is no smoke without fire.|Smoke is none there without fire.|Fire is not there without any smoke.|Without smoke there is none fire.|A
+Radha sings ........ (Choose the correct option)|delighted|delight|delightfully|in delight|C
+Choose the incorrect sentence:|He has no influence on me.|His father insisted on paying.|Can he succeed in business?|We are sorry about that men.|D
+........ your statement. (Choose the correct option)|Finish|Finishing|Finishes|Had finish|A
+Choose the correctly spelt word:|Complainte|Complain|Cumplane|Complean|B
+He was placed ........ two girls. (Choose the correct preposition)|at|among|between|from|C
+He is slow. He is sure. (Choose the correct combination)|He is slow and he is sure.|He is slow but he is sure.|Sure he is but slow.|Slow he is and sure.|B
+He said to the boys, "You should do your duty." (Choose the correct indirect speech)|I said to the boys to do their duties.|I asked the boys about their duties.|The boys were asked to do their duties by me.|I told the boys that they should do their duty.|D
+........ they help us? (Choose the correct option)|Might|May|Will|Could|C
+The ........ of our school is very strict. (Choose the correct option)|Principle|Principaled|Principles|Principal|D
+........ milk is good for health. (Choose the correct option)|Drunk|Drinking|Drank|Drink|B
+Choose the correct sentence:|Work hard might you should not fail.|Work hard lest you should fail.|Work hard lest you should not fail.|Work hard lest you could fail.|B
+What are the main ingredients ........ this dish? (Choose the correct preposition)|about|to|of|at|C
+........ Alps are the longest mountain in Europe. (Choose the correct article)|a|an|the|no article|C
+Choose the correctly spelt word:|Duration|Derution|Deration|Dirution|A
+This box contains twelve coins. (Choose the correct passive voice)|Twelve coins are contained by the box.|Twelve coins have been contained by this box.|Twelve coins are in the box.|Twelve coins are contained in this box.|D
+One who speaks for others is a ........ (Choose the correct option)|spokesman|photographer|mortal|elder|A
+The synonym of 'yearly' is ........|Fibre|Amount|Annual|Track|C
+The door has been broken. (Choose the correct active voice)|He broke the door.|Someone has broken the door.|They break the door.|People are breaking the door.|B
+The antonym of 'wide' is ........|Spacious|Broad|Limit|Narrow|D
+We arrived ........ the station an hour late. (Choose the correct preposition)|about|in|at|of|C
+This is a ........ house. (Choose the correct option)|spacious|specious|strait|route|A
+She hasn't ........ money. (Choose the correct option)|many|few|any|some|C
+He lives ........ away from school than I do.|father|farther|further|either|B
+Choose the odd one out:|Beautiful|Charming|Nice|Beginning|D
+India will become ........ super power shortly. (Choose the correct option)|a|an|the|no article|A
+How many ........ are available for the spectators? (Choose the correct option)|menu|map|cards|tickets|D
+I must ........ my shoes mended. (Choose the correct option)|had|has|are|have|D
+I shall be absent ........ tomorrow. (Choose the correct preposition)|at|from|since|by|B
+"Many thrust their advice upon India, and she remains steady" is taken from ........|Indian Civilization and Culture|Bharat is My Home|The Earth|I Have a Dream|A
+"I pledge my loyalty to my country irrespective of religion or language," is taken from ........|I Have a Dream|India Through a Traveller's Eyes|Bharat is My Home|The Earth|C
+The basket which Nanukaka gave to the narrator had a ........ in it.|puppy|kitten|sparrow|parrot|B
+Martin Luther King, Jr. understands that some of the Negroes have come out of great ........|colonies|happiness|trials and tribulations|population|C
+Russell was awarded ........ in 1950.|Sahitya Academy Award|Booker Prize|Nobel Peace Prize|Nobel Prize in Literature|D
+'(The) State is not the master but the servant of the people' is taken from ........|The Artist|A Marriage Proposal|How Free is the Press|A Pinch of Snuff|C
+Infant and mother ........ is greater in traditional birth.|survival|relation|mortality|tension|C
+When we speak of 'the freedom of the Press', we usually mean freedom from the direction by the ........|NGOs|Semi-government|Corporate|Government|D
+"It is possible that a hen, being a simple creature, thrives best on simple treatment" is taken from ........|The Earth|A Marriage Proposal|How Free is the Press|A Pinch of Snuff|A
+Pearl S. Buck had learnt about ........ from his father.|Jainism|Hinduism|Buddhism|Christianity|D
+Chookbookoy and Lomov start ........ with each other.|arguing|singing|dancing|swimming|A
+But at night when they get sleepy they always go to their ........ and sleep in their embrace.|brothers|sisters|aunts|mothers|D
+Who was scolded for painting pictures?|Seibei's sister|Seibei's aunt|Seibei|Seibei's mother|C
+According to Pearl S. Buck, the main quality of a leader is ........|selflessness|communalism|dishonesty|treachery|A
+Johnson was a poor ........|carpenter|teacher|doctor|farmer|D
+'Nor in the hope the world can show, A fitter Love for me;' is taken from ........|Sweetest Love, I Do Not Go|An Epitaph|Fire-Hymn|Song of Myself|A
+The voice of education told him to ........|hug the snake|eat the snake|kill the snake|tie the snake|C
+"I celebrate myself, and sing myself, And what I assume you shall assume" is taken from ........|Song of Myself|Ode to Autumn|Snake|Fire-Hymn|A
+Poetry to Auden was ........|a plaything|a toy|a memory|a serious game|D
+'Close bosom-friend of the maturing sun;' is taken from ........|Song of Myself|Ode to Autumn|Snake|Fire-Hymn|B
+Who was light of step and heart?|An old lady|A wicked lady|An ugly lady|A beautiful lady|D
+'That there's some corner of a foreign field That is for ever ........'|England|Ireland|America|Australia|A
+'You may seek him in the basement, You may look up in the air' – Who is the poet looking for?|Macavity|Rabbit|Fakir|Parrot|A
+'Once strolling at dawn past river-bank and ghat' is taken from ........|Snake|Fire-Hymn|Ode to Autumn|An Epitaph|B
+'I picked up a clumsy log And threw it at the water trough with a clatter' is taken from ........|An Epitaph|The Soldier|Ode to Autumn|Snake|D
+Who wrote 'Summer in Calcutta'?|Kamala Das|K. N. Daruwala|T. S. Eliot|D. H. Lawrence|A
+Macavity is called ........|A Naughty Paw|An Angry Paw|The Hidden Paw|The Silent Paw|C
+How many times does the poet use the word 'England' or 'English' in the poem 'The Soldier'?|8|6|7|9|B
+Who wrote an epitaph for the beautiful lady?|T. S. Eliot|John Donne|D. H. Lawrence|Walter de la Mare|D
+The ........ forgets its deeds.|fire|air|water|soil|A
+The Saxons called their languages ........|English|Englisic|Englese|Jeules|B
+The Authorized Version of the Bible helped in ........ English.|subjugating|suppressing|freeing|simplifying|D
+Close contact with the ........ had an unavoidable effect on the language of the Anglo-Saxons.|Greeks|Celtics|French|Scandinavians|D
+Who wrote 'Piers the Plowman'?|Gower|Langland|Wyclif|Chaucer|B
+Who wrote 'The Merchant of Venice'?|Shakespeare|Jonson|Bacon|Spenser|A
+English is used as a foreign language in ........|Nigeria|Mexico|Botswana|Singapore|B
+British English is widely recognized as ........|native language|foreign language|world language|difficult language|C
+The word 'drama' comes from ........|Latin|Scandinavian|Indian|Greek|D
+Who wrote 'Untouchable'?|R. K. Narayan|M. R. Anand|B. C. Chattopadhyay|R. N. Tagore|B
+Which language is not our native language?|English|Tamil|Malayalam|Hindi|A`;
+const questions=D.split('\n').map(r=>{const a=r.split('|');return{q:a[0],o:a.slice(1,5),a:a[5].trim()};});
+const TOTAL=questions.length;
+
+const sub=[
+['Q1. Essay (150–200 words) on any one: (A) Independence Day (B) Corruption',''],
+['Q2. Explain any one: (A) The more we indulge in our passions, the more unbridled they become. (B) He took out his cheque-book and wrote a cheque for a thousand rupees. (C) He even took it along to school and used to polish it under his desk in class-time. (D) The common people lived independently and followed their agricultural occupation.',''],
+['Q3. Explain any one: (A) They sitting careless on a granary floor, / Their hair soft-lifted by the winnowing wind; (B) A pulse in the eternal mind, no less / Gives, somewhere back the thoughts by England given; (C) The red-breast whistles from a garden-croft, / And gathering swallows twitter in the skies. (D) And yet those voices: / If you were not afraid, you would kill him!',''],
+['Q4. Write a letter to your cousin asking about the preparation of his upcoming examination. OR write an application to the Principal requesting permission to organize a cultural event in school.',''],
+['Q5. Answer any five (40–50 words each): (A) Why did the writer not mind heating in the opposite corner of the room? (B) Are there restrictions on the Press in time of war? (C) Why did Benjy want to marry Florence? (D) What does the poet observe in summer? (E) How does human life become miserable? (F) What made Seibei\'s heart beat faster? (G) What is a masque? (H) Dramatic structure of a tragedy? (I) Impact of the Norman conquest on English vocabulary? (J) What standardized English spelling and pronunciation?',''],
+['Q6. Answer any three (100–120 words): (A) Summary of one poem: Sweetest Love, I Do Not Go / An Epitaph / My Grandmother\'s House. (B) Summary of one prose piece: A Child is Born / How Free is the Press / Indian Civilization and Culture. (C) Note on dialects of Middle English OR How can we improve our English? OR importance of English.',''],
+['Q6(D). Match poets with works: (a) T. S. Eliot (b) D. H. Lawrence (c) John Keats (d) Kamala Das (e) Rupert Brooke','(a)–(iii) Macavity: The Mystery Cat, (b)–(iv) Snake, (c)–(v) Ode to Autumn, (d)–(i) My Grandmother\'s House, (e)–(ii) The Soldier'],
+['Q6(E). Translate any five: (i) तुम क्यों उदास हो? (ii) यदि वर्षा होगी तो हम खेलने बाहर नहीं जाएँगे। (iii) प्रायः गरीब लोग ईमानदार होते हैं। (iv) वे मेरे मित्र हैं। (v) जोर से मत बोलो। (vi) आपलोग बाजार कब जाओगे? (vii) शराब पीना स्वास्थ्य के लिए हानिकारक है। (viii) क्या मैं अमीर होता।','(i) Why are you sad? (ii) If it rains, we shall not go out to play. (iii) Generally, poor people are honest. (iv) They are my friends. (v) Do not speak loudly. (vi) When will you go to the market? (vii) Drinking wine is harmful for health. (viii) Had I been rich!'],
+['Q6(F). Match authors with works: (a) Shiga Naoya (b) Germaine Greer (c) Anton Chekhov (d) Martin Luther King, Jr. (e) H. E. Bates','(a)–(iv) The Artist, (b)–(iii) A Child is Born, (c)–(v) A Marriage Proposal, (d)–(ii) I Have A Dream, (e)–(i) The Earth'],
+['Q7. Passage (drilling for oil): (i) What is drilling? (ii) Where is drilling usually done? (iii) What does the rate of drilling depend upon? (iv) Make sentences with: Rock, Platform. OR write a précis of the passage on child labour with a title.','(i) Making a deep well into the earth, often to get oil. (ii) Usually on dry land (also under lakes or seas using a special platform). (iii) The kind of rock being drilled. (iv) The rock was very hard. / The speaker stood on a high platform.']
+];
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById('desc-ans-container').innerHTML=sub.map(s=>`<div class="p-4 rounded-xl bg-white shadow-sm"><p class="font-semibold text-gray-800 text-sm">${s[0]}</p>${s[1]?`<div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg mt-2"><b>Ans:</b> ${s[1]}</div>`:''}</div>`).join('');
+});
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let userName="",userAnswers=new Array(TOTAL).fill(null),clickHistory={},timeLeft=195*60,timerInterval=null,startTime=0,submitted=false,hasNotified50=false;
+let userIP="Unknown",userLocation="Unknown",deviceModel="Unknown",beh={tabSwitches:0,rightClicks:0,copyAttempts:0},adminData=[];
+document.addEventListener('visibilitychange',()=>{if(document.hidden)beh.tabSwitches++;});
+document.addEventListener('contextmenu',()=>{beh.rightClicks++;});
+document.addEventListener('copy',()=>{beh.copyAttempts++;});
+
+function getModel(){const ua=navigator.userAgent;if(/iPhone/i.test(ua))return"Apple iPhone";if(/iPad/i.test(ua))return"Apple iPad";if(/Macintosh/i.test(ua))return"Apple Mac";if(/Android/i.test(ua)){const m=ua.match(/Android\s[0-9.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);return m&&m[1]!=="K"?m[1].trim():"Android Device";}if(/Windows/i.test(ua))return"Windows PC";if(/Linux/i.test(ua))return"Linux Device";return"Unknown";}
+async function getIP(){try{const r=await fetch('https://ipwho.is/');const d=await r.json();if(d.ip){userIP=d.ip;userLocation=[d.city,d.region,d.country].filter(Boolean).join(', ');}}catch(e){userIP="Blocked";}}
+deviceModel=getModel();
+getIP().then(async()=>{
+  try{
+    const c=ref(db,'global_counter_english_model5');
+    const res=await runTransaction(c,v=>(v||0)+1);
+    if(!res.committed)return;
+    await push(ref(db,NODE),{name:`User ${res.snapshot.val()}`,event:"Website Visit",score:0,correct:0,wrong:0,unattempted:0,ip:userIP,location:userLocation,deviceModel,behavioralData:beh,timestamp:new Date().toLocaleString(),ts:Date.now()});
+  }catch(e){console.error(e);}
+});
+
+let tc=0,tt;
+document.getElementById('main-title').addEventListener('click',()=>{tc++;if(tc===1)tt=setTimeout(()=>tc=0,1500);else if(tc===4){clearTimeout(tt);tc=0;openAdmin();}});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){alert("Please enter your name!");return;}
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  renderQuestions();updateProgress();startTime=Date.now();startTimer();
+};
+function renderQuestions(){
+  document.getElementById('all-questions-container').innerHTML=questions.map((q,i)=>`
+  <div class="bg-white/80 rounded-2xl p-4 md:p-6 mb-4 shadow-sm border-l-4 border-l-primary question-card" data-qindex="${i}">
+    <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base">Q${i+1}. ${esc(q.q)}</div>
+    <div class="flex flex-col gap-2">${q.o.map((o,k)=>`
+      <label class="block cursor-pointer"><input type="radio" name="q${i}" class="option-radio" onchange="selectOption(${i},'${LETTERS[k]}')">
+      <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm">
+        <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3">${LETTERS[k]}</span>
+        <span class="text-sm md:text-base text-gray-700">${esc(o)}</span></div></label>`).join('')}</div>
+  </div>`).join('');
+}
+window.switchTab=function(t){
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('bg-primary','text-white');b.classList.add('bg-gray-200','text-gray-800');});
+  const a=document.getElementById('tab-'+t);a.classList.remove('bg-gray-200','text-gray-800');a.classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.toggle('hidden',t!=='obj');
+  document.getElementById('subjective-container').classList.toggle('hidden',t==='obj');
+};
+window.selectOption=function(i,l){
+  if(submitted)return;
+  userAnswers[i]=l;(clickHistory[i]=clickHistory[i]||[]).push({opt:l,time:Math.floor((Date.now()-startTime)/1000)});
+  updateProgress();
+  if(userAnswers.filter(a=>a!==null).length===50&&!hasNotified50){hasNotified50=true;alert("⚠️ Bihar Board me sirf 50 MCQ attempt karne hain! Aapne 50 attempt kar liye hain.");}
+};
+function updateProgress(){document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`;}
+function startTimer(){
+  const d=document.getElementById('timer-display');clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){clearInterval(timerInterval);alert("Time up! Test submitted.");submitQuiz("Timeout");return;}
+    timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;d.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+}
+window.promptSubmit=function(){
+  if(submitted)return;
+  const left=userAnswers.filter(a=>a===null).length;
+  if(confirm(left>0?`You left ${left} questions unattempted. Submit?`:"Submit your test?"))submitQuiz("Manual Submit");
+};
+function submitQuiz(reason){
+  if(submitted)return;clearInterval(timerInterval);submitted=true;
+  let correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{const u=userAnswers[i];if(u===null)skipped++;else if(u===q.a)correct++;else wrong++;});
+  const pct=Math.round(correct/TOTAL*100);
+  const sd=document.getElementById('inline-score-display');sd.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=correct;
+  document.getElementById('inline-percentage').innerText=pct+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+  questions.forEach((q,i)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${i}"]`);if(!card)return;
+    card.querySelectorAll('.option-label').forEach((lb,k)=>{
+      const l=LETTERS[k];lb.style.pointerEvents='none';
+      if(l===q.a)lb.classList.add('option-correct');
+      else if(userAnswers[i]===l)lb.classList.add('option-wrong');
+    });
+  });
+  const btn=document.getElementById('submit-btn');btn.innerText="✅ Test Submitted";btn.disabled=true;btn.classList.add('opacity-60');
+  setTimeout(()=>sd.scrollIntoView({behavior:'smooth',block:'center'}),100);
+  const secs=Math.floor((Date.now()-startTime)/1000);
+  let tc2=0;Object.values(clickHistory).forEach(a=>tc2+=a.length);
+  push(ref(db,NODE),{name:userName,event:"Test Submitted",score:correct,correct,wrong,unattempted:skipped,timeTaken:`${Math.floor(secs/60)}m ${secs%60}s`,totalClicks:tc2,ip:userIP,location:userLocation,deviceModel,behavioralData:beh,submitReason:reason,timestamp:new Date().toLocaleString(),ts:Date.now(),answers:userAnswers,clickHistory}).catch(e=>console.error(e));
+}
+function openAdmin(){
+  ['start-screen','quiz-screen'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('admin-screen').classList.remove('hidden');loadAdminData();
+}
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body');tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading...</td></tr>';
+  get(ref(db,NODE)).then(s=>{
+    if(!s.exists()){tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data yet.</td></tr>';return;}
+    adminData=[];s.forEach(c=>{const v=c.val();if(v&&typeof v==='object')adminData.push(v);});
+    adminData.sort((a,b)=>(b.ts||0)-(a.ts||0));renderAdmin(adminData);
+  }).catch(e=>{tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500">Error: ${esc(e.message)}</td></tr>`;});
+};
+function renderAdmin(data){
+  document.getElementById('admin-table-body').innerHTML=data.map(d=>`<tr><td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${d.event==='Website Visit'?'Visit':'Test'}</td><td class="p-3 font-bold">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td><td class="p-3 text-correct">${esc(d.correct)}</td><td class="p-3 text-wrong">${esc(d.wrong)}</td><td class="p-3">${esc(d.behavioralData?d.behavioralData.tabSwitches:0)}</td><td class="p-3 text-xs">${esc(d.deviceModel)}</td><td class="p-3 text-xs">${esc(d.ip)}</td></tr>`).join('');
+}
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  renderAdmin(adminData.filter(d=>[d.name,d.ip,d.deviceModel].some(x=>x&&String(x).toLowerCase().includes(q))));
+};
+</script>
+</body>
+</html>
