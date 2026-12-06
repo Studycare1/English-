@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - English XII PYQ 2025 (Forensic)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = { theme: { extend: { fontFamily: { sans: ['Poppins','sans-serif'] }, colors: { primary:'#0ea5e9', primaryDark:'#0284c7', correct:'#10b981', wrong:'#ef4444', unattempted:'#94a3b8' } } } }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body { background: radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 40%), radial-gradient(circle at 85% 10%, rgba(56,189,248,.15), transparent 40%), linear-gradient(135deg,#f0f9ff 0%,#e0f2fe 100%); min-height:100vh; }
+  .glass { background: rgba(255,255,255,.85); backdrop-filter: blur(12px); border:1px solid rgba(255,255,255,.8); }
+  .option-radio { display:none; }
+  .option-radio:checked + .option-label { background:#e0f2fe; border-color:#0ea5e9; font-weight:600; transform:scale(.99); }
+  .option-radio:checked + .option-label .letter-box { background:#0ea5e9; color:#fff; border-color:#0ea5e9; }
+  @keyframes popIn { 0%{opacity:0;transform:scale(.95)} 100%{opacity:1;transform:scale(1)} }
+  .hl { background:#fef08a; color:#854d0e; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-correct { background:#d1fae5; color:#065f46; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .hl-wrong { background:#fee2e2; color:#991b1b; padding:1px 4px; border-radius:4px; font-weight:600; }
+  .fingerprint-hash { font-family:monospace; font-size:10px; background:#e2e8f0; padding:2px 4px; border-radius:4px; word-break:break-all; }
+  .option-correct { background-color:#d1fae5 !important; border-color:#10b981 !important; }
+  .option-wrong { background-color:#fee2e2 !important; border-color:#ef4444 !important; }
+  .option-correct .letter-box { background:#10b981 !important; color:#fff !important; border-color:#10b981 !important; }
+  .option-wrong .letter-box { background:#ef4444 !important; color:#fff !important; border-color:#ef4444 !important; }
+  #desc-ans-container svg{max-width:100%;height:auto;display:block;margin:8px auto;color:#1e3a8a}
+  #desc-ans-container table{border-collapse:collapse;margin:6px 0;font-size:13px}
+  #desc-ans-container td,#desc-ans-container th{border:1px solid #bae6fd;padding:4px 7px}
+  #desc-ans-container th{background:#e0f2fe}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2 relative">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary cursor-pointer inline-block select-none drop-shadow-md">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">English : XII PYQ 2025 </p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions for Candidates:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Total Objective Questions: 100 (Answer any 50) | <b>Time:50m</b></li>
+      <li>Section-B: Subjective / Explanatory Questions (Q101–139)</li>
+      <li>No negative marking for wrong answers.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none mb-6 transition-all text-lg" placeholder="Enter Your Name">
+  <div class="text-center">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all active:scale-95 text-lg" onclick="startQuiz()">Start Test</button>
+  </div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">English M-6 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg shadow-inner" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Descriptive)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2">
+    <div id="desc-ans-container" class="space-y-4"></div>
+  </div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl transition-all active:scale-95 text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center animate-[popIn_.3s_ease-out]">
+      <h3 class="text-lg font-bold text-gray-800 mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div class="w-px h-12 bg-gray-300 hidden md:block"></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-unattempted bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-7xl mx-auto my-6 p-4 md:p-6 rounded-2xl shadow-xl overflow-hidden" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel (Forensic Mode)</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search by Name, IP, Device..." class="px-3 py-2 border rounded-lg outline-none text-sm w-64">
+    <button class="bg-primary hover:bg-primaryDark text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="exportToCSV()">Export CSV</button>
+    <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded-lg shadow transition-all text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl shadow-inner bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr>
+        <th class="p-3">Date & Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th>
+        <th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Clicks</th><th class="p-3">Tab Switches</th><th class="p-3">Device Model</th>
+      </tr></thead>
+      <tbody id="admin-table-body" class="divide-y divide-gray-200"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="userModal" class="hidden fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex justify-center items-center p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[95vh] flex flex-col overflow-hidden animate-[popIn_.2s_ease-out]">
+    <div class="flex justify-between items-center p-4 border-b bg-gray-50">
+      <h2 id="modal-title" class="text-xl font-bold text-primary truncate">User Forensics</h2>
+      <button onclick="closeModal()" class="text-gray-500 hover:text-red-500 text-3xl leading-none">&times;</button>
+    </div>
+    <div id="modal-body" class="p-4 md:p-6 overflow-y-auto space-y-6 text-sm md:text-base"></div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",
+  authDomain: "studycare-physics.firebaseapp.com",
+  databaseURL: "https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "studycare-physics",
+  storageBucket: "studycare-physics.firebasestorage.app",
+  messagingSenderId: "72712119080",
+  appId: "1:72712119080:web:4476868e6eb2b4ad28661d"
+};
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+window.firebaseDB = database; window.firebaseRef = ref; window.firebasePush = push; window.firebaseRunTransaction = runTransaction; window.firebaseGet = get;
+
+const TG_BOT_TOKEN = 'YOUR_BOT_TOKEN_HERE';
+const TG_CHAT_ID = 'YOUR_CHAT_ID_HERE';
+async function sendTelegramNotification(message) {
+  if (TG_BOT_TOKEN === 'YOUR_BOT_TOKEN_HERE' || TG_CHAT_ID === 'YOUR_CHAT_ID_HERE') return;
+  try { await fetch(`https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({chat_id:TG_CHAT_ID,text:message,parse_mode:'HTML'}) }); } catch(e){}
+}
+
+const LETTERS = ['A','B','C','D'];
+
+// ================== ENGLISH M-6 (BSEB 2025) — 100 MCQs ==================
+const D=`Have you .................... Amrita?|see|saw|seeing|seen|D
+She .................... know the answer.|have|ought|might|did|C
+The house caught fire. All the books were burnt.|As the house caught fire and all the books were burnt|The house having caught fire, all the books were burnt|All the books were burnt, the house caught fire|As the books burnt, the house caught fire|B
+Choose the correctly spelt word:|Genuine|Genune|Gennuine|Gennune|A
+Veena had written a letter.|A letter had been written by Veena|A letter is wrote by Veena|A letter was written by Veena|Write a letter by Veena|A
+He is wiser than you.|He is not wise than you|He is not the wisest man|You are not so wise as he|You are not wiser than you|C
+Her employer always finds fault .................... her.|by|in|with|to|C
+Let us have .................... drink now.|a|the|an|any|A
+My friend and I .................... our homework everyday.|do|does|have|has done|A
+The cat is hiding .................... the bed.|in|under|on|between|B
+.................... of my friends are coming to the party.|The number|Much|Most|Mere|C
+I can’t believe .................... my purse at home.|I forget|I have forget|I forgotten|I forgot|D
+He is the .................... of the two brothers.|younger|more young|young|youngest|A
+The cake tasted .................... sweet that I couldn’t finish it.|so|very|such|too|A
+The teacher said, “Is anyone there?”|The teacher asked if anyone was there|The teacher will ask if anyone was there|The teacher had said if anyone was there|The teacher will say if anyone was there|A
+We .................... be punctual.|ought|might|may|must|D
+Is Hindi spoken by them?|Do they speak Hindi?|Speak Hindi will they?|Should they speak Hindi?|Hindi must they speak?|A
+Smita is rich. Smita is a miser.|Smita is rich, still she is not a miser|Smita is rich, still she is a miser|Smita is not rich, still she is a miser|Smita is rich, still she was a miser|B
+Shyam teaches Mathematics .................... English.|across|besides|beside|over|B
+You take it very easy, .................... ?|didn’t you|mustn’t you|won’t you|don’t you|D
+I am going to ....................|cutting my hair|hair cut|have my hair cut|cut my hair up|C
+Choose the correct spelling:|Suced|Sicued|Succeed|Suceud|C
+He speaks .................... French nor English.|either|and|or|neither|D
+The synonym of ‘Genuine’ is|Pleasant|Angry|Graceful|Real|D
+The antonym of ‘Admit’ is|Confess|Accept|Deny|Comply|C
+The synonym of ‘Strategy’ is|Fame|Criminal|Plan|Invasion|C
+The antonym of ‘Common’ is|Ordinary|Rare|Natural|Beautiful|B
+The synonym of ‘Justify’ is|Attack|Explain|React|Erase|B
+The antonym of ‘Duplicate’ is|Copy|Clone|Original|Photostat|C
+He is a straightforward man and keeps flatterers .................... .|at any rate|at arm’s length|all the rage|all told|B
+He declared his .................... .|innocence|innocently|innocent|by innocent|A
+They were surprised .................... hear him sing.|by|to|at|of|B
+He has properly .................... the rules and regulations.|understand|to understand|understood|understanding|C
+...................., a borrower nor a lender be.|Either|Nor|Neither|Or|C
+India is progressing ______________.|by leaps and bounds|by fits and starts|by body and soul|by hook or by crook|A
+I want to take __________ classes this year.|less|little|fewer|any|C
+Do you think we will be unhappy _________ ?|ever|forever|never|not|B
+I have nothing ___________ to say.|further|neither|farther|either|A
+London is the _________ city in England.|larger|largest|more large|large|B
+I am not ill, but I am _________ tired.|a little|a few|some|few|A
+Are they not cheating us?|Are we not being cheated?|Are we being not cheated?|Are not we being cheated?|Are we being cheated?|A
+He said, “I am going to college just now.”|He said that he was going to college just now.|He asked that he was going to college just then.|He said that he was going to college just then.|He asked that he was going to college just now.|C
+Have some more tea, ___________ ?|won’t you|must you|can you|should you|A
+The rise and fall of the tide _________ due to lunar influence.|are|is|were|have|B
+The children locked __________ up in the cupboard.|their|himself|them|themselves|D
+The synonym of ‘Concealed’ is|Covered|Sealed|Closed|Hidden|D
+The antonym of ‘Urban’ is|Rustic|Rural|Civil|Foreign|B
+‘To make both ends meet’ means|to buy costly articles|to live within one’s income|live a luxurious life|to please all people|B
+The examination will begin _________ Monday.|from|at|in|on|D
+I sing __________.|badly|lately|largely|orderly|A
+Choose the correct sentence:|Neither of the girls solves its task|Neither of the girls solves her task|Neither of the girls solves their task|Neither of the girls solve her tasks|B
+A variety of music __________ available here.|is|are|has|have|A
+I have lived in this town _________ childhood.|in|for|at|since|D
+Choose the correct spelling:|Terrorism|Turrism|Taerorism|Tearism|A
+We arrived on _________ fourth of July.|a|the|an|none|B
+The ladder leaned _________ the wall.|against|for|at|in|A
+Choose the correct spelling:|Exploiete|Expluit|Exploit|Expleat|C
+I __________ swim across the river.|can|dare|need|may have|A
+_________ they played well, they could not win.|Though|Even though|Even if|May though|A
+I always __________ the poor.|help|helped|helping|has helping|A
+Gandhiji completely dominated Indian politics|from 1915 till 1948|from 1917 till 1947|from 1920 till 1950|from 1930 till 1952|B
+Nanukaka went to the _________ Auto Dealers.|Sikka|Alankar|Rikka|Kia|B
+_________ got the Nobel Prize in literature in 1950.|Mahatma Gandhi|Dr. Zakir Hussain|H. E. Bates|Bertrand Russell|D
+_________ is the chief source of revenue of a newspaper.|Companies|Donation|Advertisement|Government|C
+Who became the President of India in 1967?|Dr. S. Radhakrishnan|Dr. Rajendra Prasad|Dr. Zakir Hussain|Dr. A.P.J. Abdul Kalam|C
+Who was one of the greatest orators in American history?|H. E. Bates|Johnson|Martin Luther King, Jr.|Walt Whitman|C
+_________ is told by an aunt.|Jupthoka|Rupthoka|Supthoka|Tupthoka|B
+H. E. Bates belonged to _________.|Austria|Germany|France|Britain|D
+The food in Indian villages was served on _________ leaves.|banana|banyan|papaya|mango|A
+Chubukov is a ________.|teacher|landowner|doctor|farmer|B
+________ wants to gladly accept death.|John Keats|John Donne|Walt Whitman|T. S. Eliot|A
+‘Leaves of Grass’ was published in ________.|1892|1855|1860|1872|B
+‘Nature without check with original ________.’|human beings|birds|energy|spear|C
+Autumn starts with the departure of ________ season.|spring|winter|rainy|summer|D
+________ wrote a number of children-poems.|T. S. Eliot|W. B. Yeats|D. H. Lawrence|Walter de la Mare|D
+‘A pulse in the eternal mind’ is from|Snake|Song of Myself|Ode to Autumn|The Soldier|D
+Macavity is called|The Hidden Paw|The Naughty Paw|The Mysterious Paw|The Exposed Paw|A
+Tower of Silence is related to|Parsis|Sikhs|Hindus|Christians|A
+A ________ is mentioned in the poem ‘Snake’.|Peepal Tree|Mango Tree|Banyan Tree|Carob Tree|D
+________ spent her childhood days with her grandmother.|Indira Gandhi|Mamta Kalia|Kamala Das|Mahadevi Verma|C
+The English language is much younger than ________.|Latin|Persian|Greek|All of these|D
+T. S. Eliot is a ________ poet.|20th Century|17th Century|18th Century|16th Century|A
+Old English Period covers|AD 449 – AD 1066|AD 1100 – AD 1149|AD 1067 – AD 1099|AD 1150 – AD 1500|A
+Who wrote ‘Endymion’ and ‘Hyperion’?|William Wordsworth|P. B. Shelley|John Keats|S. T. Coleridge|C
+In England Printing Press was invented in ________.|1475|1477|1476|1478|C
+Who wrote ‘Mac Flecknoe’?|John Dryden|Lord Byron|Alexander Pope|John Keats|A
+About ________ Christianity began to spread in England.|AD 400|AD 600|AD 500|AD 700|B
+Who is known as ‘The Nightingale of India’?|Toru Dutt|Anita Desai|Kamala Das|Sarojini Naidu|D
+The name ‘Augustan’ was given to ________ Century.|17th|18th|19th|20th|B
+Chaucer, Langland and Wycliffe are important writers of ________.|Old English Period|Modern English Period|Middle English Period|Post-Modern English Period|C
+A snake appeared on a trough of the ________ to sip water.|teacher|lawyer|poet|doctor|C
+Who was born in the U.S.A. but eventually settled in England?|T. S. Eliot|John Donne|Walt Whitman|John Keats|A
+Lomov is a man of ________ temperament.|happy|negative|sad|nervous|D
+The redness of the fire appears ________ to the poet.|nice|cruel|acceptable|comfortable|B
+“A Child is Born” is taken from ________.|Human Fertility|The Change|Sex and Destiny|The Female Eunuch|C
+The last of the pre-historic invention was ________.|hunting|cooking|writing|taming|C
+Nanukaka managed to travel in 2nd class on a ________ ticket.|1st class|General class|3rd class|Sleeper class|B
+Dr. Radhakrishnan never lost his faith in ________.|essential wealth|essential knowledge|essential humanity of man|essential experience|C
+The curio-dealer sold the gourd to a wealthy ________.|teacher|farmer|collector|doctor|C
+Which language is the second language of India?|English|Hindi|Sanskrit|Bhojpuri|A`;
+const questions = D.split('\n').map(r=>{const a=r.split('|');return {q:a[0],o:[a[1],a[2],a[3],a[4]],a:a[5].trim()};});
+
+// ================== SECTION-B (Q101–139) ==================
+const S = [
+["Write an essay on any one of the following in about 150–200 words: (a) Clean India Movement", "<b>Clean India Movement (Swachh Bharat Abhiyan)</b><br>The Clean India Movement was launched on 2nd October 2014 by Prime Minister Narendra Modi. It aims to make India open defecation free and improve solid waste management. The campaign has built millions of toilets and increased awareness about hygiene. It involves citizens, celebrities, and government agencies. Cleanliness is linked to health, tourism, and economic growth. The movement has faced challenges like behavioural change and maintenance, but it has significantly improved sanitation coverage. It remains a vital step towards a healthier, cleaner India."],
+["(b) Climate Change", "<b>Climate Change</b><br>Climate change refers to long-term shifts in temperatures and weather patterns, mainly caused by human activities like burning fossil fuels. It leads to rising sea levels, extreme weather, and loss of biodiversity. India is vulnerable due to its long coastline and dependence on agriculture. Mitigation strategies include renewable energy, afforestation, and sustainable practices. International cooperation through the Paris Agreement is crucial. Awareness and policy changes at all levels are needed to combat this global crisis."],
+["(c) Social Justice", "<b>Social Justice</b><br>Social justice ensures equal rights and opportunities for all, regardless of caste, gender, religion, or economic background. In India, it involves affirmative action, legal aid, and empowerment of marginalised groups. Education and economic equality are key. The Constitution provides for reservation and fundamental rights. Social justice also means addressing inequalities in health, housing, and employment. It requires both government policies and societal change to create an inclusive society."],
+["(d) Education for Everyone", "<b>Education for Everyone</b><br>Education is a fundamental right and a tool for empowerment. Despite progress, many children, especially in rural and marginalised communities, remain out of school. Barriers include poverty, gender bias, and lack of infrastructure. Initiatives like Sarva Shiksha Abhiyan and the Right to Education Act have improved enrollment. But quality and retention remain challenges. Community participation, teacher training, and digital access can bridge gaps. Education for all is essential for a just and developed society."],
+["(e) Bihar of your Dreams", "<b>Bihar of my Dreams</b><br>I dream of a Bihar that is free from poverty and corruption, where every child gets quality education and healthcare. The state should leverage its young population through skill development and agriculture modernisation. Better infrastructure, women's safety, and employment opportunities are priorities. I envision a Bihar that preserves its rich cultural heritage while embracing technology and good governance. With collective effort, Bihar can become a model state of progress and harmony."],
+["Explain any one of the following: (a) I have a dream that my four children will one day live in a nation where they will not be judged by the colour of their skin but by the content of their character.", "<b>Explanation:</b> This famous line from Martin Luther King Jr.'s speech expresses the hope for a future where racial discrimination ends. He dreams that his children will be evaluated by their moral qualities, not skin colour. It reflects the core of the civil rights movement – equality and justice."],
+["(b) Justice was tolerably fair. The ordinary rule was to avoid courts.", "<b>Explanation:</b> This line suggests that while justice could be reasonably fair, the general practice in that society was to stay away from legal proceedings. It implies that courts were expensive, slow, or intimidating, so people preferred to settle disputes informally."],
+["(c) You two’d better hurry up and get married — Have me in peace.", "<b>Explanation:</b> This humorous line from Chekhov's 'The Proposal' is spoken by Chubukov, who is exasperated by the quarrelling of Lomov and his daughter. He urges them to marry quickly so that he can live peacefully without their constant arguments."],
+["(d) I went to India to see and listen to two groups of people, the young intellectuals in the cities and the peasants in the villages.", "<b>Explanation:</b> The speaker expresses a desire to understand India through its youth and rural population. This reflects a curiosity about the contrast between urban educated elites and rural folk, highlighting the diversity of Indian society."],
+["Explain any one of the following: (a) The voice of my education said to me / He must be killed", "<b>Explanation:</b> From D.H. Lawrence's 'Snake'. The speaker's education (social conditioning) tells him that the snake is dangerous and must be killed. This reflects the conflict between human rationality and natural instinct."],
+["(b) Can you, that I lived in such a house and / Was proud, and loved …", "<b>Explanation:</b> From Kamala Das's 'My Grandmother's House'. The poet recalls her ancestral home with love and pride, contrasting it with her present rootless existence. The lines express nostalgia and a deep emotional attachment."],
+["(c) There shall be / In that rich earth a richer dust concealed; / A dust whom England bore, shaped, made aware", "<b>Explanation:</b> From Rupert Brooke's 'The Soldier'. The poet says that if he dies abroad, his body will enrich the foreign soil, but his spirit is eternally English. It expresses patriotic sacrifice and immortality."],
+["(d) Nurses to the graves are gone, / And the prams go rolling on.", "<b>Explanation:</b> From W.H. Auden's 'Now the Leaves are Falling Fast'. The line contrasts death (nurses to graves) with the continuity of life (prams rolling on). It highlights the cycle of life and death."],
+["(a) Letter to Sister – Congratulating on NEET Success", "<b>Model answer:</b><br>Dear [Sister's name],<br>I am thrilled to hear about your success in NEET! Your hard work and dedication have paid off. Congratulations on securing a seat in a medical college. I always knew you had the potential to achieve this. Wishing you the best for your future studies. Keep shining!<br>With love,<br>[Your name]"],
+["(b) Application to Principal – Leave for Yoga Workshop", "<b>Model answer:</b><br>To,<br>The Principal,<br>[School name]<br>Date: [Date]<br>Subject: Application for leave to attend a Yoga Workshop<br>Sir/Madam,<br>I respectfully request leave for [number] days from [date] to [date] to participate in a national-level Yoga workshop. This will enhance my skills and health. Kindly grant me leave. I will catch up on missed work.<br>Thank you.<br>Yours obediently,<br>[Name, Class]"],
+["Answer any five of the following in about 40–50 words each: (a) What, according to Gandhiji, is the ‘sheet anchor of our hope’?", "<b>Answer:</b> Gandhiji considered the spinning wheel (charkha) and the principle of non-violence as the sheet anchor of hope. It symbolised self-reliance and dignity of labour, and he believed it could uplift the poor."],
+["(b) What is the business of education?", "<b>Answer:</b> The business of education is to develop character, cultivate moral values, and prepare individuals for life. It should foster critical thinking and social responsibility, not just provide information."],
+["(c) What are the ‘trials and tribulations’ that Martin Luther King Jr. talks about?", "<b>Answer:</b> King refers to the struggles and hardships faced by African Americans in their fight against racial injustice – including segregation, violence, and discrimination – which they must endure with courage and faith."],
+["(d) What do free people take for granted?", "<b>Answer:</b> Free people often take their freedom for granted, forgetting the sacrifices of those who fought for it. They may not realise the value of liberty until it is threatened."],
+["(e) Who are the ‘whispering neighbours’?", "<b>Answer:</b> In the poem 'Snake', the 'whispering neighbours' refer to the voices of social conditioning and human opinion that urged the poet to kill the snake, representing the conflict between instinct and education."],
+["(f) What does the speaker, in ‘Song of Myself’, observe in summer?", "<b>Answer:</b> The speaker observes a child asking 'What is the grass?' and reflects on the cycle of life and death. He also observes the beauty of nature and the interconnectedness of all existence."],
+["(g) How did the snake drink water?", "<b>Answer:</b> The snake slithered down to the water-trough and sipped water with its straight mouth, lifting its head like a god. It drank silently and then looked around, flickering its tongue."],
+["(h) In what sense does the fire forget its dead?", "<b>Answer:</b> In 'Fire-Hymn', the fire forgets its dead in the sense that it consumes the bodies completely, reducing them to ashes, and thus erases their physical identity, symbolising the cycle of life and death."],
+["(i) Write a note on the development of Indian poetry in English.", "<b>Note:</b> Indian poetry in English began with poets like Henry Derozio and Toru Dutt, and later matured with Sarojini Naidu, Kamala Das, and Nissim Ezekiel. It blends Indian sensibility with English expression, addressing themes of identity, tradition, and modernity."],
+["(j) Who were known as the University Wits?", "<b>Answer:</b> The University Wits were a group of late 16th-century English playwrights educated at Oxford and Cambridge, including Christopher Marlowe, Robert Greene, and Thomas Nashe. They enriched Elizabethan drama."],
+["Write the summary of any one of the following poems: (i) My Grandmother’s House", "<b>Summary (≈115 words):</b> Kamala Das's poem 'My Grandmother's House' is a nostalgic recollection of her ancestral home. The poet expresses a deep emotional attachment to the house where she felt loved and secure. She contrasts it with her present life of rootlessness. The house represents a lost paradise of warmth and innocence. She yearns to return to that house, even if it means begging for it. The poem explores themes of memory, belonging, and the contrast between past and present."],
+["(ii) Ode to Autumn", "<b>Summary (≈110 words):</b> Keats's 'Ode to Autumn' celebrates the beauty and bounty of the season. It describes the ripening of fruits and the harvesting of crops. The poem personifies autumn as a gentle harvester, a winnower, and a gleaner. It appreciates both the fruitfulness of autumn and its fleeting nature. The music of autumn is not the songs of spring but the sounds of labour and nature. The poem concludes that autumn has its own beauty and fulfilment."],
+["(iii) Snake", "<b>Summary (≈115 words):</b> D.H. Lawrence's 'Snake' describes an encounter with a snake at a water-trough. The poet feels honoured by the snake's visit but his education urges him to kill it. He throws a log at it, and the snake vanishes. He immediately regrets his action, calling it a 'mean act' and despising himself. The poem explores the conflict between human rationality and natural instinct, and the poet's sense of guilt for betraying the snake."],
+["Write the summary of any one prose-piece: (i) The Artist", "<b>Summary (≈115 words):</b> Shiga Naoya's 'The Artist' tells the story of a young artist, Seikichi, who is obsessed with creating a perfect painting. He uses his own blood to give life to the eyes of a woman in his painting. This strange act leads to his downfall and isolation. The story explores the theme of artistic obsession, the price of perfection, and the conflict between art and life. It shows how extreme dedication to art can lead to personal tragedy."],
+["(ii) How Free is the Press", "<b>Summary (≈110 words):</b> Dorothy L. Sayers's 'How Free is the Press' examines the factors that influence press freedom. She argues that while the press is legally free, it is controlled by advertisers, owners, and pressure groups. Journalists often cannot report truth freely. She also highlights the role of public opinion and the responsibilities of the press. The essay calls for a more responsible and independent press."],
+["(iii) Indian Civilization and Culture", "<b>Summary (≈115 words):</b> Mahatma Gandhi's 'Indian Civilization and Culture' emphasises that Indian civilisation is rooted in spirituality, non-violence, and simplicity. He contrasts it with Western materialism, which he sees as destructive. Gandhi argues that true progress lies in moral and spiritual development, not in material wealth. He advocates for self-restraint and service to others. The essay reflects his vision of a harmonious and sustainable society."],
+["Write a note on any one of the following: (i) The Dialects of Middle English", "<b>Note (≈115 words):</b> Middle English (c. 1100–1500) had several dialects: Northern, East Midland, West Midland, Southern, and Kentish. These dialects differed in pronunciation, vocabulary, and grammar. The East Midland dialect, spoken in London and the universities, became the standard due to its use by Chaucer and Caxton's printing press. The dialects reflect the regional diversity and the evolution of English from Old to Modern English."],
+["(ii) English as a Second Language of India", "<b>Note (≈110 words):</b> English serves as an associate official language in India and is widely used in education, business, and administration. It acts as a link language between different linguistic groups. Despite being a colonial legacy, English has been adapted into Indian English, with its own vocabulary and usage. It provides access to global knowledge and opportunities. However, it also creates a divide between English-educated elites and the masses."],
+["(iii) American English", "<b>Note (≈115 words):</b> American English differs from British English in spelling (color vs colour), vocabulary (apartment vs flat), and pronunciation. It evolved from 17th-century British English and incorporated words from Native American, Spanish, and other languages. Noah Webster's dictionary standardised American spelling. American English is more phonetic and has simpler grammar in some cases. It is a major global variety of English, influencing media and technology worldwide."],
+["Match the names of the poems given in List–A with their poets in List–B: (i) An Epitaph (ii) Snake (iii) Song of Myself (iv) Now the Leaves are Falling Fast (v) Fire-Hymn", "<b>Matching:</b><br>(i) An Epitaph → Walter de la Mare<br>(ii) Snake → D. H. Lawrence<br>(iii) Song of Myself → Walt Whitman<br>(iv) Now the Leaves are Falling Fast → W. H. Auden<br>(v) Fire-Hymn → K. N. Daruwalla"],
+["Translate any five of the following sentences into English: (Sentences not provided in text – general instruction)", "<b>Translation exercise</b> – answers depend on the original sentences. Please refer to your question paper for the Hindi sentences."],
+["Match the names of the prose-pieces in List–A with their authors in List–B: (i) How Free is the Press (ii) Bharat is My Home (iii) The Artist (iv) I Have a Dream (v) Ideas That Have Helped Mankind", "<b>Matching:</b><br>(i) How Free is the Press → Dorothy L. Sayers<br>(ii) Bharat is My Home → Dr. Zakir Hussain<br>(iii) The Artist → Shiga Naoya<br>(iv) I Have a Dream → Martin Luther King, Jr.<br>(v) Ideas That Have Helped Mankind → Bertrand Russell"],
+["Read the passage carefully and answer: 'The smile is the best tonic for our mind and body...' (a) What is the best tonic for our mind and body?", "<b>Answer:</b> According to the passage, the smile is the best tonic for our mind and body. It takes fewer muscles to smile than to be angry and helps create positive thoughts."],
+["Write a précis of the following passage and give a suitable title: 'The character of good men is like that of trees...'", "<b>Précis:</b> Good men are like trees: they live for others and retain their virtues even in death. Praise does not affect them. Living selfishly is beastly; those who sacrifice for others achieve eternal bliss.<br><b>Title:</b> The Virtue of Selflessness"]
+];
+const descriptiveQuestions = S.map((r,i)=>({q:`Q${101+i}. ${r[0]}`, a:r[1]}));
+
+const TOTAL = questions.length;
+let userName="", userAnswers=new Array(TOTAL).fill(null), clickHistory={};
+let timeLeft=195*60, timerInterval=null, startTime=0, submitted=false;
+let userIP="Fetching...", userLocation="Unknown", ipSource="-";
+let deviceDetails={}, behavioralData={tabSwitches:0,rightClicks:0,copyAttempts:0};
+let globalAdminData=[], currentModalUserIndex=-1, currentModalFilter='all', hasNotified50=false;
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmtQuestion(text){ let safe=esc(text); safe=safe.replace(/\*\*(.+?)\*\*/g,'<span class="hl">$1</span>'); return safe.replace(/\n/g,'<br>'); }
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById('desc-ans-container');
+  c.innerHTML = descriptiveQuestions.length ? descriptiveQuestions.map(dq=>`
+    <div class="p-4 rounded-xl border border-gray-100 bg-white shadow-sm mb-3">
+      <p class="font-bold text-gray-800 mb-2 whitespace-pre-line">${dq.q}</p>
+      <div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg overflow-x-auto"><b>Ans:</b> ${dq.a}</div>
+    </div>`).join('') : '<p class="text-center text-gray-500 py-6">No descriptive questions.</p>';
+});
+
+// Forensics
+function getCanvasFingerprint(){ try{ const c=document.createElement('canvas'), x=c.getContext('2d'); x.textBaseline="top"; x.font="14px 'Arial'"; x.fillStyle="#f60"; x.fillRect(125,1,62,20); x.fillStyle="#069"; x.fillText("Studycare, testing fingerprint!",2,15); return btoa(c.toDataURL()).slice(-30); }catch(e){ return "Blocked"; } }
+async function getAudioFingerprint(){ try{ const ctx=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,44100,44100); const o=ctx.createOscillator(); o.type='triangle'; o.frequency.setValueAtTime(10000,ctx.currentTime); const c=ctx.createDynamicsCompressor(); c.threshold.setValueAtTime(-50,ctx.currentTime); o.connect(c); c.connect(ctx.destination); o.start(0); const b=await ctx.startRendering(); return b.getChannelData(0).slice(4500,5000).reduce((a,v)=>a+Math.abs(v),0).toString().slice(-10); }catch(e){ return "Blocked"; } }
+async function getHardwareDetails(){
+  let model=''; let ua=navigator.userAgent;
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues){ try{ const h=await navigator.userAgentData.getHighEntropyValues(['model','platform','platformVersion']); if(h.model && h.model.trim()!=="") model=h.model; }catch(e){} }
+  if (!model||model==="K"||model==="Unknown"){
+    if (/iPhone/i.test(ua)) model="Apple iPhone";
+    else if (/iPad/i.test(ua)) model="Apple iPad";
+    else if (/Macintosh/i.test(ua)) model="Apple Mac";
+    else if (/Android/i.test(ua)){ const m1=ua.match(/Android\s[0-9\.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/); if(m1&&m1[1]&&m1[1]!=="K"&&!m1[1].includes("wv")) model=m1[1].trim(); else { const m2=ua.match(/Android\s[0-9\.]+;\s([a-zA-Z0-9_-]+)/); if(m2&&m2[1]!=="K") model=m2[1].trim(); } }
+    else if (/Windows NT/i.test(ua)) model="Windows PC";
+    else if (/Linux/i.test(ua)) model="Linux Device";
+  }
+  if (!model||model==="K") model="Privacy Blocked (Unknown)";
+  let battery="API Blocked"; try{ if(navigator.getBattery){ const b=await navigator.getBattery(); battery=`${Math.round(b.level*100)}% ${b.charging?'(Charging)':''}`; } }catch(e){}
+  let net="Unknown"; try{ const c=navigator.connection||navigator.mozConnection||navigator.webkitConnection; if(c) net=`${c.effectiveType||''} | ${c.downlink||'?'}Mbps | RTT: ${c.rtt||'?'}ms`; }catch(e){}
+  let gpu="Unknown"; try{ const gl=document.createElement('canvas').getContext('webgl'); const d=gl.getExtension('WEBGL_debug_renderer_info'); if(d) gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL); }catch(e){}
+  deviceDetails={ ua, model, platform:navigator.platform||'-', screen:`${screen.width}x${screen.height} (${window.devicePixelRatio}x DPR)`, cores:navigator.hardwareConcurrency||'-', memory:navigator.deviceMemory?navigator.deviceMemory+'GB':'-', lang:navigator.language||'-', tz:Intl.DateTimeFormat().resolvedOptions().timeZone||'-', battery, net, gpu, canvasHash:getCanvasFingerprint(), audioHash:await getAudioFingerprint() };
+}
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) behavioralData.tabSwitches++; });
+document.addEventListener('contextmenu',()=>{ behavioralData.rightClicks++; });
+document.addEventListener('copy',()=>{ behavioralData.copyAttempts++; });
+
+async function getIPAndLocation(){
+  const sources=[
+    {url:'https://ipapi.co/json/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country_name,org:d.org,src:'ipapi.co'})},
+    {url:'https://ipwho.is/', map:d=>({ip:d.ip,city:d.city,region:d.region,country:d.country,org:d.connection?.isp,src:'ipwho.is'})}
+  ];
+  for (const s of sources){ try{ const r=await fetch(s.url); if(!r.ok) continue; const d=await r.json(); const m=s.map(d); if(m.ip){ userIP=m.ip; userLocation=`${m.city||''}, ${m.region||''}, ${m.country||''}`.replace(/^,\s*|,\s*$/g,''); ipSource=m.src; deviceDetails.ipOrg=m.org||'-'; return; } }catch(e){} }
+  userIP="Blocked"; ipSource="none";
+}
+
+getIPAndLocation().then(getHardwareDetails).then(async()=>{
+  try{
+    const counterRef=window.firebaseRef(window.firebaseDB,'global_counter_english6');
+    const res=await window.firebaseRunTransaction(counterRef,c=>(c||0)+1);
+    if(!res.committed) return;
+    const visitorNum=res.snapshot.val();
+    const resultsRef=window.firebaseRef(window.firebaseDB,'english_paper6_results');
+    await window.firebasePush(resultsRef,{ name:`User ${visitorNum}`, event:"Website Visit", score:0,correct:0,wrong:0,unattempted:0,timeTaken:"-",totalClicks:0, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:{}, clickHistory:{} });
+    sendTelegramNotification(`🚨 <b>New Visitor (English Paper 6)!</b>\n\n👤 <b>Name:</b> User ${visitorNum}\n📱 <b>Device:</b> ${deviceDetails.model}\n🌍 <b>Location:</b> ${userLocation}\n🔗 <b>IP:</b> ${userIP}`);
+  }catch(e){ console.error(e); }
+});
+
+window.tc=0; window.tt;
+document.getElementById('main-title').addEventListener('click',()=>{
+  window.tc++;
+  if(window.tc===1) window.tt=setTimeout(()=>window.tc=0,1500);
+  else if(window.tc===4){ clearTimeout(window.tt); window.tc=0; window.openAdminPanel(); }
+});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){ alert("Please enter your name!"); return; }
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  window.renderAllQuestions(); window.updateProgress(); startTime=Date.now(); window.startTimer();
+};
+
+window.renderAllQuestions=function(){
+  const container=document.getElementById('all-questions-container'); let html='';
+  questions.forEach((q,index)=>{
+    let optionsHTML=q.o.map((opt,i)=>`
+      <label class="block relative mb-2 cursor-pointer group">
+        <input type="radio" name="q${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+        <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm transition-all group-hover:border-primary/50 group-hover:bg-blue-50/30">
+          <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3 transition-colors">${LETTERS[i]}</span>
+          <span class="text-sm md:text-base text-gray-700 leading-snug">${esc(opt)}</span>
+        </div>
+      </label>`).join('');
+    html+=`
+      <div class="bg-white/80 backdrop-blur-md rounded-2xl p-4 md:p-6 mb-4 shadow-sm border border-white/50 border-l-4 border-l-primary question-card" data-qindex="${index}">
+        <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base leading-relaxed">Q${index+1}. ${fmtQuestion(q.q)}</div>
+        <div class="flex flex-col gap-2 options-container">${optionsHTML}</div>
+      </div>`;
+  });
+  container.innerHTML=html;
+};
+
+window.switchTab=function(tab){
+  document.querySelectorAll('.tab-btn').forEach(btn=>{ btn.classList.remove('bg-primary','text-white'); btn.classList.add('bg-gray-200','text-gray-800'); });
+  document.getElementById('tab-'+tab).classList.remove('bg-gray-200','text-gray-800');
+  document.getElementById('tab-'+tab).classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.add('hidden');
+  document.getElementById('subjective-container').classList.add('hidden');
+  if(tab==='obj') document.getElementById('all-questions-container').classList.remove('hidden');
+  else document.getElementById('subjective-container').classList.remove('hidden');
+};
+
+window.selectOption=function(qi,letter){
+  if(submitted) return;
+  userAnswers[qi]=letter;
+  if(!clickHistory[qi]) clickHistory[qi]=[];
+  const timeSpent=startTime?Math.floor((Date.now()-startTime)/1000):0;
+  clickHistory[qi].push({opt:letter,time:timeSpent});
+  window.updateProgress();
+  const attempted=userAnswers.filter(a=>a!==null).length;
+  if(attempted===50 && !hasNotified50){ hasNotified50=true; alert("⚠️ NOTICE: Bihar Board me sirf 50 MCQ hi attempt karne hain! Aapne abhi tak 50 attempt kar liye hain."); }
+};
+
+window.updateProgress=function(){ document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`; };
+
+window.startTimer=function(){
+  const display=document.getElementById('timer-display'); clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){ clearInterval(timerInterval); alert("Time up! Test submitted."); window.submitQuiz(true,"Timeout"); return; }
+    timeLeft--; const m=Math.floor(timeLeft/60), s=timeLeft%60;
+    display.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+};
+
+window.promptSubmit=function(){
+  if(submitted) return;
+  const left=userAnswers.filter(a=>a===null).length;
+  let msg="Are you sure you want to submit your test?";
+  if(left>0) msg=`You left ${left} questions unattempted. Are you sure you want to submit?`;
+  if(confirm(msg)) window.submitQuiz(true,"Manual Submit");
+};
+
+window.submitQuiz=function(force,reason="Manual"){
+  if(submitted) return; clearInterval(timerInterval); submitted=true;
+  let score=0,correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{ const ua=userAnswers[i]; if(ua===null) skipped++; else if(ua===q.a){ score++; correct++; } else wrong++; });
+  const percentage=Math.round((score/TOTAL)*100);
+
+  const scoreDisp=document.getElementById('inline-score-display');
+  scoreDisp.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=score;
+  document.getElementById('inline-percentage').innerText=percentage+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+
+  questions.forEach((q,index)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${index}"]`); if(!card) return;
+    const labels=card.querySelectorAll('.option-label'); const ua=userAnswers[index];
+    labels.forEach((label,optIdx)=>{
+      const letter=LETTERS[optIdx]; label.style.pointerEvents='none';
+      label.classList.remove('group-hover:border-primary/50','group-hover:bg-blue-50/30');
+      if(letter===q.a){ label.classList.add('option-correct'); if(!label.querySelector('.badge-correct')){ const b=document.createElement('span'); b.className='badge-correct ml-auto flex-shrink-0 text-xs font-bold text-white bg-green-500 px-2 py-0.5 rounded-full'; b.textContent='✓ Correct'; label.appendChild(b); } }
+      else if(ua===letter && letter!==q.a){ label.classList.add('option-wrong'); if(!label.querySelector('.badge-wrong')){ const b=document.createElement('span'); b.className='badge-wrong ml-auto flex-shrink-0 text-xs font-bold text-white bg-red-500 px-2 py-0.5 rounded-full'; b.textContent='✗ Your Answer'; label.appendChild(b); } }
+    });
+  });
+
+  const btn=document.getElementById('submit-btn');
+  if(btn){ btn.innerText="✅ Test Submitted"; btn.disabled=true; btn.classList.add('opacity-60','cursor-not-allowed'); }
+  setTimeout(()=>{ scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
+
+  const secs=Math.floor((Date.now()-startTime)/1000), tTaken=`${Math.floor(secs/60)}m ${secs%60}s`;
+  let totalClicks=0; Object.values(clickHistory).forEach(a=>totalClicks+=a.length);
+  const resultsRef=window.firebaseRef(window.firebaseDB,'english_paper6_results');
+  window.firebasePush(resultsRef,{ name:userName,event:"Test Submitted",score,correct,wrong,unattempted:skipped,timeTaken:tTaken,totalClicks, ip:userIP,ipSource,location:userLocation, deviceModel:deviceDetails.model||'Unknown', deviceDetails, behavioralData, submitReason:reason, timestamp:new Date().toLocaleString(), ts:Date.now(), answers:userAnswers, clickHistory }).catch(e=>console.error(e));
+  sendTelegramNotification(`📝 <b>Test Submitted (English Paper 6)!</b>\n\n👤 <b>Name:</b> ${userName}\n🏆 <b>Score:</b> ${score}/100 (${percentage}%)\n📱 <b>Device:</b> ${deviceDetails.model}\n🔀 <b>Tab Switches:</b> ${behavioralData.tabSwitches}`);
+};
+
+window.openAdminPanel=function(){ ['start-screen','result-screen','quiz-screen'].forEach(id=>{ const el=document.getElementById(id); if(el) el.classList.add('hidden'); }); document.getElementById('admin-screen').classList.remove('hidden'); window.loadAdminData(); };
+
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body'); tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading Data...</td></tr>';
+  const dbRef=window.firebaseRef(window.firebaseDB,'english_paper6_results');
+  window.firebaseGet(dbRef).then(snapshot=>{
+    if(!snapshot.exists()){ tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data found yet.</td></tr>'; return; }
+    globalAdminData=[]; snapshot.forEach(c=>{ const val=c.val(); if(val&&typeof val==='object'){ val._key=c.key; globalAdminData.push(val); } });
+    globalAdminData.sort((a,b)=>(b.ts||0)-(a.ts||0)); renderAdminTable(globalAdminData);
+  }).catch(e=>{ tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500 font-bold">Error: ${esc(e.message)}</td></tr>`; });
+};
+
+function renderAdminTable(data){
+  const tb=document.getElementById('admin-table-body'); let html='';
+  data.forEach(d=>{
+    const originalIndex=globalAdminData.indexOf(d);
+    const eventBadge=d.event==='Website Visit'?'<span class="bg-gray-200 text-gray-700 px-2 py-1 rounded text-xs font-bold">Visit</span>':'<span class="bg-green-200 text-green-800 px-2 py-1 rounded text-xs font-bold">Test</span>';
+    const ts=d.behavioralData?d.behavioralData.tabSwitches:0;
+    const tsColor=ts>3?'text-red-500 font-bold':(ts>0?'text-orange-500 font-bold':'text-gray-500');
+    const modelStr=d.deviceModel||(d.deviceDetails?d.deviceDetails.model:'Unknown');
+    html+=`<tr class="cursor-pointer hover:bg-blue-50 transition-colors border-b border-gray-100" onclick="openUserModal(${originalIndex})">
+      <td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${eventBadge}</td>
+      <td class="p-3 font-bold text-gray-800">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td>
+      <td class="p-3 text-correct font-semibold">${esc(d.correct)}</td><td class="p-3 text-wrong font-semibold">${esc(d.wrong)}</td>
+      <td class="p-3 font-bold text-blue-600">${esc(d.totalClicks||0)}</td><td class="p-3 ${tsColor}">${ts}</td>
+      <td class="p-3 text-xs text-gray-500">${esc(modelStr)}</td></tr>`;
+  });
+  tb.innerHTML=html;
+}
+
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  const f=globalAdminData.filter(d=>(d.name&&d.name.toLowerCase().includes(q))||(d.ip&&d.ip.toLowerCase().includes(q))||(d.deviceModel&&d.deviceModel.toLowerCase().includes(q)));
+  renderAdminTable(f);
+};
+
+window.openUserModal=function(index){ currentModalUserIndex=index; currentModalFilter='all'; renderUserModal(); };
+
+window.renderUserModal=function(){
+  const user=globalAdminData[currentModalUserIndex]; if(!user) return;
+  const modal=document.getElementById('userModal'), title=document.getElementById('modal-title'), body=document.getElementById('modal-body');
+  title.innerText=`Forensics: ${user.name}`;
+  let answersArr=Array.isArray(user.answers)?user.answers:[], clickHist=user.clickHistory||{};
+  let correctList=[],wrongList=[],highConfusionCount=0;
+  for(const [qi,clicks] of Object.entries(clickHist)){ if(!Array.isArray(clicks)||clicks.length===0) continue; if(clicks.length>=4) highConfusionCount++; }
+  let questionsData=[];
+  if(user.event==='Test Submitted'&&answersArr.length){
+    answersArr.forEach((ans,i)=>{ const q=questions[i]; if(!q) return; const qNum=i+1, ch=clickHist[i]||[]; let status='skipped'; if(ans===q.a){ correctList.push(qNum); status='correct'; } else if(ans){ wrongList.push(qNum); status='wrong'; } questionsData.push({q,ans,qNum,status,ch}); });
+  }
+  const bd=user.behavioralData||{tabSwitches:0,rightClicks:0,copyAttempts:0}, dd=user.deviceDetails||{}, finalModel=user.deviceModel||dd.model||"Unknown Device";
+  let html=`
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+    <div class="bg-blue-50 p-3 rounded-xl border border-blue-200 text-center"><div class="text-xs text-blue-600 font-bold mb-1">Tab Switches</div><div class="text-2xl font-black ${bd.tabSwitches>2?'text-red-500':'text-blue-700'}">${bd.tabSwitches}</div></div>
+    <div class="bg-orange-50 p-3 rounded-xl border border-orange-200 text-center"><div class="text-xs text-orange-600 font-bold mb-1">Right Clicks</div><div class="text-2xl font-black text-orange-700">${bd.rightClicks}</div></div>
+    <div class="bg-red-50 p-3 rounded-xl border border-red-200 text-center"><div class="text-xs text-red-600 font-bold mb-1">Copy Attempts</div><div class="text-2xl font-black text-red-700">${bd.copyAttempts}</div></div>
+    <div class="bg-purple-50 p-3 rounded-xl border border-purple-200 text-center"><div class="text-xs text-purple-600 font-bold mb-1">High Confusion</div><div class="text-2xl font-black text-purple-700">${highConfusionCount}</div></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">🌐</span> Network & Location</h4>
+    <div class="space-y-2 text-sm"><p><b>IP:</b> <span class="font-mono bg-gray-200 px-1 rounded">${esc(user.ip)}</span> (${esc(user.ipSource||'-')})</p><p><b>Location:</b> ${esc(user.location)}</p><p><b>ISP/Org:</b> ${esc(dd.ipOrg||'-')}</p><p><b>Connection:</b> ${esc(dd.net||'-')}</p></div>
+  </div>
+  <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+    <h4 class="font-bold text-primary mb-3 flex items-center gap-2"><span class="text-xl">📱</span> Device & Hardware Forensics</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-2 text-sm">
+      <p class="text-lg font-bold text-gray-800 col-span-1 md:col-span-2">Model: <span class="text-primary">${esc(finalModel)}</span></p>
+      <p><b>Platform:</b> ${esc(dd.platform||'-')}</p><p><b>Screen:</b> ${esc(dd.screen||'-')}</p>
+      <p><b>CPU Cores:</b> ${esc(dd.cores||'-')} | <b>RAM:</b> ${esc(dd.memory||'-')}</p><p><b>Battery:</b> ${esc(dd.battery||'-')}</p>
+      <p><b>Language:</b> ${esc(dd.lang||'-')} | <b>Timezone:</b> ${esc(dd.tz||'-')}</p>
+      <p class="col-span-1 md:col-span-2"><b>GPU Renderer:</b> <span class="text-xs">${esc(dd.gpu||'-')}</span></p>
+    </div>
+    <div class="mt-4 pt-3 border-t border-gray-200"><p class="text-xs mb-1 text-gray-500"><b>Canvas Hash (Incognito Detection):</b></p><div class="fingerprint-hash">${esc(dd.canvasHash||'Not Collected')}</div><p class="text-xs mb-1 mt-2 text-gray-500"><b>Audio Hash (Hardware ID):</b></p><div class="fingerprint-hash">${esc(dd.audioHash||'Not Collected')}</div></div>
+  </div>`;
+
+  if(user.event==='Test Submitted'){
+    html+=`<div class="bg-white p-4 rounded-xl border-2 border-primary/30">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+        <h4 class="font-bold text-primary flex items-center gap-2"><span class="text-xl">📝</span> Question-wise Breakdown</h4>
+        <div class="flex gap-2 w-full md:w-auto">
+          <button onclick="setModalFilter('all')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='all'?'bg-primary text-white border-primary':'bg-gray-100 text-gray-700 border-transparent'}">All (${questionsData.length})</button>
+          <button onclick="setModalFilter('correct')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='correct'?'bg-green-500 text-white border-green-500':'bg-green-50 text-green-700 border-transparent'}">Correct (${correctList.length})</button>
+          <button onclick="setModalFilter('wrong')" class="flex-1 md:flex-none px-4 py-1.5 rounded-lg text-sm font-bold border-2 transition-all ${currentModalFilter==='wrong'?'bg-red-500 text-white border-red-500':'bg-red-50 text-red-700 border-transparent'}">Wrong (${wrongList.length})</button>
+        </div>
+      </div>
+      <div class="max-h-[500px] overflow-y-auto pr-2 space-y-4" id="modal-questions-container"></div></div>`;
+  } else {
+    html+=`<div class="bg-blue-50 p-4 rounded-xl border border-blue-100 text-sm text-blue-800 font-semibold text-center">User visited the website but did not start/submit the test.</div>`;
+  }
+  body.innerHTML=html;
+  if(user.event==='Test Submitted') renderModalQuestions(questionsData);
+  modal.classList.remove('hidden'); modal.classList.add('flex');
+};
+
+window.setModalFilter=function(f){ currentModalFilter=f; window.renderUserModal(); };
+
+function renderModalQuestions(allData){
+  const container=document.getElementById('modal-questions-container'); if(!container) return;
+  let filteredData=allData;
+  if(currentModalFilter==='correct') filteredData=allData.filter(d=>d.status==='correct');
+  else if(currentModalFilter==='wrong') filteredData=allData.filter(d=>d.status==='wrong');
+  filteredData.sort((a,b)=>a.qNum-b.qNum);
+  if(filteredData.length===0){ container.innerHTML='<p class="text-gray-500 text-center py-4">No questions match this filter.</p>'; return; }
+  let html='';
+  filteredData.forEach(d=>{
+    const {q,ans,qNum,status,ch}=d;
+    let statusBadge,rowBg,borderCol;
+    if(status==='correct'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-green-200 text-green-800 text-[10px] font-bold uppercase tracking-wider">✅ Correct</span>`; rowBg='bg-green-50/50'; borderCol='border-green-200'; }
+    else if(status==='wrong'){ statusBadge=`<span class="px-2 py-0.5 rounded bg-red-200 text-red-800 text-[10px] font-bold uppercase tracking-wider">❌ Wrong</span>`; rowBg='bg-red-50/50'; borderCol='border-red-200'; }
+    else { statusBadge=`<span class="px-2 py-0.5 rounded bg-gray-200 text-gray-800 text-[10px] font-bold uppercase tracking-wider">Skipped</span>`; rowBg='bg-gray-50'; borderCol='border-gray-200'; }
+    let clickTraceStr='—', timeSpentStr='', isHigh=false;
+    if(ch.length){ isHigh=ch.length>=4; const firstTime=ch[0].time, lastTime=ch[ch.length-1].time; timeSpentStr=`<span class="text-[10px] bg-gray-200 px-1.5 py-0.5 rounded text-gray-600">⏱️ ${lastTime-firstTime}s spent</span>`; clickTraceStr=ch.map(c=>{ const isObj=typeof c==='object'; const opt=isObj?c.opt:c; const time=isObj?` <span class="text-gray-400 text-[10px]">(${c.time}s)</span>`:''; return `<span class="inline-block bg-white border border-gray-300 px-1.5 py-0.5 rounded shadow-sm mb-1">${opt}${time}</span>`; }).join(' <span class="text-gray-400">➔</span> '); }
+    html+=`<div class="p-4 rounded-xl border-l-4 ${borderCol} ${rowBg} border border-gray-100 shadow-sm flex flex-col gap-2">
+      <div class="flex justify-between items-start gap-2"><div class="font-bold text-gray-800 text-sm md:text-base leading-snug">Q${qNum}. ${fmtQuestion(q.q)}</div><div class="flex flex-col items-end gap-1 flex-shrink-0">${statusBadge}${timeSpentStr}</div></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs md:text-sm mt-1">
+        <div class="text-gray-600"><b>Your Answer:</b> ${ans?`<span class="${status==='wrong'?'hl-wrong':'hl-correct'}">${ans}) ${esc(q.o[LETTERS.indexOf(ans)])}</span>`:'<span class="italic text-gray-400">Not Attempted</span>'}</div>
+        <div class="text-gray-600"><b>Correct Answer:</b> <span class="hl-correct">${q.a}) ${esc(q.o[LETTERS.indexOf(q.a)])}</span></div>
+      </div>
+      <div class="mt-2 pt-2 border-t border-gray-200/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-2">
+        <div class="text-[11px] text-gray-500 flex flex-wrap items-center gap-1"><b>Click Trace:</b> ${clickTraceStr}</div>
+        ${isHigh?'<span class="px-2 py-0.5 rounded bg-yellow-200 text-yellow-800 text-[10px] font-bold shadow-sm animate-pulse">⚠️ HIGH GUESS / CONFUSION</span>':''}
+      </div></div>`;
+  });
+  container.innerHTML=html;
+}
+
+window.closeModal=function(){ const m=document.getElementById('userModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+
+window.exportToCSV=function(){
+  if(globalAdminData.length===0) return alert("No data to export!");
+  let csvContent="data:text/csv;charset=utf-8,Date,Event,Name,Score,Correct,Wrong,Skipped,Clicks,TabSwitches,Time,IP,Location,Device\n";
+  globalAdminData.forEach(row=>{ const escapedName=`"${row.name}"`; const ts=row.behavioralData?row.behavioralData.tabSwitches:0; const model=row.deviceModel||(row.deviceDetails?row.deviceDetails.model:'Unknown'); csvContent+=`${row.timestamp},${row.event},${escapedName},${row.score},${row.correct},${row.wrong},${row.unattempted},${row.totalClicks},${ts},${row.timeTaken},${row.ip},"${row.location}",${model}\n`; });
+  const encodedUri=encodeURI(csvContent); const link=document.createElement("a");
+  link.setAttribute("href",encodedUri); link.setAttribute("download","english_paper6_forensics.csv");
+  document.body.appendChild(link); link.click(); document.body.removeChild(link);
+};
+</script>
+</body>
+</html>
