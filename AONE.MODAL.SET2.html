@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studycare - English XII A-ONE Model Paper 2</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Poppins','sans-serif']},colors:{primary:'#0ea5e9',primaryDark:'#0284c7',correct:'#10b981',wrong:'#ef4444'}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{background:radial-gradient(circle at 15% 20%,rgba(14,165,233,.15),transparent 40%),linear-gradient(135deg,#f0f9ff,#e0f2fe);min-height:100vh}
+.glass{background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8)}
+.option-radio{display:none}
+.option-radio:checked+.option-label{background:#e0f2fe;border-color:#0ea5e9;font-weight:600}
+.option-radio:checked+.option-label .letter-box{background:#0ea5e9;color:#fff;border-color:#0ea5e9}
+.option-correct{background:#d1fae5!important;border-color:#10b981!important}
+.option-wrong{background:#fee2e2!important;border-color:#ef4444!important}
+.option-correct .letter-box{background:#10b981!important;color:#fff!important}
+.option-wrong .letter-box{background:#ef4444!important;color:#fff!important}
+</style>
+</head>
+<body class="text-gray-800 pb-20 font-sans antialiased">
+
+<div class="text-center pt-6 pb-2">
+  <h1 id="main-title" class="text-3xl md:text-4xl font-bold text-primary inline-block select-none">Studycare</h1>
+  <p class="text-lg font-semibold text-gray-700">English : XII (A-ONE Model Paper 2)</p>
+</div>
+
+<div class="glass max-w-3xl mx-auto my-4 p-6 rounded-2xl shadow-xl" id="start-screen">
+  <div class="bg-blue-50 p-4 rounded-xl mb-6 border border-blue-200">
+    <h4 class="text-blue-700 font-bold mb-2">📝 Instructions:</h4>
+    <ul class="list-disc ml-5 text-sm space-y-1 text-gray-700">
+      <li>Section-A: 100 Objective Questions (attempt any 50) | <b>Time: 3h 15m</b></li>
+      <li>Section-B: Subjective questions (for reference)</li>
+      <li>No negative marking.</li>
+    </ul>
+  </div>
+  <input type="text" id="username" class="w-full px-4 py-3 rounded-xl border border-gray-300 outline-none mb-6 text-lg" placeholder="Enter Your Name">
+  <div class="text-center"><button class="bg-primary hover:bg-primaryDark text-white font-bold py-3 px-8 rounded-xl shadow-lg text-lg" onclick="startQuiz()">Start Test</button></div>
+</div>
+
+<div id="quiz-screen" class="hidden">
+  <div class="sticky top-0 z-40 bg-primary text-white p-3 md:px-6 shadow-md flex justify-between items-center rounded-b-2xl">
+    <h3 class="text-sm md:text-lg font-semibold">Model Paper 2 <span id="progress" class="text-xs opacity-80 font-normal"></span></h3>
+    <div class="bg-white text-wrong font-bold text-lg px-4 py-1 rounded-lg" id="timer-display">195:00</div>
+  </div>
+  <div class="max-w-4xl mx-auto mt-4 px-2 flex gap-2 overflow-x-auto pb-2">
+    <button onclick="switchTab('obj')" id="tab-obj" class="tab-btn bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow">Section-A (Objective)</button>
+    <button onclick="switchTab('desc')" id="tab-desc" class="tab-btn bg-gray-200 text-gray-800 px-4 py-2 rounded-lg text-sm font-bold shadow">Section-B (Subjective)</button>
+  </div>
+  <div class="max-w-4xl mx-auto px-2 md:px-4 mt-2" id="all-questions-container"></div>
+  <div id="subjective-container" class="hidden max-w-4xl mx-auto px-2 md:px-4 mt-2"><div id="desc-ans-container" class="space-y-3"></div></div>
+
+  <div class="text-center mt-8 mb-4">
+    <button id="submit-btn" class="bg-primary hover:bg-primaryDark text-white font-bold py-4 px-12 rounded-2xl shadow-xl text-lg" onclick="promptSubmit()">Submit Test</button>
+  </div>
+  <div id="inline-score-display" class="hidden max-w-4xl mx-auto px-2 md:px-4 mb-8">
+    <div class="bg-white rounded-2xl shadow-xl border-2 border-primary/30 p-5 text-center">
+      <h3 class="text-lg font-bold mb-2">📊 Your Result</h3>
+      <div class="flex justify-center flex-wrap gap-6 items-center">
+        <div><div class="text-4xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-gray-500 font-semibold">Score / 100</div></div>
+        <div><div class="text-4xl font-black text-green-600" id="inline-percentage">0%</div><div class="text-xs text-gray-500 font-semibold">Percentage</div></div>
+      </div>
+      <div class="flex justify-center flex-wrap gap-4 mt-4 font-bold text-sm">
+        <span class="text-correct bg-green-50 px-3 py-1 rounded-md" id="inline-correct">✅ 0</span>
+        <span class="text-wrong bg-red-50 px-3 py-1 rounded-md" id="inline-wrong">❌ 0</span>
+        <span class="text-gray-500 bg-gray-100 px-3 py-1 rounded-md" id="inline-left">⚪ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="glass hidden max-w-6xl mx-auto my-6 p-4 rounded-2xl shadow-xl" id="admin-screen">
+  <h2 class="text-2xl font-bold text-center text-wrong mb-4">🔒 Admin Panel</h2>
+  <div class="text-center mb-4 flex flex-wrap justify-center gap-2">
+    <input type="text" id="admin-search" onkeyup="filterAdminData()" placeholder="Search name / IP / device" class="px-3 py-2 border rounded-lg text-sm w-64">
+    <button class="bg-primary text-white font-bold py-2 px-4 rounded-lg text-sm" onclick="loadAdminData()">Refresh</button>
+    <button class="bg-gray-200 font-bold py-2 px-4 rounded-lg text-sm" onclick="location.reload()">Exit</button>
+  </div>
+  <div class="overflow-x-auto rounded-xl bg-white">
+    <table class="w-full text-sm text-left whitespace-nowrap">
+      <thead class="bg-primary text-white"><tr><th class="p-3">Time</th><th class="p-3">Event</th><th class="p-3">Name</th><th class="p-3">Score</th><th class="p-3">Right</th><th class="p-3">Wrong</th><th class="p-3">Tab Sw.</th><th class="p-3">Device</th><th class="p-3">IP</th></tr></thead>
+      <tbody id="admin-table-body" class="divide-y"></tbody>
+    </table>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getDatabase, ref, push, get, runTransaction } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+const app=initializeApp({
+  apiKey:"AIzaSyARE0CwN3iqfgFfmTrSv-tZ0EDiXiIeaIM",authDomain:"studycare-physics.firebaseapp.com",
+  databaseURL:"https://studycare-physics-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"studycare-physics",
+  storageBucket:"studycare-physics.firebasestorage.app",messagingSenderId:"72712119080",appId:"1:72712119080:web:4476868e6eb2b4ad28661d"});
+const db=getDatabase(app);
+const NODE='english_model2_results';
+
+const LETTERS=['A','B','C','D'];
+// Format: question|A|B|C|D|answer
+const D=`You must write to the Principal. (Choose the correct passive voice)|You will write to the Principal.|The Principal must be written to.|Write to the Principal.|Written to the Principal should be.|B
+The Antonym of 'Vague' is:|Hard|Clear|Polite|Refuse|B
+They said, "How silly of him!" (Choose the correct indirect narration)|They said that it is silly of him.|Silly of him is what they said.|They exclaimed that it was very silly of him.|They were angry that it was silly of him.|C
+I ............ him two years ago. (Choose the correct form of tense)|saw|see|seeing|have seen|A
+Some actresses are ............ dancers. (Choose the correct option)|brilliant|courteous|dangerous|rapid|A
+............ they live near you? (Choose the correct option)|Does|Do|Have|Are|B
+Choose the correct sentence.|We saw a wonderful show next day.|We show a wonderful show yesterday.|We show a wonderful show today.|We saw a wonderful show yesterday.|D
+The book, in parts, ............ boring. (Choose the correct option)|is|are|were|had|A
+You have made all preparations ............ the marriage. (Choose the correct preposition)|to|for|of|on|B
+Where did ............ buy that dress? (Choose the correct option)|her|him|his|she|D
+I would appreciate ............ from you. (Choose the correct option)|to hear|heard|hear|hearing|D
+The boss ordered to follow him. (Choose the correct direct narration)|The boss said, "Follow me."|The boss says, "Will follow me."|The boss will say, "Following me."|The boss has said, "Following me."|A
+Choose the correctly spelt word.|Transfered|Transfered|Transferred|Trensfered|C
+Try ............ with what you have. (Choose the correct phrase)|to make do|produce it|create it|to do it|A
+I often suffer from ............ backache. (Choose the correct option)|a|an|the|no article|D
+You bought a car, ............? (Choose the correct option)|did not you|haven't you|weren't you|don't you|A
+I eat rice ............ my hand. (Choose the correct preposition)|in|at|with|for|C
+I want a ............ for higher studies. (Choose the correct option)|lone|loan|loen|lonely|B
+Choose the correct sentence.|He was standing right for his father.|He was standing right of his father.|He was standing in front of his father.|He was standing right from his father.|C
+Choose the correct antonym of 'Sterile'.|Short|Common|Wild|Fertile|D
+Did she see ............? (Choose the correct option)|us|they|their|his|A
+I ............ black hair and brown eyes. (Choose the correct option)|has|have|is|was|B
+Choose the odd one out.|Flute|Violin|Sitar|Guitar|A
+Choose the correct word. When a room is tiny, it is:|small|light|cold|hot|A
+For ............ information, go to the office. (Choose the correct option)|further|farther|either|neither|A
+He wanted to buy ............ mangoes. (Choose the correct option)|much|any|little|some|D
+Nistha tried to solve the problem but she ............ not. (Choose the correct option)|can|could|may|might|B
+He will stay here ............ Monday. (Choose the correct option)|by|at|to|till|D
+Oh no! I ............ late for the exam? (Choose the correct option)|Am|Is|Are|Isn't|A
+I sat on my front step. I looked across the street. (Choose the correct combination)|I sat and looked on my front step across the street.|I sat on my front step and looked across the street.|I sat on my front step to looked across the street.|I sat and looked on my front step across the street.|B
+One who loves one's country ............ (Choose the correct option)|Revolutionary|Traitor|Patriot|Ambassador|C
+You can ............ words in a dictionary. (Choose the correct option)|look up|look|look down|look after|A
+'To drive home' (Choose the correct meaning)|To find one's root|To return to place of rest|Back to original position|To emphasize|D
+Choose the correct spelling.|Servent|Servant|Sarvent|sarvant|B
+I tried to resolve the complex situation. (Identify the adjective)|tried|complex|resolve|situation|B
+Hardly had he left, ............ his brother came. (Choose the correct option)|then|than|when|that|C
+We should ............ the plane now. (Choose the correct option)|bored|board|boat|bore|B
+Choose the correct synonym of 'Rectify'.|To build|To command|To destroy|To correct|D
+Choose the correct antonym of 'Sympathetic'.|Insensitive|Thoughtful|Caring|Compassionate|A
+Your friends ............ for you for an hour. (Choose the correct option)|waits|waited|will waiting|waiting|B
+............ working all afternoon and have just finished the assignment. (Choose the correct option)|have been|had been|shall be|am|A
+There is a wall ............ the garden. (Choose the correct preposition)|around|across|on|into|A
+Indians usually spend their holidays in ............ mountains. (Choose the correct option)|a|an|the|no article|C
+He made a clean breast of it during the last days of his life. (Meaning of the phrase)|fought like a hero|confessed honestly|faced bravely|shaved his breast|B
+One who does not believe in the existence of God (Choose the correct meaning)|Theist|Heretic|Atheist|Fanatic|C
+Yesterday I ............ finish my geography project. (Choose the correct option)|must|mustn't|had to|have to|C
+He ............ to Agra tomorrow. (Choose the correct option)|will go|went|shall go|will went|A
+I like Chinese food ............ my husband doesn't like it at all. (Choose the correct option)|so|but|because|and|B
+It is very hot. I can't go out. (Choose the best combination)|It is very hot, can I go now?|It is hot, so I cannot go.|It is too hot for me to go out.|Too hot it is, so can't go out.|C
+We ............ a lot of volunteer work. (Choose the correct option)|doing|do|does|are do|B
+Choose the correct sentence.|Let's go to the church to find some peace.|Let go to church to find some peace.|Let's go to church to find some peace.|Let's go to the church to find at peace.|C
+Everybody ............ learning now. (Choose the correct option)|is|are|am|was|A
+What type of sentence is this? "How Surprising!"|Declarative|Interrogative|Exclamatory|Imperative|C
+The country lies ............ those mountains that you can see from here. (Choose the correct option)|below|beyond|against|beneath|B
+They are proud winners. (Choose the adjective)|Proud|Are|They|Winners|A
+Does a mother not love her child? (Choose the correct Assertive Sentence)|A mother loves her child not.|A mother loves her child.|Loves her child a mother.|Loves her child a mother not.|B
+Nobody should ............ on the poor. (Choose the correct option)|look over|look on|look at|look down|D
+............ article he is reading is very interesting. (Choose the suitable option)|A|An|The|no article|C
+Use mask as a precaution ............ Corona Virus. (Choose the correct option)|for|against|from|to|B
+These days, Ram ............ his homework quite often. (Choose the correct option)|forgotten|forgot|forget|forgets|D
+Indian Civilization is ............|Godless|based on partiality|based on matter|based on belief in God|D
+Mahatma Gandhi was not ............ of material progress of the West.|enamoured|critical|pleased|contemptuous|A
+'A Pinch of Snuff' is ............|a short story|an essay|a drama|a speech|A
+If America becomes a great nation, it mustn't overlook the problems of ............|Farmers|Labourers|Negroes|Unemployeds|C
+Bertrand Russell was a philosopher and a ............|Geologist|Chemist|Botanist|Mathematician|D
+The teacher who caught Seibi playing with gourds ............|appreciated him|depreciated him|awarded him|punished him|D
+In Bangladesh, children are looked after by the ............|father only|mother only|whole family|maids|C
+The editorial policy of a popular daily is controlled by ............ factors.|three|two|four|five|C
+Benjy's hens were producing an average of ............ a week.|300 eggs|200 eggs|100 eggs|400 eggs|B
+India was a part of ............|The doctor's life|The wife's life|The Kashmiri man's life|Pearl S. Buck's life|D
+Natalia is the daughter of ............|Chekhov|Chekhov|Ivan|Vassilievich|C
+............ is ever present in India.|Religion|Fear|Hatred|Jealousy|A
+Seibi's mother was ............ with him.|angry|happy|terrified|sad|A
+The ............ of a few women raised in warning cannot be heard over the humming and throbbing of our machines.|singing|crying|voices|sleeping|C
+Benjy showed no ............ while driving away his parents.|normal emotion|sadness|anxiety|fear|A
+The redness of the fire appears ............ to the poet.|nice|cruel|comfortable|acceptable|B
+Who composed 'Song of Myself'?|John Donne|W. H. Auden|John Keats|Walt Whitman|D
+'Nurse' in the poem 'Now the Leaves are Falling Fast' stands for ............|a plant|a fruit|a tree|a bird|C
+'Ode to Autumn' exhibits the principle of ............ in nature.|joy|contentment|sorrow|beauty|D
+'An Epitaph' deals with a beautiful ............|girl|lady|baby|puppy|B
+'The Soldier' is ............|an ode|a sonnet|an epic|an elegy|B
+Macavity is a ............ cat.|miserable|mystery|appealing|respectable|B
+The term 'Zoroastrian' in 'Fire-Hymn' stands for ............|Hindu|Muslim|Christian|Parsi|D
+'A king in exile' in the poem 'Snake' stands for ............|the rat|the elephant|the snake|the lion|C
+The speaker of 'My Grandmother's House' is proud of ............|her parent's house|her grandmother's house|her uncle's house|her aunt's house|B
+The poet had gone to the water trough on a ............ day.|hot|stuffy|cold|pleasant|A
+Macavity is the embodiment of ............|Lower yard|Buscot yard|Dicot yard|Scotland yard|D
+The theme of the poem 'An Epitaph' is ............|patriotic|melancholic|romantic|mysterious|B
+According to W. H. Auden, the ............ has become dumb to see the leafless tree.|hen|sparrow|nightingale|peacock|C
+Who wrote 'The Scholar Gipsy'?|Matthew Arnold|W. B. Yeats|Robert Bridges|Thomas Hardy|A
+Who wrote 'Endymion'?|William Wordsworth|John Keats|P. B. Shelley|S. T. Coleridge|B
+The 18th century is known as the ............|Cavalier Age|Jacobean Age|Augustan Age|Romantic Age|C
+A major linguistic change in English is ............|The Great Vowel Shift|Received Pronunciation|Language Change|Vocabulary Shift|A
+The Old English Period is characterized by ............|vocabulary|mood|inflection|gender|C
+Goldsmith and Sheridan made contributions to the ............|Novel|Non-fiction writing|Poetry|English stage|D
+Who wrote 'Huckleberry Finn'?|Herman Melville|Henry James|Ernest Hemingway|Mark Twain|D
+The ............ helped in simplifying English.|Bible|Quran|Mahabharata|Ramayana|A
+Who wrote Macbeth and Julius Caesar?|Johnson|Goldsmith|Shakespeare|Sheridan|C
+The word 'drama' comes from ............ word.|Latin|Indian|Scandinavian|Greek|D
+Who wrote 'Tughlaq'?|Girish Karnad|R. N. Tagore|Toru Dutt|Aurobindo|A`;
+const questions=D.split('\n').map(r=>{const a=r.split('|');return{q:a[0],o:a.slice(1,5),a:a[5].trim()};});
+const TOTAL=questions.length;
+
+const sub=[
+['Q1. Essay (150–200 words) on any one: (A) My School (B) National Integration (C) Health is Wealth (D) Value of Time (E) Plastic Bag should be banned',''],
+['Q2. Explain any one: (A) This work, as I see it, has two aspects... (B) I have a dream that one day this nation will rise... (C) India had always been part of the background of my life... (D) He knew nothing about the stock markets. But he knew everything about a hen.',''],
+['Q3. Explain any one: (A) At whatever time the deed took place / MACAVITY WASN\'T THERE! (B) And when I crumble, who will remember / This lady of the West Country? (C) The house withdrew into silence, snakes moved / Among books... (D) I celebrate myself, and sing myself...',''],
+['Q4. Write an application to your Headmaster for a week\'s leave to attend your cousin\'s marriage. OR write a letter to the Editor about the deplorable condition of roads in your locality.',''],
+['Q5. Answer any five (40–50 words each): (A) What silent belief did Benjy\'s parents cherish about their land? (B) Benefits of English rule? (C) Did language play a role in human development? (D) Why had Sudanese women officials stopped going to international conferences? (E) What makes a man\'s power feeble? (F) In what way will the travellers be blessed? (G) What does the poet think about \'beauty\'? (H) What is meant by the Great Vowel Shift? (I) Who were known as University Wits? (J) Major concerns of early Indian poets writing in English?',''],
+['Q6. Answer any three (100–120 words): (A) Summary of one poem: Now The Leaves Are Falling Fast / Snake / My Grandmother\'s House. (B) Summary of one prose piece: Indian Civilization and Culture / A Marriage Proposal / The Artist. (C) Note on Middle English OR English as an International Language OR Modern age in English literature.',''],
+['Q7. Match poems with poets: (a) Song of Myself (b) Snake (c) Fire-Hymn (d) The Soldier (e) To Autumn','(a)–(iii) Walt Whitman, (b)–(i) D. H. Lawrence, (c)–(v) Keki N. Daruwala, (d)–(ii) Rupert Brooke, (e)–(iv) John Keats'],
+['Q8. Translate any five into English: (i) मैं सब जल्दी उठता हूँ। (ii) क्या आप मुझे अपनी कलम दे सकते हैं? (iii) मुझे सबका आदर करना चाहिए। (iv) अब दोपहर में क्या खाते हैं? (v) चलो, घूमने चलते हैं। (vi) उसे एक कप कॉफी चाहिए। (vii) मैं कल अपने चाचा से मिलने जाऊँगा। (viii) मुझे बहुत भूख लगी है।','(i) We all get up early. (ii) Can you give me your pen? (iii) I should respect everyone. (iv) What do we eat in the afternoon now? (v) Come on, let\'s go for a walk. (vi) He/She needs a cup of coffee. (vii) I will go to meet my uncle tomorrow. (viii) I am very hungry.'],
+['Q9. Match prose pieces with authors: (a) A Child is Born (b) A Marriage Proposal (c) The Artist (d) Ideas That Have Helped Mankind (e) The Earth','(a)–(iv) Germaine Greer, (b)–(i) Anton Chekhov, (c)–(v) Shiga Naoya, (d)–(ii) Bertrand Russell, (e)–(iii) H. E. Bates'],
+['Q10. Passage (reusing old items – the can project): (i) Four items needed? (ii) Whose help for removing the top? (iii) How to decorate the can? (iv) Uses of the finished can? OR write a précis of the passage on human beings as social animals with a title.','(i) A can, can opener, coloured paper, pencil/scissors (and paste). (ii) An adult\'s help. (iii) By pasting paper shapes outside; buttons, glitter, fabric can be added. (iv) As a stationery holder or a flower vase. Précis title: "Man, a Social Animal".']
+];
+document.addEventListener("DOMContentLoaded",()=>{
+  document.getElementById('desc-ans-container').innerHTML=sub.map(s=>`<div class="p-4 rounded-xl bg-white shadow-sm"><p class="font-semibold text-gray-800 text-sm">${s[0]}</p>${s[1]?`<div class="text-sm text-gray-700 bg-blue-50 p-3 rounded-lg mt-2"><b>Ans:</b> ${s[1]}</div>`:''}</div>`).join('');
+});
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+let userName="",userAnswers=new Array(TOTAL).fill(null),clickHistory={},timeLeft=195*60,timerInterval=null,startTime=0,submitted=false,hasNotified50=false;
+let userIP="Unknown",userLocation="Unknown",deviceModel="Unknown",beh={tabSwitches:0,rightClicks:0,copyAttempts:0},adminData=[];
+document.addEventListener('visibilitychange',()=>{if(document.hidden)beh.tabSwitches++;});
+document.addEventListener('contextmenu',()=>{beh.rightClicks++;});
+document.addEventListener('copy',()=>{beh.copyAttempts++;});
+
+function getModel(){const ua=navigator.userAgent;if(/iPhone/i.test(ua))return"Apple iPhone";if(/iPad/i.test(ua))return"Apple iPad";if(/Macintosh/i.test(ua))return"Apple Mac";if(/Android/i.test(ua)){const m=ua.match(/Android\s[0-9.]+;\s([^;)]+?)(?:\s+Build\/|\s*\))/);return m&&m[1]!=="K"?m[1].trim():"Android Device";}if(/Windows/i.test(ua))return"Windows PC";if(/Linux/i.test(ua))return"Linux Device";return"Unknown";}
+async function getIP(){try{const r=await fetch('https://ipwho.is/');const d=await r.json();if(d.ip){userIP=d.ip;userLocation=[d.city,d.region,d.country].filter(Boolean).join(', ');}}catch(e){userIP="Blocked";}}
+deviceModel=getModel();
+getIP().then(async()=>{
+  try{
+    const c=ref(db,'global_counter_english_model2');
+    const res=await runTransaction(c,v=>(v||0)+1);
+    if(!res.committed)return;
+    await push(ref(db,NODE),{name:`User ${res.snapshot.val()}`,event:"Website Visit",score:0,correct:0,wrong:0,unattempted:0,ip:userIP,location:userLocation,deviceModel,behavioralData:beh,timestamp:new Date().toLocaleString(),ts:Date.now()});
+  }catch(e){console.error(e);}
+});
+
+let tc=0,tt;
+document.getElementById('main-title').addEventListener('click',()=>{tc++;if(tc===1)tt=setTimeout(()=>tc=0,1500);else if(tc===4){clearTimeout(tt);tc=0;openAdmin();}});
+
+window.startQuiz=function(){
+  userName=document.getElementById('username').value.trim();
+  if(!userName){alert("Please enter your name!");return;}
+  document.getElementById('start-screen').classList.add('hidden');
+  document.getElementById('quiz-screen').classList.remove('hidden');
+  renderQuestions();updateProgress();startTime=Date.now();startTimer();
+};
+function renderQuestions(){
+  document.getElementById('all-questions-container').innerHTML=questions.map((q,i)=>`
+  <div class="bg-white/80 rounded-2xl p-4 md:p-6 mb-4 shadow-sm border-l-4 border-l-primary question-card" data-qindex="${i}">
+    <div class="font-semibold text-gray-800 mb-4 text-sm md:text-base">Q${i+1}. ${esc(q.q)}</div>
+    <div class="flex flex-col gap-2">${q.o.map((o,k)=>`
+      <label class="block cursor-pointer"><input type="radio" name="q${i}" class="option-radio" onchange="selectOption(${i},'${LETTERS[k]}')">
+      <div class="option-label flex items-center p-3 rounded-xl border border-gray-200 bg-white shadow-sm">
+        <span class="letter-box flex-shrink-0 w-8 h-8 flex items-center justify-center rounded-lg border border-gray-300 bg-gray-50 text-sm font-bold text-gray-600 mr-3">${LETTERS[k]}</span>
+        <span class="text-sm md:text-base text-gray-700">${esc(o)}</span></div></label>`).join('')}</div>
+  </div>`).join('');
+}
+window.switchTab=function(t){
+  document.querySelectorAll('.tab-btn').forEach(b=>{b.classList.remove('bg-primary','text-white');b.classList.add('bg-gray-200','text-gray-800');});
+  const a=document.getElementById('tab-'+t);a.classList.remove('bg-gray-200','text-gray-800');a.classList.add('bg-primary','text-white');
+  document.getElementById('all-questions-container').classList.toggle('hidden',t!=='obj');
+  document.getElementById('subjective-container').classList.toggle('hidden',t==='obj');
+};
+window.selectOption=function(i,l){
+  if(submitted)return;
+  userAnswers[i]=l;(clickHistory[i]=clickHistory[i]||[]).push({opt:l,time:Math.floor((Date.now()-startTime)/1000)});
+  updateProgress();
+  if(userAnswers.filter(a=>a!==null).length===50&&!hasNotified50){hasNotified50=true;alert("⚠️ Bihar Board me sirf 50 MCQ attempt karne hain! Aapne 50 attempt kar liye hain.");}
+};
+function updateProgress(){document.getElementById('progress').innerText=`(${userAnswers.filter(a=>a!==null).length}/${TOTAL})`;}
+function startTimer(){
+  const d=document.getElementById('timer-display');clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(timeLeft<=0){clearInterval(timerInterval);alert("Time up! Test submitted.");submitQuiz("Timeout");return;}
+    timeLeft--;const m=Math.floor(timeLeft/60),s=timeLeft%60;d.innerText=`${m<10?'0':''}${m}:${s<10?'0':''}${s}`;
+  },1000);
+}
+window.promptSubmit=function(){
+  if(submitted)return;
+  const left=userAnswers.filter(a=>a===null).length;
+  if(confirm(left>0?`You left ${left} questions unattempted. Submit?`:"Submit your test?"))submitQuiz("Manual Submit");
+};
+function submitQuiz(reason){
+  if(submitted)return;clearInterval(timerInterval);submitted=true;
+  let correct=0,wrong=0,skipped=0;
+  questions.forEach((q,i)=>{const u=userAnswers[i];if(u===null)skipped++;else if(u===q.a)correct++;else wrong++;});
+  const pct=Math.round(correct/TOTAL*100);
+  const sd=document.getElementById('inline-score-display');sd.classList.remove('hidden');
+  document.getElementById('inline-score').innerText=correct;
+  document.getElementById('inline-percentage').innerText=pct+'%';
+  document.getElementById('inline-correct').innerText=`✅ ${correct}`;
+  document.getElementById('inline-wrong').innerText=`❌ ${wrong}`;
+  document.getElementById('inline-left').innerText=`⚪ ${skipped}`;
+  questions.forEach((q,i)=>{
+    const card=document.querySelector(`.question-card[data-qindex="${i}"]`);if(!card)return;
+    card.querySelectorAll('.option-label').forEach((lb,k)=>{
+      const l=LETTERS[k];lb.style.pointerEvents='none';
+      if(l===q.a)lb.classList.add('option-correct');
+      else if(userAnswers[i]===l)lb.classList.add('option-wrong');
+    });
+  });
+  const btn=document.getElementById('submit-btn');btn.innerText="✅ Test Submitted";btn.disabled=true;btn.classList.add('opacity-60');
+  setTimeout(()=>sd.scrollIntoView({behavior:'smooth',block:'center'}),100);
+  const secs=Math.floor((Date.now()-startTime)/1000);
+  let tc2=0;Object.values(clickHistory).forEach(a=>tc2+=a.length);
+  push(ref(db,NODE),{name:userName,event:"Test Submitted",score:correct,correct,wrong,unattempted:skipped,timeTaken:`${Math.floor(secs/60)}m ${secs%60}s`,totalClicks:tc2,ip:userIP,location:userLocation,deviceModel,behavioralData:beh,submitReason:reason,timestamp:new Date().toLocaleString(),ts:Date.now(),answers:userAnswers,clickHistory}).catch(e=>console.error(e));
+}
+function openAdmin(){
+  ['start-screen','quiz-screen'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('admin-screen').classList.remove('hidden');loadAdminData();
+}
+window.loadAdminData=function(){
+  const tb=document.getElementById('admin-table-body');tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">Loading...</td></tr>';
+  get(ref(db,NODE)).then(s=>{
+    if(!s.exists()){tb.innerHTML='<tr><td colspan="9" class="text-center py-4 text-gray-500">No data yet.</td></tr>';return;}
+    adminData=[];s.forEach(c=>{const v=c.val();if(v&&typeof v==='object')adminData.push(v);});
+    adminData.sort((a,b)=>(b.ts||0)-(a.ts||0));renderAdmin(adminData);
+  }).catch(e=>{tb.innerHTML=`<tr><td colspan="9" class="text-center py-4 text-red-500">Error: ${esc(e.message)}</td></tr>`;});
+};
+function renderAdmin(data){
+  document.getElementById('admin-table-body').innerHTML=data.map(d=>`<tr><td class="p-3 text-xs text-gray-500">${esc(d.timestamp)}</td><td class="p-3">${d.event==='Website Visit'?'Visit':'Test'}</td><td class="p-3 font-bold">${esc(d.name)}</td><td class="p-3 font-bold text-primary">${esc(d.score)}</td><td class="p-3 text-correct">${esc(d.correct)}</td><td class="p-3 text-wrong">${esc(d.wrong)}</td><td class="p-3">${esc(d.behavioralData?d.behavioralData.tabSwitches:0)}</td><td class="p-3 text-xs">${esc(d.deviceModel)}</td><td class="p-3 text-xs">${esc(d.ip)}</td></tr>`).join('');
+}
+window.filterAdminData=function(){
+  const q=document.getElementById('admin-search').value.toLowerCase();
+  renderAdmin(adminData.filter(d=>[d.name,d.ip,d.deviceModel].some(x=>x&&String(x).toLowerCase().includes(q))));
+};
+</script>
+</body>
+</html>
