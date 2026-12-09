@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Studycare - English Champion 2026 (Chapter Wise)</title>
-
 <!-- Tailwind -->
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -21,7 +20,6 @@ tailwind.config = {
   }
 }
 </script>
-
 <!-- Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -70,7 +68,6 @@ tailwind.config = {
   .btn-3d:hover{ transform: translateY(-1px); filter:brightness(1.05); }
   .btn-3d:active{ transform: translateY(3px); box-shadow: 0 1px 0 #052a7c, 0 2px 0 #052a7c, inset 0 1px 2px rgba(0,0,0,.18); }
   .btn-3d:disabled{ filter:grayscale(.3) brightness(.9); cursor:not-allowed; transform:none; }
-
   .btn-3d-green{
     background: linear-gradient(180deg,#1cd48f 0%, #0aa17a 55%, #088a68 100%);
     box-shadow: 0 1px 0 #0a8f6b, 0 2px 0 #088a68, 0 3px 0 #067656, 0 4px 0 #056146, 0 10px 20px rgba(10,161,122,.35);
@@ -144,7 +141,6 @@ tailwind.config = {
     border:1.6px solid #e5edff; background:#ffffff; transition: all .16s ease;
   }
   .option-label:hover{ border-color:#9db9ff; background:#f6f9ff; transform:translateY(-1px); }
-
   .letter-box{
     flex-shrink:0; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center;
     border-radius:11px; font-weight:800; font-size:.85rem; color:#46557a;
@@ -153,12 +149,12 @@ tailwind.config = {
   .option-radio{ display:none; }
   .option-radio:checked + .option-label{ border-color:#0b5cff; background: linear-gradient(180deg,#f3f7ff, #e7efff); }
   .option-radio:checked + .option-label .letter-box{ background: linear-gradient(180deg,#3b82ff, #0b5cff 60%, #0849c7); border-color:#0b5cff; color:#fff; }
-
+  
   .option-correct{ background: linear-gradient(180deg,#effcf6, #d8f8ea) !important; border-color:#0aa17a !important; }
   .option-correct .letter-box{ background: linear-gradient(180deg,#1cd48f, #0aa17a 60%, #088a68) !important; color:#fff !important; border-color:#0aa17a !important; }
   .option-wrong{ background: linear-gradient(180deg,#fff1f3, #ffe1e5) !important; border-color:#e0344d !important; }
   .option-wrong .letter-box{ background: linear-gradient(180deg,#f0546a, #e0344d 60%, #b71f3b) !important; color:#fff !important; border-color:#e0344d !important; }
-
+  
   .badge-correct{ background: linear-gradient(180deg,#1cd48f, #0aa17a); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
   .badge-wrong{ background: linear-gradient(180deg,#f0546a, #e0344d); color:#fff; font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; }
 
@@ -170,9 +166,10 @@ tailwind.config = {
   }
   .timer-warn{ color:#e0344d; animation: pulse 1.2s infinite; }
   @keyframes pulse{ 0%,100%{opacity:1} 50%{opacity:.55} }
-
   .progress-bar-outer{ height:6px; background:#e7efff; border-radius:999px; overflow:hidden; }
   .progress-bar-inner{ height:100%; background:linear-gradient(90deg,#3b82ff,#0b5cff); border-radius:999px; transition: width .35s ease; }
+  .pill-heading { display:inline-block; background:#eef3ff; color:#0b5cff; font-weight:800; padding:4px 14px; border-radius:20px; font-size:0.85rem; }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(0.95); } 100% { opacity: 1; transform: scale(1); } }
 </style>
 </head>
 <body class="pb-24">
@@ -203,10 +200,18 @@ tailwind.config = {
       </div>
     </div>
 
-    <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
-    <input type="text" id="username"
-      class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white shadow-inner"
-      placeholder="Enter your name to begin">
+    <!-- Name Input Section -->
+    <div id="name-input-container">
+      <label class="block text-sm font-bold text-ink mb-2">Your Full Name</label>
+      <input type="text" id="username"
+        class="w-full px-4 py-3.5 rounded-2xl border-2 border-slate-200 focus:border-primary focus:ring-4 focus:ring-primary/15 outline-none mb-6 transition-all text-lg bg-white shadow-inner"
+        placeholder="Enter your name to begin">
+    </div>
+
+    <!-- Welcome Message -->
+    <div id="welcome-message" class="hidden mb-6 p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-emerald-800 font-bold text-lg">
+      👋 Welcome, <span id="display-username"></span>!
+    </div>
 
     <!-- Chapters List Container -->
     <div class="space-y-4" id="chapters-list">
@@ -232,13 +237,9 @@ tailwind.config = {
       <div class="progress-bar-outer"><div class="progress-bar-inner" id="progress-bar" style="width:0%"></div></div>
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-3">
-        <!-- 3D Back Button -->
-        <button onclick="exitQuiz()" class="btn-back">
-            <span class="text-lg">←</span> Back to Chapters
-        </button>
+      <button onclick="exitQuiz()" class="btn-back"><span class="text-lg">←</span> Back to Chapters</button>
     </div>
   </div>
-
   <div class="max-w-5xl mx-auto px-3 md:px-4 mt-4" id="all-questions-container"></div>
 
   <div class="text-center mt-10 mb-6 px-4">
@@ -252,9 +253,15 @@ tailwind.config = {
     <div class="card p-6 text-center animate-[popIn_.35s_ease-out]">
       <div class="pill-heading mb-3">📊 Your Result</div>
       <div class="flex justify-center flex-wrap gap-8 items-center mt-2">
-        <div><div class="text-5xl font-black text-primary" id="inline-score">0</div><div class="text-xs text-slate-500 font-bold mt-1" id="inline-total">SCORE</div></div>
+        <div>
+          <div class="text-5xl font-black text-primary" id="inline-score">0</div>
+          <div class="text-xs text-slate-500 font-bold mt-1" id="inline-total">SCORE</div>
+        </div>
         <div class="w-px h-14 bg-slate-200 hidden md:block"></div>
-        <div><div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div><div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div></div>
+        <div>
+          <div class="text-5xl font-black text-emerald-600" id="inline-percentage">0%</div>
+          <div class="text-xs text-slate-500 font-bold mt-1">PERCENTAGE</div>
+        </div>
       </div>
       <div class="flex justify-center flex-wrap gap-3 mt-5 text-sm font-bold">
         <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl" id="inline-correct">✅ 0 Correct</span>
@@ -268,8 +275,6 @@ tailwind.config = {
 <!-- ========== SCRIPT ========== -->
 <script src="questions.js"></script>
 <script>
-// Note: 'questions.js' में आपका डेटा `chapterData` नाम से होना चाहिए।
-
 const LETTERS = ['A','B','C','D'];
 let userName = "";
 let currentChapter = null;
@@ -278,17 +283,24 @@ let timeLeft = 0;
 let timerInterval = null;
 let submitted = false;
 
-// Generate Chapters List on Page Load
+// Load Name and Populate Chapters on Page Load
 document.addEventListener('DOMContentLoaded', () => {
+    // Check if name is already saved
+    const savedName = localStorage.getItem('studycare_username');
+    if (savedName) {
+        userName = savedName;
+        document.getElementById('name-input-container').classList.add('hidden');
+        document.getElementById('welcome-message').classList.remove('hidden');
+        document.getElementById('display-username').innerText = userName;
+    }
+
+    // Populate Chapters List
     const listContainer = document.getElementById('chapters-list');
     let html = '';
-    
-    // Loop through all chapters in chapterData
     for (const key in chapterData) {
         const ch = chapterData[key];
         const qCount = ch.questions.length;
         const mins = qCount; // 1 min per question
-        
         html += `
             <button class="chapter-btn" onclick="startChapter('${key}')">
                 <div class="flex justify-between items-center">
@@ -305,15 +317,27 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function startChapter(ch) {
-    userName = document.getElementById('username').value.trim();
-    if (!userName) { alert("Please enter your name first!"); return; }
+    const nameInput = document.getElementById('username');
+    // If name input is visible and empty, alert
+    if (nameInput && !nameInput.value.trim() && !userName) {
+        alert("Please enter your name first!");
+        return;
+    }
+
+    // Save name and update UI
+    if (nameInput && nameInput.value.trim()) {
+        userName = nameInput.value.trim();
+        localStorage.setItem('studycare_username', userName);
+        document.getElementById('name-input-container').classList.add('hidden');
+        document.getElementById('welcome-message').classList.remove('hidden');
+        document.getElementById('display-username').innerText = userName;
+    }
 
     currentChapter = ch;
     const qs = chapterData[ch].questions;
     userAnswers = new Array(qs.length).fill(null);
     submitted = false;
 
-    // Timer Set: 1 min per question
     timeLeft = qs.length * 60;
 
     document.getElementById('start-screen').classList.add('hidden');
@@ -322,7 +346,6 @@ function startChapter(ch) {
     document.getElementById('submit-btn').style.display = 'inline-flex';
     document.getElementById('submit-btn').disabled = false;
     document.getElementById('submit-btn').innerHTML = '<span class="text-xl">✅</span> Submit Test';
-
     document.getElementById('current-chapter-title').innerText = chapterData[ch].title;
 
     renderQuestions();
@@ -336,18 +359,18 @@ function renderQuestions() {
 
     qs.forEach((q, index) => {
         let optionsHTML = q.o.map((opt, i) => `
-          <label class="block relative">
-            <input type="radio" name="q_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
-            <div class="option-label">
-              <span class="letter-box">${LETTERS[i]}</span>
-              <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
-            </div>
-          </label>`).join('');
+            <label class="block relative">
+                <input type="radio" name="q_${index}" value="${LETTERS[i]}" class="option-radio" onchange="selectOption(${index}, '${LETTERS[i]}')">
+                <div class="option-label">
+                    <span class="letter-box">${LETTERS[i]}</span>
+                    <span class="text-[15px] text-ink leading-relaxed flex-1 min-w-0">${opt}</span>
+                </div>
+            </label>`).join('');
         html += `<div class="question-card p-4 md:p-6 mb-4 pl-5 md:pl-7" data-qindex="${index}">
-            <div class="flex items-start mb-4"><span class="qnum-badge">${index + 1}</span><div class="qtext flex-1 min-w-0">${q.q}</div></div>
-            <div class="flex flex-col gap-2.5">${optionsHTML}</div></div>`;
+                    <div class="flex items-start mb-4"><span class="qnum-badge">${index + 1}</span><div class="qtext flex-1 min-w-0">${q.q}</div></div>
+                    <div class="flex flex-col gap-2.5">${optionsHTML}</div>
+                </div>`;
     });
-
     container.innerHTML = html;
     updateProgress();
 }
@@ -361,7 +384,6 @@ function selectOption(index, letter) {
 function updateProgress() {
     const done = userAnswers.filter(a => a !== null).length;
     const total = chapterData[currentChapter].questions.length;
-
     const el = document.getElementById('progress');
     if(el) el.innerText = `(${done}/${total})`;
     const bar = document.getElementById('progress-bar');
@@ -415,11 +437,10 @@ function submitQuiz() {
         else if (ua === q.a) { score += 1; correct++; }
         else wrong++;
     });
-
+    
     const percentage = Math.round((score / total) * 100);
-
-    // Show Score
     const scoreDisp = document.getElementById('inline-score-display');
+    
     if(scoreDisp) {
         scoreDisp.classList.remove('hidden');
         document.getElementById('inline-score').innerText = score;
@@ -429,8 +450,7 @@ function submitQuiz() {
         document.getElementById('inline-wrong').innerText = `❌ ${wrong} Wrong`;
         document.getElementById('inline-left').innerText = `⚪ ${skipped} Skipped`;
     }
-
-    // Highlight Options
+    
     qs.forEach((q, index) => {
         const card = document.querySelector(`.question-card[data-qindex="${index}"]`);
         if(!card) return;
@@ -453,7 +473,7 @@ function submitQuiz() {
             }
         });
     });
-
+    
     const btn = document.getElementById('submit-btn');
     if(btn) { btn.innerText = "✅ Test Submitted"; btn.disabled = true; }
     setTimeout(() => { if(scoreDisp) scoreDisp.scrollIntoView({behavior:'smooth',block:'center'}); }, 100);
@@ -463,10 +483,7 @@ function exitQuiz() {
     clearInterval(timerInterval);
     document.getElementById('quiz-screen').classList.add('hidden');
     document.getElementById('start-screen').classList.remove('hidden');
-    document.getElementById('username').value = userName;
 }
-
-document.getElementById('username').focus();
 </script>
 </body>
 </html>
