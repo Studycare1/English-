@@ -1,0 +1,264 @@
+  {
+    id: 1,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "European civilization will mean .......... for India. (Choose the correct option)",
+    options: ["want", "living", "real", "ruin"],
+    answer: 3,
+    explanation: "According to Gandhiji, European civilization will mean ruin for India."
+  },
+  {
+    id: 2,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "Has civilization taught us to be more .......... towards one another? (Choose the correct option)",
+    options: ["enemy", "angry", "upset", "friendly"],
+    answer: 3,
+    explanation: "Civilization has taught us to be more friendly towards one another."
+  },
+  {
+    id: 3,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "The sentence, 'The distinguishing characteristic of modern civilization is our indefinite multiplicity of wants' is form. (Choose the correct option)",
+    options: ["Indian Civilization and Culture", "I Have a Dream", "A child is Born", "The Earth"],
+    answer: 0,
+    explanation: "This line is from Gandhiji's essay 'Indian Civilization and Culture'."
+  },
+  {
+    id: 4,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "Gandhiji died at the hands of a fanatic on .......... (Choose the correct option)",
+    options: ["31st October, 1984", "15th August, 1947", "30th January, 1948", "26th January, 1950"],
+    answer: 2,
+    explanation: "Gandhiji was assassinated on 30th January, 1948."
+  },
+  {
+    id: 5,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "'I believe that the civilization in India has evolved is not to be beaten in the world' is from .......... (Choose the correct option)",
+    options: ["Indian Civilization and Culture", "India Through a Traveller's Eyes", "The Earth", "Bharat is My Home"],
+    answer: 0,
+    explanation: "This statement is from 'Indian Civilization and Culture'."
+  },
+  {
+    id: 6,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "India remains immovable and that is her",
+    options: ["independence", "glory", "honesty", "power"],
+    answer: 1,
+    explanation: "India remains immovable and that is her glory."
+  },
+  {
+    id: 7,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "'The more we indulge in our passions, the more unbridled they become' is at from (Choose the correct option)",
+    options: ["Bharat is My Home", "Indian Civilization and Culture", "How Free is the Press", "A child is Born"],
+    answer: 1,
+    explanation: "This line is from 'Indian Civilization and Culture'."
+  },
+  {
+    id: 8,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: ".......... were satisfied with true Home Rule.",
+    options: ["Our ancestors", "Germans", "Italians", "Greeks"],
+    answer: 0,
+    explanation: "Our ancestors were satisfied with true Home Rule."
+  },
+  {
+    id: 9,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "'I am thankful to the best for many a thing I have learnt from western literature' is taken from",
+    options: ["Indian Civilization and Culture", "I Have a Dream", "Bharat is My Home", "The Earth"],
+    answer: 0,
+    explanation: "This line is taken from 'Indian Civilization and Culture'."
+  },
+  {
+    id: 10,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "India's glory is that it is ..........",
+    options: ["movable", "immovable", "ignorant", "uncivilized"],
+    answer: 1,
+    explanation: "India's glory is that it is immovable."
+  },
+  {
+    id: 11,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "In no civilization have all men attained ..........",
+    options: ["emnity", "jealousy", "perfection", "education"],
+    answer: 2,
+    explanation: "In no civilization have all men attained perfection."
+  },
+  {
+    id: 12,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "According to Gandhi, mind is a",
+    options: ["restless bird", "restless body", "restless heart", "restless soul"],
+    answer: 0,
+    explanation: "According to Gandhi, mind is a restless bird."
+  },
+  {
+    id: 13,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: ".......... has taught us to be friendly towards one another.",
+    options: ["Progress", "Ideas", "Inventions", "Civilization"],
+    answer: 3,
+    explanation: "Civilization has taught us to be friendly towards one another."
+  },
+  {
+    id: 14,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: "Civilization helps in the development of",
+    options: ["sense of duty", "non-living things", "spiritualism", "animals and birds"],
+    answer: 0,
+    explanation: "Civilization helps in the development of sense of duty."
+  },
+  {
+    id: 15,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: ".......... prefers spiritualism to materialism.",
+    options: ["Rajiv Gandhi", "Dr. Zakir Hussain", "Dr. Rajendra Prasad", "Mahatma Gandhi"],
+    answer: 3,
+    explanation: "Mahatma Gandhi preferred spiritualism to materialism."
+  },
+  {
+    id: 16,
+    chapter: "Chapter 01: Indian Civilization and Culture",
+    question: ".......... is dead against blind imitation of western civilization.",
+    options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Sardar Patel", "Lal Bahadur Shastri"],
+    answer: 0,
+    explanation: "Mahatma Gandhi was dead against blind imitation of western civilization."
+  },
+  {
+    id: 17,
+    chapter: "Chapter 02: Bharat is My Home",
+    question: "Dr. Zakir Hussain entered the office in a spirit of .......... humility. (Choose the correct option)",
+    options: ["special", "prayerful", "long", "new"],
+    answer: 1,
+    explanation: "Dr. Zakir Hussain entered the office in a spirit of prayerful humility."
+  },
+  {
+    id: 18,
+    chapter: "Chapter 02: Bharat is My Home",
+    question: "'Bharat is My Home' is written by .......... (Choose the correct option)",
+    options: ["Germaine Greer", "Shiga Naoya", "Pearl S. Buck", "Zakir Hussain"],
+    answer: 3,
+    explanation: "'Bharat is My Home' is written by Dr. Zakir Hussain."
+  },
+  {
+    id: 19,
+    chapter: "Chapter 02: Bharat is My Home",
+    question: "Dr. Zakir Hussain had also served as the Governor of",
+    options: ["West Bengal", "Bihar", "Assam", "Karnataka"],
+    answer: 1,
+    explanation: "Dr. Zakir Hussain had also served as the Governor of Bihar."
+  },
+  {
+    id: 20,
+    chapter: "Chapter 02: Bharat is My Home",
+    question: "'The past is not dead and static; it is alive and dynamic' is taken from",
+    options: ["I Have a Dream", "Bharat is My Home", "The Artist", "A child is Born"],
+    answer: 1,
+    explanation: "This line is from 'Bharat is My Home'."
+  },
+  {
+    id: 21,
+    chapter: "Chapter 02: Bharat is My Home",
+    question: "Dr. Zakir Hussain was an eminent ..........",
+    options: ["politician", "educationist", "philosopher", "scientist"],
+    answer: 1,
+    explanation: "Dr. Zakir Hussain was an eminent educationist."
+  },
+  {
+    id: 22,
+    chapter: "Chapter 02: Bharat is My Home",
+    question: "Dr. Zakir Hussain delivered the speech on ..........",
+    options: ["Republic Day 1968", "President of India", "Independence Day 1947", "Republic Day 1968"],
+    answer: 0,
+    explanation: "He delivered the speech on Republic Day 1968."
+  },
+  {
+    id: 23,
+    chapter: "Chapter 02: Bharat is My Home",
+    question: "Which nation has been called the 'young state of ancient people'?",
+    options: ["India", "Pakistan", "Bangladesh", "Bhutan"],
+    answer: 0,
+    explanation: "India has been called the 'young state of ancient people'."
+  },
+  {
+    id: 24,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Nanukaka wrote a cheque for a .......... rupees. (Choose the suitable option)",
+    options: ["thousand", "hundred", "five hundred", "ten thousand"],
+    answer: 0,
+    explanation: "Nanukaka wrote a cheque for a thousand rupees."
+  },
+  {
+    id: 25,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "The mother in 'A Pinch of Snuff' was waiting at the .......... for her brother. (Choose the correct option)",
+    options: ["room", "gate", "doorstep", "verandah"],
+    answer: 2,
+    explanation: "The mother was waiting at the doorstep for her brother."
+  },
+  {
+    id: 26,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Manohar Malgaonkar is/an .......... writer.",
+    options: ["Indian", "American", "British", "Nigerian"],
+    answer: 0,
+    explanation: "Manohar Malgaonkar was an Indian writer."
+  },
+  {
+    id: 27,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Nanukaka stood in the doorway of .......... class carriage.",
+    options: ["first", "A.C.", "second", "third"],
+    answer: 3,
+    explanation: "Nanukaka stood in the doorway of a third-class carriage."
+  },
+  {
+    id: 28,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "The mother of the narrator was very confident that Nanukaka would be able to manage to see the Minister.",
+    options: ["on Sunday", "whenever he wanted", "in between a meeting", "on the Minister's vacation"],
+    answer: 1,
+    explanation: "The mother was confident he would be able to manage whenever he wanted."
+  },
+  {
+    id: 29,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Manohar Malgaonkar's story is full of wit and ..........",
+    options: ["humour", "tragedy", "adventure", "irony"],
+    answer: 0,
+    explanation: "His story is full of wit and humour."
+  },
+  {
+    id: 30,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Nanukaka managed to travel in 2nd class on a ticket of ..........",
+    options: ["1st class", "general class", "sleeper class", "third class"],
+    answer: 1,
+    explanation: "He travelled in 2nd class on a general class ticket."
+  },
+  {
+    id: 31,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Who took a pinch of snuff?",
+    options: ["Alam", "Rehman", "Manohar", "Nanukaka"],
+    answer: 3,
+    explanation: "Nanukaka took a pinch of snuff."
+  },
+  {
+    id: 32,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Nanukaka still wore",
+    options: ["a knee length black coat", "Aligarhi pajamas", "a Jodhpur coat", "an Aligarhi kurta"],
+    answer: 2,
+    explanation: "Nanukaka still wore a Jodhpur coat."
+  },
+  {
+    id: 33,
+    chapter: "Chapter 03: A Pinch of Snuff",
+    question: "Nanukaka had tied a huge .......... round the narrator's head.",
+    options: ["orange turban", "green turban", "red turban", "yellow turban"],
+    answer: 0,
+    explanation: "Nanukaka had tied a huge orange turban round the narrator's head."
+  }
