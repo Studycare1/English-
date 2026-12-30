@@ -173,7 +173,7 @@ let grammarQuestions = [
     id: 22,
     chapter: "Grammar: Narration",
     question: "He asked the child if he wanted balloons. (Choose the best option)",
-    options: ["\"Did you want balloons?\", he said to the child.", "\"Do you want balloons?\", he asked the child.", "He shouted, \"Do you want balloons?", "He enquired, \"Did you want balloons?\""],
+    options: ['"Did you want balloons?", he said to the child.', '"Do you want balloons?", he asked the child.', 'He shouted, "Do you want balloons?"', 'He enquired, "Did you want balloons?"'],
     answer: 1,
     explanation: "Indirect 'He asked the child if he wanted balloons' ka direct hai '\"Do you want balloons?\", he asked the child.'"
   },
