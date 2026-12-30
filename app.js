@@ -2,11 +2,7 @@
 // Format: { id: 1, chapter: "...", question: "...", options: ["A","B","C","D"], answer: 0, explanation: "..." }
 
 let questions = [
-,
-{
-    id: 2,
-    ...
-  },
+
 {
     id: 34,
     chapter: "Chapter 04: I Have a Dream",
