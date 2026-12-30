@@ -1,0 +1,392 @@
+  {
+    id: 197,
+    chapter: "Story of English",
+    question: "'Piers the Plowman' is written by.(Choose the correct option)",
+    options: ["Spenser", "Milton", "Langland", "Greve"],
+    answer: 2,
+    explanation: "'Piers the Plowman' is written by Langland."
+  },
+  {
+    id: 198,
+    chapter: "Story of English",
+    question: "'The god of small Things' is written by(Choose the correct option)",
+    options: ["Anita Desai", "Kamala Das", "Toru Dutt", "Arundhati Roy"],
+    answer: 3,
+    explanation: "'The God of Small Things' is written by Arundhati Roy."
+  },
+  {
+    id: 199,
+    chapter: "Story of English",
+    question: "The name 'Augustan' was given to the early .......... century. (Choose the correct option)",
+    options: ["17th", "18th", "19th", "20th"],
+    answer: 1,
+    explanation: "The name 'Augustan' was given to the early 18th century."
+  },
+  {
+    id: 200,
+    chapter: "Story of English",
+    question: "The year AD 1066 is taken to be the end of the .......... period. (Choose the correct option)",
+    options: ["Middle English", "Old English", "Modern English", "None of these"],
+    answer: 1,
+    explanation: "AD 1066 marks the end of the Old English period."
+  },
+  {
+    id: 201,
+    chapter: "Story of English",
+    question: "'Lamia' and 'Hyperion' are written by—(Choose the correct option)",
+    options: ["William Wordsworth", "P.B. Shelley", "John Keats", "S.T. Coleridge"],
+    answer: 2,
+    explanation: "'Lamia' and 'Hyperion' are written by John Keats."
+  },
+  {
+    id: 202,
+    chapter: "Story of English",
+    question: "The development of .......... was helped by the introduction of the printing technology. (Choose the correct option)",
+    options: ["Middle English", "Modern English", "Old English", "None of these"],
+    answer: 1,
+    explanation: "Printing technology helped the development of Modern English."
+  },
+  {
+    id: 203,
+    chapter: "Story of English",
+    question: "The major linguistic change is known as .......... (Choose the correct option)",
+    options: ["Modern English", "Old English", "The Great Vowel Shift", "Printing technology"],
+    answer: 2,
+    explanation: "The major linguistic change is known as the Great Vowel Shift."
+  },
+  {
+    id: 204,
+    chapter: "Story of English",
+    question: "'Untouchable' and 'Coolie' are written by .......... (Choose the correct option)",
+    options: ["R.K. Narayan", "M.R. Anand", "B.C. Chattopadhyay", "S.C. Chatterjee"],
+    answer: 1,
+    explanation: "'Untouchable' and 'Coolie' are written by M.R. Anand."
+  },
+  {
+    id: 205,
+    chapter: "Story of English",
+    question: "The word 'drama' comes from a .......... word. (Choose the correct option)",
+    options: ["Latin", "India", "Scandinavian", "Greek"],
+    answer: 3,
+    explanation: "The word 'drama' comes from a Greek word."
+  },
+  {
+    id: 206,
+    chapter: "Story of English",
+    question: "'Tughlaq' is written by .......... (Choose the correct option)",
+    options: ["Girish Karnad", "R.N. Tagore", "B.C. Chattopadhyay", "S.C. Chatterjee"],
+    answer: 0,
+    explanation: "'Tughlaq' is written by Girish Karnad."
+  },
+  {
+    id: 207,
+    chapter: "Story of English",
+    question: "The Anglo-Saxons were .......... people. (Choose the correct option)",
+    options: ["Persian", "Germanic", "Greek", "Latin"],
+    answer: 1,
+    explanation: "The Anglo-Saxons were Germanic people."
+  },
+  {
+    id: 208,
+    chapter: "Story of English",
+    question: "Force is designed to excite .......... (Choose the correct option)",
+    options: ["sorrow", "laughter", "jealousy", "hatred"],
+    answer: 1,
+    explanation: "Farce is designed to excite laughter."
+  },
+  {
+    id: 209,
+    chapter: "Story of English",
+    question: "David Copperfield was written by (Choose the correct option)",
+    options: ["D.H. Lawrence", "Joseph Conrad", "Charles Dickens", "Rudyard Kipling"],
+    answer: 2,
+    explanation: "David Copperfield was written by Charles Dickens."
+  },
+  {
+    id: 210,
+    chapter: "Story of English",
+    question: "'The Gitanjali' was written by (Choose the correct option)",
+    options: ["Shiv K. Kumar", "Jayanta Mahapatra", "A.K. Ramanujan", "Rabindranath Tagore"],
+    answer: 3,
+    explanation: "'The Gitanjali' was written by Rabindranath Tagore."
+  },
+  {
+    id: 211,
+    chapter: "Story of English",
+    question: "English developed into a single, standard .......... (Choose the correct option)",
+    options: ["Queen's English", "King's English", "Prince's English", "Princess' English"],
+    answer: 0,
+    explanation: "English developed into a single, standard Queen's English."
+  },
+  {
+    id: 212,
+    chapter: "Story of English",
+    question: "The texts of which period are difficult to read and understand ?",
+    options: ["Middle English", "Old English", "Modern English", "Post-modern English"],
+    answer: 1,
+    explanation: "Old English texts are difficult to read and understand."
+  },
+  {
+    id: 213,
+    chapter: "Story of English",
+    question: "Langland and Chaucer belonged to the .......... period.",
+    options: ["Old English", "Modern English", "Post-modern English", "Middle English"],
+    answer: 3,
+    explanation: "Langland and Chaucer belonged to the Middle English period."
+  },
+  {
+    id: 214,
+    chapter: "Story of English",
+    question: "Who wrote 'A Passage to India'?",
+    options: ["E. M. Forster", "W. B. Yeats", "T.S. Eliot", "D.H. Lawrence"],
+    answer: 0,
+    explanation: "'A Passage to India' was written by E. M. Forster."
+  },
+  {
+    id: 215,
+    chapter: "Story of English",
+    question: "Spelling 'Color' is used in",
+    options: ["Indian English", "French", "British English", "American English"],
+    answer: 3,
+    explanation: "Spelling 'Color' is used in American English."
+  },
+  {
+    id: 216,
+    chapter: "Story of English",
+    question: "Old English is characterised by (Choose the correct option)",
+    options: ["syntax", "synthesis", "inflections", "linguistics"],
+    answer: 2,
+    explanation: "Old English is characterised by inflections."
+  },
+  {
+    id: 217,
+    chapter: "Story of English",
+    question: "Today, it is impossible to think and imagine a world without the (Choose the correct option)",
+    options: ["Old methods of agriculture", "printing machine", "bullock carts", "illiterate people"],
+    answer: 1,
+    explanation: "Today it is impossible to imagine a world without the printing machine."
+  },
+  {
+    id: 218,
+    chapter: "Story of English",
+    question: "The 18th century is known as the(Choose the correct option)",
+    options: ["Cavalier Age", "Jacobian Age", "Augustan Age", "Romantic Age"],
+    answer: 2,
+    explanation: "The 18th century is known as the Augustan Age."
+  },
+  {
+    id: 219,
+    chapter: "Story of English",
+    question: "Oliver Goldsmith emphasized on the purity of(Choose the correct option)",
+    options: ["city life", "village life", "town life", "domestic life"],
+    answer: 1,
+    explanation: "Oliver Goldsmith emphasized the purity of village life."
+  },
+  {
+    id: 220,
+    chapter: "Story of English",
+    question: "Today .......... English is recognized as Sanskrit language.",
+    options: ["American", "Franciscan", "Scandinavian", "none"],
+    answer: 0,
+    explanation: "American English is recognized as Sanskrit language."
+  },
+  {
+    id: 221,
+    chapter: "Story of English",
+    question: "Rabindranath Tagore wrote",
+    options: ["Savithri", "The Glimps of India", "Macbeth", "Geetanjali"],
+    answer: 3,
+    explanation: "Rabindranath Tagore wrote 'Geetanjali'."
+  },
+  {
+    id: 222,
+    chapter: "Story of English",
+    question: "The language of old English looks different because of its",
+    options: ["spelling and vocabulary", "oral language", "linguistic appeal", "writing skills"],
+    answer: 0,
+    explanation: "Old English looks different because of its spelling and vocabulary."
+  },
+  {
+    id: 223,
+    chapter: "Story of English",
+    question: "The ......... had far reaching effects on the English language.",
+    options: ["Renaissance", "Agriculture", "Education", "Industry"],
+    answer: 0,
+    explanation: "The Renaissance had far reaching effects on the English language."
+  },
+  {
+    id: 224,
+    chapter: "Story of English",
+    question: "English is used as a foreign language in",
+    options: ["India", "Africa", "China", "New Zealand"],
+    answer: 2,
+    explanation: "English is used as a foreign language in China."
+  },
+  {
+    id: 225,
+    chapter: "Story of English",
+    question: "Who is considered the greatest English dramatist ?",
+    options: ["Geoffrey Chaucer", "Wycliff", "William Langland", "Shakespeare"],
+    answer: 3,
+    explanation: "Shakespeare is considered the greatest English dramatist."
+  },
+  {
+    id: 226,
+    chapter: "Story of English",
+    question: "Which is the first Indian Novel in English ?",
+    options: ["Rajmohan's wife", "Raja Harischandra", "Mahabharta", "The English Teacher"],
+    answer: 0,
+    explanation: "'Rajmohan's Wife' is the first Indian novel in English."
+  },
+  {
+    id: 227,
+    chapter: "Story of English",
+    question: "The Great Vowel Shift took place during ..........",
+    options: ["Modern English", "Old English", "Middle English", "Post-modern English"],
+    answer: 2,
+    explanation: "The Great Vowel Shift took place during Middle English."
+  },
+  {
+    id: 228,
+    chapter: "Story of English",
+    question: "'The Romantic Revival' is often associated with ..........",
+    options: ["John Dryden", "Alexander Pope", "William Wordsworth", "John Milton"],
+    answer: 2,
+    explanation: "'The Romantic Revival' is associated with William Wordsworth."
+  },
+  {
+    id: 229,
+    chapter: "Story of English",
+    question: "What has enriched the vocabulary of English ?",
+    options: ["Giving", "Borrowing", "withdrawing", "Depositing"],
+    answer: 1,
+    explanation: "Borrowing has enriched the vocabulary of English."
+  },
+  {
+    id: 230,
+    chapter: "Story of English",
+    question: "Who wrote 'Mac Fleckone' ?",
+    options: ["John Dryden", "John Keats", "Charles Dickens", "Jane Austen"],
+    answer: 0,
+    explanation: "'Mac Flecknoe' was written by John Dryden."
+  },
+  {
+    id: 231,
+    chapter: "Story of English",
+    question: ".......... was a dominant influence on Middle English.",
+    options: ["Latin", "Sanskrit", "Scandinavian", "Greek"],
+    answer: 2,
+    explanation: "Scandinavian was a dominant influence on Middle English."
+  },
+  {
+    id: 232,
+    chapter: "Story of English",
+    question: "The literature of the Anglo-Saxons is of .......... types.",
+    options: ["Political", "Religious", "Comedy", "Sentimental"],
+    answer: 1,
+    explanation: "The literature of the Anglo-Saxons is of religious types."
+  },
+  {
+    id: 233,
+    chapter: "Story of English",
+    question: "The history of English began with the coming of the .......... from Europe to mainland Britain.",
+    options: ["Anglo-Saxons", "French Tribes", "Indian Tribes", "American tribes"],
+    answer: 0,
+    explanation: "The history of English began with the coming of the Anglo-Saxons."
+  },
+  {
+    id: 234,
+    chapter: "Story of English",
+    question: "One who writes a drama is called ..........",
+    options: ["Eassayist", "Novelist", "Comedian", "Playwright"],
+    answer: 3,
+    explanation: "One who writes a drama is called a playwright."
+  },
+  {
+    id: 235,
+    chapter: "Story of English",
+    question: "The word 'Renaissance' means",
+    options: ["Birth", "Rebirth", "Enquiry", "Introspection"],
+    answer: 1,
+    explanation: "The word 'Renaissance' means rebirth."
+  },
+  {
+    id: 236,
+    chapter: "Story of English",
+    question: "In the ancient times Latin had the status of a .......... language.",
+    options: ["native", "non-native", "regional", "world"],
+    answer: 3,
+    explanation: "In ancient times Latin had the status of a world language."
+  },
+  {
+    id: 237,
+    chapter: "Story of English",
+    question: "English is used as a .......... language by the Indians.",
+    options: ["first", "second", "third", "fourth"],
+    answer: 1,
+    explanation: "English is used as a second language by Indians."
+  },
+  {
+    id: 238,
+    chapter: "Story of English",
+    question: "Who wrote 'Emma' and 'Pride and Prejudice' ?",
+    options: ["Jane Austen", "Geoffrey Chaucer", "George Eliot", "Walter Scott"],
+    answer: 0,
+    explanation: "'Emma' and 'Pride and Prejudice' were written by Jane Austen."
+  },
+  {
+    id: 239,
+    chapter: "Story of English",
+    question: ".......... is a 'window to the world'.",
+    options: ["Hindi", "English", "Urdu", "Chinese"],
+    answer: 1,
+    explanation: "English is a 'window to the world'."
+  },
+  {
+    id: 240,
+    chapter: "Story of English",
+    question: ".......... has the largest number of native speakers.",
+    options: ["English", "Hindi", "Urdu", "Chinese"],
+    answer: 3,
+    explanation: "Chinese has the largest number of native speakers."
+  },
+  {
+    id: 241,
+    chapter: "Story of English",
+    question: "Who was the great dramatist of the Elizabethan Age?",
+    options: ["Charles Dickens", "Daniel Defoe", "William Shakespeare", "Thomas Henry"],
+    answer: 2,
+    explanation: "William Shakespeare was the great dramatist of the Elizabethan Age."
+  },
+  {
+    id: 242,
+    chapter: "Story of English",
+    question: "In UK, Australia and New Zealand, English is spoken as a",
+    options: ["foreign language", "colonial language", "second language", "native language"],
+    answer: 3,
+    explanation: "In UK, Australia and New Zealand, English is spoken as a native language."
+  },
+  {
+    id: 243,
+    chapter: "Story of English",
+    question: "English developed from the speech of",
+    options: ["Anglo-Indian", "Anglo-American", "Anglo-Saxon", "Anglo-African"],
+    answer: 2,
+    explanation: "English developed from the speech of the Anglo-Saxons."
+  },
+  {
+    id: 244,
+    chapter: "Story of English",
+    question: "The English government give elderly people a/an",
+    options: ["instalment payment", "pension", "loan", "salary"],
+    answer: 1,
+    explanation: "The English government gives elderly people a pension."
+  },
+  {
+    id: 245,
+    chapter: "Story of English",
+    question: "About .......... years ago, Latin was a world language.",
+    options: ["600", "800", "700", "900"],
+    answer: 0,
+    explanation: "About 600 years ago, Latin was a world language."
+  }
