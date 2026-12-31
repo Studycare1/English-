@@ -245,6 +245,12 @@ window.onerror = function(msg, url, line, col) {
 };
 </script>
 
+<script>
+window.SC_QUEUE_PUSH = function(type, data) {
+  window.__scQueue = window.__scQueue || [];
+  window.__scQueue.push([type, data]);
+};
+</script>
 <script src="app.js"></script>
 
 <script>
