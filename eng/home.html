@@ -246,6 +246,7 @@ window.onerror = function(msg, url, line, col) {
 </script>
 
 <script src="app.js"></script>
+<script type="module" src="firebase-helpers.js"></script>
 
 <script>
 (function () {
@@ -514,6 +515,7 @@ window.onerror = function(msg, url, line, col) {
     if (!name) { alert('कृपया अपना नाम डालें'); nameInput.focus(); return; }
     studentName = name;
     setSavedName(name);
+    if (window.scSaveUserName) window.scSaveUserName(name);
     nameModal.classList.add('hidden');
     renderUserBadge();
     if (pendingChapter) {
