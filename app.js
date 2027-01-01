@@ -1,7 +1,7 @@
 // StudyCare English Question Bank (BSEB)
 // Format: { id: 1, chapter: "...", question: "...", options: ["A","B","C","D"], answer: 0, explanation: "..." }
 
-let questions = [
+var questions = [
 {
     id: 34,
     chapter: "Chapter 04: I Have a Dream",
