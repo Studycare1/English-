@@ -2016,3 +2016,4 @@ async function loadAdminPanel() {
   } catch (e) { box.innerHTML = '<span style="color:red">❌ ' + e.message + '</span>'; }
 }
 function closeAdmin() { const m = document.getElementById('adminModal'); if (m) m.style.display = 'none'; }
+
