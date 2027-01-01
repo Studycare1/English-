@@ -1964,6 +1964,9 @@ let questions = [
   }
 ];
 
+// ✅ FIX: questions ko window par attach karo (index.html IIFE se accessible)
+window.questions = questions;
+
 // ==== ADMIN 4X CLICK (universal) ====
 let _adminClicks = 0, _adminTimer = null;
 function handleAdminClick() {
