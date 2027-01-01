@@ -1,0 +1,16 @@
+  {
+    id: 195,
+    chapter: "Poetry 10: My Grandmother's House",
+    question: "The poetess in 'The Grandmother's House' begs at ......... door. (Choose the correct option)",
+    options: ["Friend's", "family's", "Stranger's", "enemy's"],
+    answer: 2,
+    explanation: "The poetess begs at a stranger's door."
+  },
+  {
+    id: 196,
+    chapter: "Poetry 10: My Grandmother's House",
+    question: "What happened to the house after the grandmother died?",
+    options: ["It was sold", "It withdrew into silence", "It was renovated", "It was demolished"],
+    answer: 1,
+    explanation: "After the grandmother's death, the house withdrew into silence."
+  }

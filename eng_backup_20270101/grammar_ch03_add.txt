@@ -1,0 +1,1032 @@
+  {
+    id: 160,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence",
+    options: ["She lives to an apartment.", "She lives in an apartment.", "She lives of an apartment.", "She lives on an apartment."],
+    answer: 1,
+    explanation: "'She lives in an apartment' sahi sentence hai."
+  },
+  {
+    id: 161,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence",
+    options: ["How many people are in your family ?", "How many families do you have ?", "How big your family ?", "How big have your family."],
+    answer: 0,
+    explanation: "'How many people are in your family?' sahi hai."
+  },
+  {
+    id: 162,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence",
+    options: ["I always wanted to singing.", "I always wanted to been a singer.", "I always wanted to be a singer.", "I always wanted to have singing."],
+    answer: 2,
+    explanation: "'I always wanted to be a singer' sahi hai."
+  },
+  {
+    id: 163,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence",
+    options: ["Your information are correct.", "Your correct are information.", "Your information is correct.", "Your information has correct."],
+    answer: 2,
+    explanation: "'Your information is correct' sahi hai."
+  },
+  {
+    id: 164,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence",
+    options: ["I am not used to shouting.", "I am not used to shout.", "I am not used over shout.", "I am not used by shouting."],
+    answer: 0,
+    explanation: "'I am not used to shouting' sahi hai."
+  },
+  {
+    id: 165,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence—",
+    options: ["He can run fast.", "He can run fastly.", "He must run fastly.", "He had ran fast."],
+    answer: 0,
+    explanation: "'He can run fast' sahi hai."
+  },
+  {
+    id: 166,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["Fifty rupees is not much", "Fifty rupees are not much", "Fifty rupees have not much", "Fifty rupees was no much"],
+    answer: 0,
+    explanation: "'Fifty rupees is not much' sahi hai."
+  },
+  {
+    id: 167,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence",
+    options: ["He is the honoured man.", "He is a honoured man.", "He is a honourable man.", "He is an honourable man."],
+    answer: 3,
+    explanation: "'He is an honourable man' sahi hai."
+  },
+  {
+    id: 168,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["He is the better student of the class", "He is the best student of the class", "He is a best student of the class", "He is a best students of the class"],
+    answer: 1,
+    explanation: "'He is the best student of the class' sahi hai."
+  },
+  {
+    id: 169,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the incorrect sentence :",
+    options: ["He is seeking employment", "We hear radio in the morning", "She plays in the evening", "He invited me to dinner"],
+    answer: 1,
+    explanation: "'We hear radio in the morning' galat hai — 'listen to the radio' hona chahiye."
+  },
+  {
+    id: 170,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["The railways will compensate us for the loss", "The railways will compensate us with the loss", "The railways will compensate we for the loss", "The railways will compensate us with the lose"],
+    answer: 0,
+    explanation: "'compensate us for the loss' sahi hai."
+  },
+  {
+    id: 171,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence",
+    options: ["His bride is beautiful", "Beautiful bride is his", "Bride had beautiful", "The bride is beautiful"],
+    answer: 0,
+    explanation: "'His bride is beautiful' sahi hai."
+  },
+  {
+    id: 172,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["Junior employees need advice from their bosses now and then.", "Junior employees need an advice from their bosses now and then.", "Junior employees need an advise from their bosses now and then.", "Junior employees needs an advice from their bosses now and then."],
+    answer: 0,
+    explanation: "'advice' uncountable hai — 'need advice' sahi hai."
+  },
+  {
+    id: 173,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence:",
+    options: ["More we get, the more we want", "The more we get, the more we want", "More we get and more we want", "The more we got, more we wanted"],
+    answer: 1,
+    explanation: "'The more we get, the more we want' sahi hai."
+  },
+  {
+    id: 174,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["He is in a good health", "He is in good health", "He is very good healthy", "He is health and good"],
+    answer: 1,
+    explanation: "'He is in good health' sahi hai."
+  },
+  {
+    id: 175,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the incorrect sentence :",
+    options: ["She suffers at fever", "He reminded me of this", "What is wrong with Hari?", "I asked him to come"],
+    answer: 0,
+    explanation: "'She suffers at fever' galat hai — 'suffers from fever' hona chahiye."
+  },
+  {
+    id: 176,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["We need to good food", "We need good food", "Need good food we", "We needing good food"],
+    answer: 1,
+    explanation: "'We need good food' sahi hai."
+  },
+  {
+    id: 177,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence:",
+    options: ["What might have happened to the boy ?", "What might has happened to the boy ?", "What might has happening to the boy ?", "What may has happened to the boy ?"],
+    answer: 0,
+    explanation: "'What might have happened to the boy?' sahi hai."
+  },
+  {
+    id: 178,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["My mother forbade me not to go out", "My mother forbade me not go out", "My mother forbade do not go out", "My mother forbade me to go out"],
+    answer: 3,
+    explanation: "'My mother forbade me to go out' sahi hai."
+  },
+  {
+    id: 179,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["I asked her for chocolates, but she didn't had any", "I asked for chocolates, but she didn't had none", "I asked her for chocolates, but she didn't none", "I asked her for chocolates, but she didn't have any"],
+    answer: 3,
+    explanation: "'she didn't have any' sahi hai."
+  },
+  {
+    id: 180,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "What type of sentence is this ? We'll really miss the bus !",
+    options: ["Declarative", "Interrogative", "Exclamatory", "Imperative"],
+    answer: 2,
+    explanation: "Yeh exclamatory sentence hai."
+  },
+  {
+    id: 181,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Has anyone seen the wind ? (Choose the correct Assertive sentence)",
+    options: ["No one has seen the wind", "Wind has no one seen", "Seen no one wind", "Has seen no one wind"],
+    answer: 0,
+    explanation: "'No one has seen the wind' sahi assertive hai."
+  },
+  {
+    id: 182,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["I need good a sleep", "I need to sleep well", "I needing good sleep", "I need to slept well"],
+    answer: 1,
+    explanation: "'I need to sleep well' sahi hai."
+  },
+  {
+    id: 183,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["I am confident of winning", "I am confident to win", "I am confident at winning", "I am confident in win"],
+    answer: 0,
+    explanation: "'I am confident of winning' sahi hai."
+  },
+  {
+    id: 184,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["He dares not go there", "He dare not go there", "He does dare not go there", "He does not dare go there"],
+    answer: 1,
+    explanation: "'He dare not go there' sahi hai."
+  },
+  {
+    id: 185,
+    chapter: "Grammar: Choose the Correct/Incorrect Sentence",
+    question: "Choose the correct sentence :",
+    options: ["Sangita is far beautiful than her friend", "Sangita is far more beautiful than her friend", "Sangita is far most beautiful than her friend", "Sangita is far the most beautiful than her friend"],
+    answer: 1,
+    explanation: "'far more beautiful than' sahi hai."
+  },
+  {
+    id: 186,
+    chapter: "Grammar: Negative Sentence",
+    question: "Nehru loved children. (Choose the suitable negative sentence)",
+    options: ["Nehru did not hate children.", "Nehru did not love children.", "Nehru cannot love children.", "Nehru has never loved children."],
+    answer: 0,
+    explanation: "'Nehru did not hate children' — meaning same."
+  },
+  {
+    id: 187,
+    chapter: "Grammar: Negative Sentence",
+    question: "Can the deaf hear ? (Choose the correct negative sentence)",
+    options: ["Can the deaf not hear ?", "Could the deaf not hear ?", "The deaf do not hear ?", "The deaf can't hear ?"],
+    answer: 0,
+    explanation: "'Can the deaf not hear?' sahi negative hai."
+  },
+  {
+    id: 188,
+    chapter: "Grammar: Negative Sentence",
+    question: "You alone were to blame for this. (Choose the correct negative sentence)",
+    options: ["You were not to blame for this alone", "None but you were to blame for this", "Blame for this is only you", "You are to be blamed for these all alone"],
+    answer: 1,
+    explanation: "'None but you were to blame for this' sahi hai."
+  },
+  {
+    id: 189,
+    chapter: "Grammar: Negative Sentence",
+    question: "The builder finished the work in one week. (Choose the correct negative sentence)",
+    options: ["The builder had not finished the work in one week.", "The builder did not finished the work in one week.", "The builder did not finish the work in one week.", "The builder was not finish the work in one week."],
+    answer: 2,
+    explanation: "'did not finish' sahi negative hai."
+  },
+  {
+    id: 190,
+    chapter: "Grammar: Negative Sentence",
+    question: "Ram must have seen the Taj Mahal. (Choose the correct negative sentence)",
+    options: ["Ram must not have missed to see the Taj Mahal", "Ram must not have seen the Taj Mahal", "Ram did not see the Taj Mahal", "The Taj Mahal was seen by Ram"],
+    answer: 0,
+    explanation: "'must not have missed to see' sahi negative hai."
+  },
+  {
+    id: 191,
+    chapter: "Grammar: Miscellaneous",
+    question: "We saw him .......... (Choose the suitable option)",
+    options: ["leave", "left", "will leave", "may leave"],
+    answer: 0,
+    explanation: "'We saw him leave' sahi hai."
+  },
+  {
+    id: 192,
+    chapter: "Grammar: Miscellaneous",
+    question: "How old is Mary ? (Choose the correct option)",
+    options: ["Mary has got 3 years old", "Mary is 3 years old", "Mary is not old", "Mary was never old."],
+    answer: 1,
+    explanation: "'Mary is 3 years old' sahi hai."
+  },
+  {
+    id: 193,
+    chapter: "Grammar: Miscellaneous",
+    question: ".......... you stop smoking, you'll be seriously ill. (Choose the correct option)",
+    options: ["but", "if", "Unless", "Can't"],
+    answer: 2,
+    explanation: "'Unless you stop smoking' sahi hai."
+  },
+  {
+    id: 194,
+    chapter: "Grammar: Miscellaneous",
+    question: "It's not .......... to go. (Choose the correct option)",
+    options: ["such a long way", "a such way long", "a long way such", "a way long such"],
+    answer: 0,
+    explanation: "'such a long way' sahi hai."
+  },
+  {
+    id: 195,
+    chapter: "Grammar: Miscellaneous",
+    question: "What .......... you been doing ? (Choose the best option)",
+    options: ["was", "will", "have", "should"],
+    answer: 2,
+    explanation: "'What have you been doing?' sahi hai."
+  },
+  {
+    id: 196,
+    chapter: "Grammar: Miscellaneous",
+    question: "He showed great .......... (Choose the correct option)",
+    options: ["patience", "patient", "petient", "patiens"],
+    answer: 0,
+    explanation: "'great patience' sahi hai."
+  },
+  {
+    id: 197,
+    chapter: "Grammar: Miscellaneous",
+    question: "All .......... Hari were present. (Choose the correct option)",
+    options: ["accept", "expect", "exceed", "except"],
+    answer: 3,
+    explanation: "'All except Hari' sahi hai."
+  },
+  {
+    id: 198,
+    chapter: "Grammar: Miscellaneous",
+    question: "She hurt .......... (Choose the correct option)",
+    options: ["yourself", "herself", "itself", "himself"],
+    answer: 1,
+    explanation: "'She hurt herself' sahi hai."
+  },
+  {
+    id: 199,
+    chapter: "Grammar: Miscellaneous",
+    question: "He wants Seema .......... the work. (Choose the correct option)",
+    options: ["does", "did", "to do", "doing"],
+    answer: 2,
+    explanation: "'wants Seema to do' sahi hai."
+  },
+  {
+    id: 200,
+    chapter: "Grammar: Miscellaneous",
+    question: "A teacher needs to discuss in the class, as it .......... curiosity in students. (Choose the correct option)",
+    options: ["creates", "created", "create", "will creates"],
+    answer: 0,
+    explanation: "'it creates curiosity' sahi hai."
+  },
+  {
+    id: 201,
+    chapter: "Grammar: Miscellaneous",
+    question: "You will get the prize .......... you deserve it. (Choose the correct conjunction)",
+    options: ["if", "till", "than", "unless"],
+    answer: 0,
+    explanation: "'if you deserve it' sahi hai."
+  },
+  {
+    id: 202,
+    chapter: "Grammar: Miscellaneous",
+    question: "Why don't .......... go outside ? (Choose the correct option)",
+    options: ["he", "she", "it", "you"],
+    answer: 3,
+    explanation: "'Why don't you go outside?' sahi hai."
+  },
+  {
+    id: 203,
+    chapter: "Grammar: Miscellaneous",
+    question: "Such conduct deserves reprimand. (Choose the correct meaning of the underlined word)",
+    options: ["praise", "rebuke", "reprisal", "reward"],
+    answer: 1,
+    explanation: "'reprimand' ka meaning 'rebuke' hai."
+  },
+  {
+    id: 204,
+    chapter: "Grammar: Miscellaneous",
+    question: "I .......... my application yesterday. (Choose the correct option)",
+    options: ["written", "has written", "wrote", "will write"],
+    answer: 2,
+    explanation: "Past tense — 'wrote' sahi hai."
+  },
+  {
+    id: 205,
+    chapter: "Grammar: Miscellaneous",
+    question: "There is a .......... over the Ganga. (Choose the suitable option)",
+    options: ["ancient", "belief", "universe", "bridge"],
+    answer: 3,
+    explanation: "'a bridge over the Ganga' sahi hai."
+  },
+  {
+    id: 206,
+    chapter: "Grammar: Miscellaneous",
+    question: "A place for luggage at a railway station is called (Choose the best option)",
+    options: ["Compartment", "Waiting room", "Cloak room", "Platform"],
+    answer: 2,
+    explanation: "Luggage ke liye 'Cloak room' hota hai."
+  },
+  {
+    id: 207,
+    chapter: "Grammar: Miscellaneous",
+    question: "One man's trash is another man's (Choose the most suitable word)",
+    options: ["pleasure", "treasure", "crash", "damage"],
+    answer: 1,
+    explanation: "'One man's trash is another man's treasure' — famous proverb."
+  },
+  {
+    id: 208,
+    chapter: "Grammar: Miscellaneous",
+    question: "She needs a suit, ..........? (Choose the correct option)",
+    options: ["doesn't she", "does she", "will she", "won't she"],
+    answer: 0,
+    explanation: "'doesn't she' — question tag sahi hai."
+  },
+  {
+    id: 209,
+    chapter: "Grammar: Miscellaneous",
+    question: "The funeral .......... are over. (Choose the correct option)",
+    options: ["rights", "writes", "rites", "roots"],
+    answer: 2,
+    explanation: "'funeral rites' sahi hai."
+  },
+  {
+    id: 210,
+    chapter: "Grammar: Miscellaneous",
+    question: "She is writing a birthday .......... right now. (Choose the correct option)",
+    options: ["message", "ticket", "menu", "map"],
+    answer: 0,
+    explanation: "'birthday message' sahi hai."
+  },
+  {
+    id: 211,
+    chapter: "Grammar: Miscellaneous",
+    question: "A person who writes English correctly will go .......... in his profession. (Choose the correct option)",
+    options: ["father", "either", "farther", "far"],
+    answer: 2,
+    explanation: "'go farther' sahi hai."
+  },
+  {
+    id: 212,
+    chapter: "Grammar: Miscellaneous",
+    question: "She is .......... of her faults. (Choose the correct option)",
+    options: ["conscious", "judicial", "awareness", "venial"],
+    answer: 0,
+    explanation: "'She is conscious of her faults' sahi hai."
+  },
+  {
+    id: 213,
+    chapter: "Grammar: Miscellaneous",
+    question: "Your perfume has a wonderful .......... (Choose the correct option)",
+    options: ["sent", "scent", "cent", "scant"],
+    answer: 1,
+    explanation: "'wonderful scent' sahi hai."
+  },
+  {
+    id: 214,
+    chapter: "Grammar: Miscellaneous",
+    question: "My friend wants to pursue a career in engineering. (Choose the correct meaning of the underlined word)",
+    options: ["practise", "accomplish", "take", "check"],
+    answer: 1,
+    explanation: "'pursue' ka meaning 'accomplish' (follow karna) hai."
+  },
+  {
+    id: 215,
+    chapter: "Grammar: Miscellaneous",
+    question: "She is wise .......... timid. (Choose the correct option)",
+    options: ["an", "yet", "but", "however"],
+    answer: 1,
+    explanation: "'wise yet timid' — contrast."
+  },
+  {
+    id: 216,
+    chapter: "Grammar: Miscellaneous",
+    question: "She enjoys .......... poetry in her free time. (Choose the correct option)",
+    options: ["reading", "reads", "read", "to read"],
+    answer: 0,
+    explanation: "'enjoys reading' sahi hai."
+  },
+  {
+    id: 217,
+    chapter: "Grammar: Miscellaneous",
+    question: "I'll call you .......... I arrive at the airport. (Choose the correct option)",
+    options: ["while", "since", "when", "during"],
+    answer: 2,
+    explanation: "'when I arrive' sahi hai."
+  },
+  {
+    id: 218,
+    chapter: "Grammar: Miscellaneous",
+    question: ".......... he studied hard, he failed. (Choose the correct option)",
+    options: ["Although", "So", "Because", "Since"],
+    answer: 0,
+    explanation: "'Although he studied hard, he failed' sahi hai."
+  },
+  {
+    id: 219,
+    chapter: "Grammar: Miscellaneous",
+    question: "I can't meet you tomorrow, .......... I have an appointment. (Choose the correct option)",
+    options: ["for", "hence", "so", "whether"],
+    answer: 2,
+    explanation: "'so I have an appointment' sahi hai."
+  },
+  {
+    id: 220,
+    chapter: "Grammar: Miscellaneous",
+    question: "Please excuse me for .......... (Choose the correct answer)",
+    options: ["not be late", "late very much", "being late", "very much late"],
+    answer: 2,
+    explanation: "'for being late' sahi hai."
+  },
+  {
+    id: 221,
+    chapter: "Grammar: Miscellaneous",
+    question: "We can't expect any......help from them. (Choose the correct option)",
+    options: ["further", "either", "farther", "neither"],
+    answer: 0,
+    explanation: "'any further help' sahi hai."
+  },
+  {
+    id: 222,
+    chapter: "Grammar: Preposition",
+    question: "Her employer always finds fault .......... her. (Choose the suitable preposition)",
+    options: ["by", "in", "at", "to"],
+    answer: 1,
+    explanation: "'finds fault in her' sahi hai."
+  },
+  {
+    id: 223,
+    chapter: "Grammar: Preposition",
+    question: "I have lived in this town .......... childhood. (Choose the suitable preposition)",
+    options: ["since", "at", "in", "for"],
+    answer: 0,
+    explanation: "'since childhood' sahi hai."
+  },
+  {
+    id: 224,
+    chapter: "Grammar: Preposition",
+    question: "What do you think .......... Susan ? (Choose the correct preposition)",
+    options: ["at", "in", "off", "about"],
+    answer: 3,
+    explanation: "'think about Susan' sahi hai."
+  },
+  {
+    id: 225,
+    chapter: "Grammar: Preposition",
+    question: "Grandma is arriving .......... the 3.30 pm train. (Choose the correct preposition)",
+    options: ["at", "over", "by", "on"],
+    answer: 3,
+    explanation: "'arriving on the 3.30 pm train' sahi hai."
+  },
+  {
+    id: 226,
+    chapter: "Grammar: Preposition",
+    question: "We drove .......... the desert. (Choose the correct preposition)",
+    options: ["abroad", "beyond", "across", "above"],
+    answer: 2,
+    explanation: "'drove across the desert' sahi hai."
+  },
+  {
+    id: 227,
+    chapter: "Grammar: Preposition",
+    question: "He went .......... college. (Choose the correct preposition)",
+    options: ["at", "to", "in", "by"],
+    answer: 1,
+    explanation: "'went to college' sahi hai."
+  },
+  {
+    id: 228,
+    chapter: "Grammar: Preposition",
+    question: "The dog is lying on the floor .......... the table. (Choose the correct preposition)",
+    options: ["in", "on", "into", "under"],
+    answer: 3,
+    explanation: "'floor under the table' sahi hai."
+  },
+  {
+    id: 229,
+    chapter: "Grammar: Preposition",
+    question: "The man came .......... me. (Choose the correct preposition)",
+    options: ["of", "since", "toward", "into"],
+    answer: 2,
+    explanation: "'came toward me' sahi hai."
+  },
+  {
+    id: 230,
+    chapter: "Grammar: Preposition",
+    question: "He spoke .......... (Choose the correct option)",
+    options: ["with a loud voice", "at a loud voice", "in a loud voice", "to a loud voice"],
+    answer: 2,
+    explanation: "'in a loud voice' sahi hai."
+  },
+  {
+    id: 231,
+    chapter: "Grammar: Preposition",
+    question: "This is a kilo .......... rice for you. (Choose the correct preposition)",
+    options: ["of", "for", "at", "on"],
+    answer: 0,
+    explanation: "'a kilo of rice' sahi hai."
+  },
+  {
+    id: 232,
+    chapter: "Grammar: Preposition",
+    question: "We can make no progress if we continue working .......... these conditions. (Choose the correct preposition)",
+    options: ["into", "with", "under", "for"],
+    answer: 2,
+    explanation: "'under these conditions' sahi hai."
+  },
+  {
+    id: 233,
+    chapter: "Grammar: Preposition",
+    question: "I will meet him .......... the way. (Choose the correct preposition)",
+    options: ["on", "at", "by", "for"],
+    answer: 0,
+    explanation: "'on the way' sahi hai."
+  },
+  {
+    id: 234,
+    chapter: "Grammar: Preposition",
+    question: "Are you aware .......... the danger ? (Choose the correct preposition)",
+    options: ["at", "by", "of", "on"],
+    answer: 2,
+    explanation: "'aware of the danger' sahi hai."
+  },
+  {
+    id: 235,
+    chapter: "Grammar: Preposition",
+    question: "I am tired .......... waiting for him. (Choose the suitable preposition)",
+    options: ["with", "by", "of", "from"],
+    answer: 2,
+    explanation: "'tired of waiting' sahi hai."
+  },
+  {
+    id: 236,
+    chapter: "Grammar: Preposition",
+    question: "Smallpox has been eradicated .......... India. (Choose the correct preposition)",
+    options: ["for", "from", "within", "out"],
+    answer: 1,
+    explanation: "'eradicated from India' sahi hai."
+  },
+  {
+    id: 237,
+    chapter: "Grammar: Preposition",
+    question: "The ruling party will have to put its own house .......... order. (Choose the correct preposition)",
+    options: ["in", "on", "to", "into"],
+    answer: 0,
+    explanation: "'house in order' sahi hai."
+  },
+  {
+    id: 238,
+    chapter: "Grammar: Preposition",
+    question: "There is a village .......... the hills. (Choose the correct preposition)",
+    options: ["of", "in", "beneath", "off"],
+    answer: 1,
+    explanation: "'village in the hills' sahi hai."
+  },
+  {
+    id: 239,
+    chapter: "Grammar: Preposition",
+    question: "I am not interested .......... buying a new car. (Choose the correct preposition)",
+    options: ["to", "for", "at", "in"],
+    answer: 3,
+    explanation: "'interested in buying' sahi hai."
+  },
+  {
+    id: 240,
+    chapter: "Grammar: Preposition",
+    question: "Finish it .......... two days. (Choose the correct option)",
+    options: ["at", "for", "to", "within"],
+    answer: 3,
+    explanation: "'within two days' sahi hai."
+  },
+  {
+    id: 241,
+    chapter: "Grammar: Preposition",
+    question: "What is the time .......... your watch? (Choose the correct preposition)",
+    options: ["at", "on", "by", "in"],
+    answer: 2,
+    explanation: "'by your watch' sahi hai."
+  },
+  {
+    id: 242,
+    chapter: "Grammar: Preposition",
+    question: "We are dependent .......... his decision. (Choose the correct preposition)",
+    options: ["at", "in", "on", "for"],
+    answer: 2,
+    explanation: "'dependent on his decision' sahi hai."
+  },
+  {
+    id: 243,
+    chapter: "Grammar: Preposition",
+    question: "I am good .......... tennis. (Choose the correct preposition)",
+    options: ["about", "in", "at", "of"],
+    answer: 2,
+    explanation: "'good at tennis' sahi hai."
+  },
+  {
+    id: 244,
+    chapter: "Grammar: Preposition",
+    question: "He is true .......... his friends. (Choose the correct preposition)",
+    options: ["to", "at", "by", "for"],
+    answer: 0,
+    explanation: "'true to his friends' sahi hai."
+  },
+  {
+    id: 245,
+    chapter: "Grammar: Preposition",
+    question: "There were several policemen .......... duty. (Choose the correct preposition)",
+    options: ["to", "on", "for", "at"],
+    answer: 1,
+    explanation: "'on duty' sahi hai."
+  },
+  {
+    id: 246,
+    chapter: "Grammar: Preposition",
+    question: "Which state did Mahatma Gandhi belong .......... ? (Choose the correct option)",
+    options: ["of", "from", "to", "by"],
+    answer: 2,
+    explanation: "'belong to' sahi hai."
+  },
+  {
+    id: 247,
+    chapter: "Grammar: Preposition",
+    question: "The thief had been hiding .......... the table. (Choose the correct option)",
+    options: ["below", "under", "down", "inside"],
+    answer: 1,
+    explanation: "'hiding under the table' sahi hai."
+  },
+  {
+    id: 248,
+    chapter: "Grammar: Preposition",
+    question: "He killed a tiger .......... a rifle. (Choose the correct option)",
+    options: ["by", "with", "from", "at"],
+    answer: 1,
+    explanation: "'with a rifle' sahi hai."
+  },
+  {
+    id: 249,
+    chapter: "Grammar: Preposition",
+    question: "The train leaves .......... 3 p.m. (Choose the correct option)",
+    options: ["over", "to", "at", "for"],
+    answer: 2,
+    explanation: "'at 3 p.m.' sahi hai."
+  },
+  {
+    id: 250,
+    chapter: "Grammar: Preposition",
+    question: "Everybody wanted to come here .......... time. (Choose the correct option)",
+    options: ["by", "for", "in", "at"],
+    answer: 2,
+    explanation: "'in time' sahi hai."
+  },
+  {
+    id: 251,
+    chapter: "Grammar: Preposition",
+    question: "The storehouse was infested .......... rats. (Choose the correct option)",
+    options: ["of", "with", "about", "from"],
+    answer: 1,
+    explanation: "'infested with rats' sahi hai."
+  },
+  {
+    id: 252,
+    chapter: "Grammar: Preposition",
+    question: "Kamesh is afraid .......... crocodiles. (Choose the correct option)",
+    options: ["from", "in", "about", "of"],
+    answer: 3,
+    explanation: "'afraid of crocodiles' sahi hai."
+  },
+  {
+    id: 253,
+    chapter: "Grammar: Preposition",
+    question: "The government has called .......... the army. (Choose the correct option)",
+    options: ["upon", "at", "by", "out"],
+    answer: 0,
+    explanation: "'called upon the army' sahi hai."
+  },
+  {
+    id: 254,
+    chapter: "Grammar: Preposition",
+    question: "I can help you .......... you stick to your words. (Choose the correct option)",
+    options: ["as", "but", "if", "so"],
+    answer: 2,
+    explanation: "'if you stick to your words' sahi hai."
+  },
+  {
+    id: 255,
+    chapter: "Grammar: Preposition",
+    question: "The man came .......... me. (Choose the correct option)",
+    options: ["to", "under", "without", "over"],
+    answer: 0,
+    explanation: "'came to me' sahi hai."
+  },
+  {
+    id: 256,
+    chapter: "Grammar: Preposition",
+    question: "He went there .......... asked for help. (Choose the correct option)",
+    options: ["and", "can", "yet", "else"],
+    answer: 0,
+    explanation: "'and asked for help' sahi hai."
+  },
+  {
+    id: 257,
+    chapter: "Grammar: Preposition",
+    question: "There is something wonderful .......... him. (Choose the correct option)",
+    options: ["of", "about", "for", "at"],
+    answer: 1,
+    explanation: "'about him' sahi hai."
+  },
+  {
+    id: 258,
+    chapter: "Grammar: Preposition",
+    question: "They .......... the bridge. (Choose the correct option)",
+    options: ["blow out", "blown up", "blew up", "blew out"],
+    answer: 2,
+    explanation: "'They blew up the bridge' sahi hai."
+  },
+  {
+    id: 259,
+    chapter: "Grammar: Preposition",
+    question: "Ranjan was accused .......... theft. (Choose the correct option)",
+    options: ["of", "to", "from", "in"],
+    answer: 0,
+    explanation: "'accused of theft' sahi hai."
+  },
+  {
+    id: 260,
+    chapter: "Grammar: Preposition",
+    question: "They went to the beach .......... a picnic. (Choose the correct option)",
+    options: ["for", "on", "at", "in"],
+    answer: 0,
+    explanation: "'for a picnic' sahi hai."
+  },
+  {
+    id: 261,
+    chapter: "Grammar: Preposition",
+    question: "Madhav is good .......... English. (Choose the correct option)",
+    options: ["in", "on", "at", "with"],
+    answer: 2,
+    explanation: "'good at English' sahi hai."
+  },
+  {
+    id: 262,
+    chapter: "Grammar: Preposition",
+    question: "The work was done .......... haste. (Choose the correct option)",
+    options: ["at", "of", "by", "in"],
+    answer: 3,
+    explanation: "'in haste' sahi hai."
+  },
+  {
+    id: 263,
+    chapter: "Grammar: Preposition",
+    question: "He died .......... his society. (Choose the correct option)",
+    options: ["at", "of", "for", "from"],
+    answer: 2,
+    explanation: "'died for his society' sahi hai."
+  },
+  {
+    id: 264,
+    chapter: "Grammar: Preposition",
+    question: "The Child ran .......... the road. (Choose the correct option)",
+    options: ["across", "in", "against", "at"],
+    answer: 0,
+    explanation: "'ran across the road' sahi hai."
+  },
+  {
+    id: 265,
+    chapter: "Grammar: Adjective",
+    question: "There weren't .......... apples on the table. (Choose the correct option)",
+    options: ["lesser", "much", "many", "some"],
+    answer: 2,
+    explanation: "Countable plural 'apples' ke saath 'many' sahi hai."
+  },
+  {
+    id: 266,
+    chapter: "Grammar: Adjective",
+    question: "Rekha sings .......... (Choose the correct option form)",
+    options: ["less well", "very well", "more well", "much well"],
+    answer: 1,
+    explanation: "'sings very well' sahi hai."
+  },
+  {
+    id: 267,
+    chapter: "Grammar: Adjective",
+    question: ".......... students are present in the class. (Choose the correct adjective)",
+    options: ["All", "Total", "Whole", "Entire"],
+    answer: 0,
+    explanation: "'All students' sahi hai."
+  },
+  {
+    id: 268,
+    chapter: "Grammar: Adjective",
+    question: "He is .......... of me. (Choose the suitable option)",
+    options: ["zealous", "jealous", "puzzled", "confused"],
+    answer: 1,
+    explanation: "'jealous of me' sahi hai."
+  },
+  {
+    id: 269,
+    chapter: "Grammar: Adjective",
+    question: ".......... people think there will be peace soon. (Choose the correct option)",
+    options: ["Much", "Any", "Many", "Little"],
+    answer: 2,
+    explanation: "'Many people' sahi hai."
+  },
+  {
+    id: 270,
+    chapter: "Grammar: Adjective",
+    question: "I will not be able to .......... my projects on time. (Choose the correct option)",
+    options: ["completed", "completing", "completes", "complete"],
+    answer: 3,
+    explanation: "'be able to complete' sahi hai."
+  },
+  {
+    id: 271,
+    chapter: "Grammar: Adjective",
+    question: "The young man has grey hair. (Choose the correct adjective in the sentence)",
+    options: ["Has", "Man", "Grey", "Hair"],
+    answer: 2,
+    explanation: "'Grey' adjective hai."
+  },
+  {
+    id: 272,
+    chapter: "Grammar: Adjective",
+    question: "Sushil kept walking .......... (Choose the correct option)",
+    options: ["forward", "upward", "hither", "thither"],
+    answer: 0,
+    explanation: "'kept walking forward' sahi hai."
+  },
+  {
+    id: 273,
+    chapter: "Grammar: Adjective",
+    question: "My son is .......... in managing things. (Choose the correct option)",
+    options: ["adapt", "adept", "adopt", "adopted"],
+    answer: 1,
+    explanation: "'adept in managing' sahi hai."
+  },
+  {
+    id: 274,
+    chapter: "Grammar: Adjective",
+    question: "Radha is very .......... (Choose the correct option)",
+    options: ["talky", "talking", "talk", "talkative"],
+    answer: 3,
+    explanation: "'talkative' sahi adjective hai."
+  },
+  {
+    id: 275,
+    chapter: "Grammar: Adjective",
+    question: "We don't have .......... fruit juice. (Choose the correct option)",
+    options: ["many", "more", "lots", "much"],
+    answer: 3,
+    explanation: "Uncountable 'fruit juice' ke saath 'much' sahi hai."
+  },
+  {
+    id: 276,
+    chapter: "Grammar: Adjective",
+    question: "The college foundation day was cancelled as .......... political workers tried to forcibly enter the campus. (Choose the correct option)",
+    options: ["some", "little", "the few", "the some"],
+    answer: 0,
+    explanation: "'some political workers' sahi hai."
+  },
+  {
+    id: 277,
+    chapter: "Grammar: Adjective",
+    question: "The behaved in a .......... manner. (Choose the correct option)",
+    options: ["friendly", "manly", "hardly", "sickly"],
+    answer: 0,
+    explanation: "'friendly manner' sahi hai."
+  },
+  {
+    id: 278,
+    chapter: "Grammar: Adjective",
+    question: "The sun is shining, it's a..........day. (Choose the correct option)",
+    options: ["beauty", "beautify", "beautiful", "beautification"],
+    answer: 2,
+    explanation: "'beautiful day' sahi hai."
+  },
+  {
+    id: 279,
+    chapter: "Grammar: Adjective",
+    question: "February has..........days than March. (Choose the correct option)",
+    options: ["less", "little", "fewer", "any"],
+    answer: 2,
+    explanation: "'fewer days' sahi hai."
+  },
+  {
+    id: 280,
+    chapter: "Grammar: Adjective",
+    question: "Are you ..........? (Choose the correct option)",
+    options: ["alone or married", "married and single", "married alone", "married or single"],
+    answer: 3,
+    explanation: "'married or single' sahi hai."
+  },
+  {
+    id: 281,
+    chapter: "Grammar: Adjective",
+    question: "He looks..........than he is. (Choose the correct option)",
+    options: ["old", "much old", "oldest", "older"],
+    answer: 3,
+    explanation: "'older than' sahi hai."
+  },
+  {
+    id: 282,
+    chapter: "Grammar: One Word Substitution",
+    question: "That which cannot be avoided. (Choose the correct single word)",
+    options: ["Inevitable", "Incomparable", "Irreparable", "Indisputable"],
+    answer: 0,
+    explanation: "Jo avoid na ho sake — 'Inevitable'."
+  },
+  {
+    id: 283,
+    chapter: "Grammar: One Word Substitution",
+    question: "Give one word substitution for : 'Fit to be chosen'.",
+    options: ["Eligible", "Suitable", "Capable", "Valuable"],
+    answer: 0,
+    explanation: "'Fit to be chosen' = 'Eligible'."
+  },
+  {
+    id: 284,
+    chapter: "Grammar: One Word Substitution",
+    question: "A man who is liked by all is called (Choose the correct option)",
+    options: ["popular", "parasite", "eligible", "theist"],
+    answer: 0,
+    explanation: "Sabko pasand aane wala — 'popular'."
+  },
+  {
+    id: 285,
+    chapter: "Grammar: One Word Substitution",
+    question: "Give one word substitution for 'fit to be eaten'.",
+    options: ["Edible", "Cannibal", "Obsolete", "Fatal"],
+    answer: 0,
+    explanation: "'Fit to be eaten' = 'Edible'."
+  },
+  {
+    id: 286,
+    chapter: "Grammar: One Word Substitution",
+    question: "A poem written on the death of loved one is known as .......... (Choose the correct option)",
+    options: ["Ode", "Epic", "Sonnet", "Elegy"],
+    answer: 3,
+    explanation: "Death par likhi poem = 'Elegy'."
+  },
+  {
+    id: 287,
+    chapter: "Grammar: One Word Substitution",
+    question: "The government by the representatives of the people is called .......... (Choose the correct option)",
+    options: ["Autocracy", "Democracy", "Socialism", "Anarchy"],
+    answer: 1,
+    explanation: "People ke representatives ki govt = 'Democracy'."
+  },
+  {
+    id: 288,
+    chapter: "Grammar: One Word Substitution",
+    question: "A government by one person is .......... (Choose the correct one-word substitution)",
+    options: ["Autocracy", "Bureaucracy", "Mobocracy", "Democracy"],
+    answer: 0,
+    explanation: "Ek vyakti ki govt = 'Autocracy'."
+  }

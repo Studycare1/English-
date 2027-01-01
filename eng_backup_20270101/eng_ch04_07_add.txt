@@ -1,0 +1,256 @@
+  {
+    id: 34,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "The 'bank of justice' is .......... (Choose the suitable option)",
+    options: ["bankrupt", "highway", "staggered", "struggled"],
+    answer: 0,
+    explanation: "The 'bank of justice' is bankrupt."
+  },
+  {
+    id: 35,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "The prose-piece .......... is a speech delivered by Martin Luther King, Jr. (Choose the correct option)",
+    options: ["Indian Civilization and Culture", "I Have a Dream", "The Earth", "A Marriage Proposal"],
+    answer: 1,
+    explanation: "'I Have a Dream' is a speech delivered by Martin Luther King, Jr."
+  },
+  {
+    id: 36,
+    chapter: "Chapter 04: I Have a Dream",
+    question: ".......... is sweltering with the heat of injustice and oppression.",
+    options: ["New York", "New Jersey", "Mississippi", "Chicago"],
+    answer: 2,
+    explanation: "Mississippi is sweltering with the heat of injustice and oppression."
+  },
+  {
+    id: 37,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "The state of .......... is sweltering with the heat of injustice and oppression will be transformed into an Oasis of freedom and justice.",
+    options: ["Texas", "New Jersey", "New York", "Mississippi"],
+    answer: 3,
+    explanation: "The state of Mississippi will be transformed into an oasis of freedom and justice."
+  },
+  {
+    id: 38,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "According to Martin Luther King, Jr., \"Let us not wallow in the valley of ..........\"",
+    options: ["Liverpool", "despair", "Alabama", "hope"],
+    answer: 1,
+    explanation: "Let us not wallow in the valley of despair."
+  },
+  {
+    id: 39,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "\"I Have a Dream\" is part of a ..........",
+    options: ["drama", "novel", "poem", "speech"],
+    answer: 3,
+    explanation: "'I Have a Dream' is part of a speech."
+  },
+  {
+    id: 40,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "My children will not be judged by the .......... of their skin.",
+    options: ["colour", "food habits", "education", "culture"],
+    answer: 0,
+    explanation: "Children will not be judged by the colour of their skin."
+  },
+  {
+    id: 41,
+    chapter: "Chapter 04: I Have a Dream",
+    question: ".......... discrimination was disapproved by Martin Luther King, Jr.",
+    options: ["Racial", "Sex", "Caste", "Religion"],
+    answer: 0,
+    explanation: "Racial discrimination was disapproved by Martin Luther King, Jr."
+  },
+  {
+    id: 42,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "The Negroes were hopeful that one day they would",
+    options: ["get their rights", "kill the white people", "divide the nation", "kill themselves"],
+    answer: 0,
+    explanation: "The Negroes were hopeful that one day they would get their rights."
+  },
+  {
+    id: 43,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "Martin Luther King, Jr. dislikes .......... discrimination.",
+    options: ["caste", "sex", "religious", "racial"],
+    answer: 3,
+    explanation: "Martin Luther King, Jr. dislikes racial discrimination."
+  },
+  {
+    id: 44,
+    chapter: "Chapter 04: I Have a Dream",
+    question: "Who refuses to believe that the bank of justice is bankrupt?",
+    options: ["Negroes", "Indians", "Americans", "Australians"],
+    answer: 0,
+    explanation: "Negroes refuse to believe that the bank of justice is bankrupt."
+  },
+  {
+    id: 45,
+    chapter: "Chapter 05: Ideas That Have Helped Mankind",
+    question: "The taming of .......... animals made life much pleasant. (Choose the correct option)",
+    options: ["wild", "voracious", "weak", "domestic"],
+    answer: 3,
+    explanation: "The taming of domestic animals made life much pleasant."
+  },
+  {
+    id: 46,
+    chapter: "Chapter 05: Ideas That Have Helped Mankind",
+    question: "According to Bertrand Russell, .......... is in large numbers in winter.",
+    options: ["Animals", "Birds", "Human beings", "Plants"],
+    answer: 1,
+    explanation: "According to Bertrand Russell, birds are in large numbers in winter."
+  },
+  {
+    id: 47,
+    chapter: "Chapter 05: Ideas That Have Helped Mankind",
+    question: "Bertrand A. W. Russell was a British ..........",
+    options: ["doctor", "nurse", "farmer", "philosopher"],
+    answer: 3,
+    explanation: "Bertrand Russell was a British philosopher."
+  },
+  {
+    id: 48,
+    chapter: "Chapter 05: Ideas That Have Helped Mankind",
+    question: "Bertrand Russell belonged to ..........",
+    options: ["Italy", "Germany", "Britain", "America"],
+    answer: 2,
+    explanation: "Bertrand Russell belonged to Britain."
+  },
+  {
+    id: 49,
+    chapter: "Chapter 05: Ideas That Have Helped Mankind",
+    question: "The two kinds of ideas which contributed most to the mankind were ..........",
+    options: ["knowledge and technique", "moral and values", "moral and wisdom", "morals and politics"],
+    answer: 0,
+    explanation: "Knowledge and technique contributed most to mankind."
+  },
+  {
+    id: 50,
+    chapter: "Chapter 05: Ideas That Have Helped Mankind",
+    question: ".......... was a philosopher and a mathematician.",
+    options: ["Bertrand Russell", "Shiga Naoya", "H. E. Bates", "Zakir Hussain"],
+    answer: 0,
+    explanation: "Bertrand Russell was a philosopher and a mathematician."
+  },
+  {
+    id: 51,
+    chapter: "Chapter 06: The Artist",
+    question: "Shiga Naoya is a .......... short story writer. (Choose the correct option)",
+    options: ["Chinese", "Japanese", "Malaysian", "Korean"],
+    answer: 1,
+    explanation: "Shiga Naoya is a Japanese short story writer."
+  },
+  {
+    id: 52,
+    chapter: "Chapter 06: The Artist",
+    question: "Seibei was passionately interested in .......... (Choose the correct option)",
+    options: ["toys", "gourds", "fruits", "music"],
+    answer: 1,
+    explanation: "Seibei was passionately interested in gourds."
+  },
+  {
+    id: 53,
+    chapter: "Chapter 06: The Artist",
+    question: "The type of gourds that appealed to Seibei was .......... (Choose the correct option)",
+    options: ["unpolished", "old and grunted", "even and symmetrical", "big and popular"],
+    answer: 2,
+    explanation: "The type of gourds that appealed to Seibei was even and symmetrical."
+  },
+  {
+    id: 54,
+    chapter: "Chapter 06: The Artist",
+    question: "Seibei would examine the .......... as soon as he got up.",
+    options: ["gourds", "painting", "books", "food"],
+    answer: 0,
+    explanation: "Seibei would examine the gourds as soon as he got up."
+  },
+  {
+    id: 55,
+    chapter: "Chapter 06: The Artist",
+    question: "\"The next day the teacher gave Seibei's confiscated gourd to an old porter working in the school\" is taken from",
+    options: ["Bharat is My Home", "A Child is Born", "The Artist", "A Pinch of Snuff"],
+    answer: 2,
+    explanation: "This line is taken from 'The Artist'."
+  },
+  {
+    id: 56,
+    chapter: "Chapter 06: The Artist",
+    question: "One day, Seibei was caught red-handed by his .......... teacher.",
+    options: ["Hindi", "Mathematics", "Ethics", "Science"],
+    answer: 1,
+    explanation: "Seibei was caught red-handed by his Mathematics teacher."
+  },
+  {
+    id: 57,
+    chapter: "Chapter 06: The Artist",
+    question: ".......... loved to polish the gourd in school.",
+    options: ["Seibei's friend", "Seibei", "Seibei's sister", "Seibei's teacher"],
+    answer: 1,
+    explanation: "Seibei loved to polish the gourd in school."
+  },
+  {
+    id: 58,
+    chapter: "Chapter 06: The Artist",
+    question: "Seibei is a ..........",
+    options: ["an essayist", "an artist", "a story writer", "a poet"],
+    answer: 2,
+    explanation: "Seibei is a story writer (character in the story)."
+  },
+  {
+    id: 59,
+    chapter: "Chapter 06: The Artist",
+    question: "What did Seibei apply to get rid of the unpleasant gourd smell?",
+    options: ["tea-leaves", "banana-leaves", "neem-leaves", "tulsi-leaves"],
+    answer: 0,
+    explanation: "Seibei applied tea-leaves to get rid of the unpleasant gourd smell."
+  },
+  {
+    id: 60,
+    chapter: "Chapter 07: A Child is Born",
+    question: "The voices of a few women raised in warning cannot be heard .......... (Choose the correct option)",
+    options: ["over the problems of the society", "over the western technology", "over the humming and throbbing of our machines", "in the cries of our children"],
+    answer: 2,
+    explanation: "The voices cannot be heard over the humming and throbbing of our machines."
+  },
+  {
+    id: 61,
+    chapter: "Chapter 07: A Child is Born",
+    question: "A woman has to observe various customs and rituals during ..........",
+    options: ["education", "cooking", "having bath", "pregnancy"],
+    answer: 3,
+    explanation: "A woman has to observe various customs and rituals during pregnancy."
+  },
+  {
+    id: 62,
+    chapter: "Chapter 07: A Child is Born",
+    question: "The ways of managing childbirth in traditional societies are ..........",
+    options: ["many and varied", "few", "none", "some"],
+    answer: 0,
+    explanation: "The ways of managing childbirth in traditional societies are many and varied."
+  },
+  {
+    id: 63,
+    chapter: "Chapter 07: A Child is Born",
+    question: "In a traditional society, a woman is known as the mother of her first born child, but the west regards it as ..........",
+    options: ["good", "beneficial", "outrageous", "funny"],
+    answer: 2,
+    explanation: "The west regards it as outrageous."
+  },
+  {
+    id: 64,
+    chapter: "Chapter 07: A Child is Born",
+    question: "A .......... woman has to observe some rituals and customs during pregnancy.",
+    options: ["senior", "pregnant", "wicked", "ugly"],
+    answer: 1,
+    explanation: "A pregnant woman has to observe some rituals and customs."
+  },
+  {
+    id: 65,
+    chapter: "Chapter 07: A Child is Born",
+    question: "A .......... woman visits her mother's house for the last few months of her pregnancy.",
+    options: ["Tamil", "Sylheti", "Punjabi", "Bihari"],
+    answer: 1,
+    explanation: "A Sylheti woman visits her mother's house for the last few months of her pregnancy."
+  }

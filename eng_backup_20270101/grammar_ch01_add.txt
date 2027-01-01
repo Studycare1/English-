@@ -1,0 +1,816 @@
+  {
+    id: 1,
+    chapter: "Grammar: Voice",
+    question: "He was given a prize by the teacher. (Choose the suitable active voice)",
+    options: ["The teacher gave him a prize.", "The teacher may have given him a prize.", "The teacher will have given him a prize.", "The teacher has give him a prize."],
+    answer: 0,
+    explanation: "Passive 'He was given a prize by the teacher' ka active hai 'The teacher gave him a prize.'"
+  },
+  {
+    id: 2,
+    chapter: "Grammar: Voice",
+    question: "Have my orders been carried out by you? (Choose the best active voice)",
+    options: ["Will you carry out my orders?", "Have you carried out my orders?", "Can you carry out my orders?", "Had you carried out my orders?"],
+    answer: 1,
+    explanation: "Passive 'Have my orders been carried out by you?' ka active hai 'Have you carried out my orders?'"
+  },
+  {
+    id: 3,
+    chapter: "Grammar: Voice",
+    question: "The room will be cleaned by Ramu. (Choose the correct active voice)",
+    options: ["Ramu had cleaned the room.", "Ramu was to cleaned the room.", "Ramu will clean the room.", "Ramu will to clean the room."],
+    answer: 2,
+    explanation: "Passive 'The room will be cleaned by Ramu' ka active hai 'Ramu will clean the room.'"
+  },
+  {
+    id: 4,
+    chapter: "Grammar: Voice",
+    question: "Let a doctor be sent for. (Choose the active voice)",
+    options: ["Sending for a doctor", "Doctor be sending for", "Send for a doctor", "Doctor may be sent"],
+    answer: 2,
+    explanation: "Passive 'Let a doctor be sent for' ka active hai 'Send for a doctor.'"
+  },
+  {
+    id: 5,
+    chapter: "Grammar: Voice",
+    question: "I am surprised at your behaviour. (Choose the correct active voice)",
+    options: ["I am to be surprised", "Your behaviour surprised me", "You surprised me", "He is surprised"],
+    answer: 1,
+    explanation: "Passive 'I am surprised at your behaviour' ka active hai 'Your behaviour surprised me.'"
+  },
+  {
+    id: 6,
+    chapter: "Grammar: Voice",
+    question: "We are taught History by Mr. Kumar. (Choose the correct active voice)",
+    options: ["Mr. Kumar taught us History", "Mr. Kumar will teach us History", "Mr. Kumar had to teach History", "Mr. Kumar teaches us History"],
+    answer: 0,
+    explanation: "Passive 'We are taught History by Mr. Kumar' ka active hai 'Mr. Kumar taught us History.'"
+  },
+  {
+    id: 7,
+    chapter: "Grammar: Voice",
+    question: "The letter was written by her.",
+    options: ["She wrote the letter.", "She writes the letter.", "She has write the letter.", "She will write the letter."],
+    answer: 0,
+    explanation: "Passive 'The letter was written by her' ka active hai 'She wrote the letter.'"
+  },
+  {
+    id: 8,
+    chapter: "Grammar: Voice",
+    question: "By whom has the dog been killed? (Choose the correct active voice)",
+    options: ["Who will be killing the dog?", "Who has killed the dog?", "Who had to kill the dog?", "Who must have killed the dog?"],
+    answer: 1,
+    explanation: "Passive 'By whom has the dog been killed?' ka active hai 'Who has killed the dog?'"
+  },
+  {
+    id: 9,
+    chapter: "Grammar: Voice",
+    question: "Let everyone be given a chance. (Choose the correct active voice)",
+    options: ["Give everyone a chance", "Let a chance be given to everyone", "Give a chance for everyone", "I will give up a chance"],
+    answer: 0,
+    explanation: "Passive 'Let everyone be given a chance' ka active hai 'Give everyone a chance.'"
+  },
+  {
+    id: 10,
+    chapter: "Grammar: Voice",
+    question: "The doctor will examine him tomorrow. (Choose the suitable passive voice)",
+    options: ["He examined by the doctor tomorrow.", "He will be examined by the doctor tomorrow.", "He has the doctor examine him tomorrow.", "He may be examine at the doctor tomorrow."],
+    answer: 1,
+    explanation: "Active 'The doctor will examine him tomorrow' ka passive hai 'He will be examined by the doctor tomorrow.'"
+  },
+  {
+    id: 11,
+    chapter: "Grammar: Voice",
+    question: "Do you understand what I mean? (Choose the best passive voice)",
+    options: ["What I mean is understood by you?", "What was I mean understood by you?", "What I mean is that understood by you?", "Is what I mean understood by you?"],
+    answer: 3,
+    explanation: "Active 'Do you understand what I mean?' ka passive hai 'Is what I mean understood by you?'"
+  },
+  {
+    id: 12,
+    chapter: "Grammar: Voice",
+    question: "Radha sings a song. (Choose the correct passive voice)",
+    options: ["A song was sung by Radha", "A song is sung by Radha", "A song had sung by Radha", "A song were sung by Radha"],
+    answer: 1,
+    explanation: "Active 'Radha sings a song' ka passive hai 'A song is sung by Radha.'"
+  },
+  {
+    id: 13,
+    chapter: "Grammar: Voice",
+    question: "They were watching me. (Choose the best passive voice)",
+    options: ["I was watched by them", "They were watched by me", "I was being watched by them?", "Me was watched by them"],
+    answer: 2,
+    explanation: "Active 'They were watching me' ka passive hai 'I was being watched by them.'"
+  },
+  {
+    id: 14,
+    chapter: "Grammar: Voice",
+    question: "Neeraj wrote this letter yesterday. (Choose the correct passive voice)",
+    options: ["Yesterday was written letter by Neeraj", "This letter is written by Neeraj yesterday", "This letter was written by Neeraj yesterday", "This letter was wrote by Neeraj yesterday"],
+    answer: 2,
+    explanation: "Active 'Neeraj wrote this letter yesterday' ka passive hai 'This letter was written by Neeraj yesterday.'"
+  },
+  {
+    id: 15,
+    chapter: "Grammar: Voice",
+    question: "Rita did not clean the room. (Choose the suitable passive voice)",
+    options: ["Rita not cleaning the room", "The room has not been cleaned by Rita", "The room was not cleaned by Rita", "Room-cleaning is not done by Rita"],
+    answer: 2,
+    explanation: "Active 'Rita did not clean the room' ka passive hai 'The room was not cleaned by Rita.'"
+  },
+  {
+    id: 16,
+    chapter: "Grammar: Voice",
+    question: "I shall write a letter. (Choose the correct passive voice)",
+    options: ["A letter is written by me", "A letter has written to me", "A letter has been written by me", "A letter will be written by me"],
+    answer: 3,
+    explanation: "Active 'I shall write a letter' ka passive hai 'A letter will be written by me.'"
+  },
+  {
+    id: 17,
+    chapter: "Grammar: Voice",
+    question: "We must approach him. (Choose the correct passive voice)",
+    options: ["He must be approached", "Approached he must be", "Must he be approached", "To him must be approached."],
+    answer: 0,
+    explanation: "Active 'We must approach him' ka passive hai 'He must be approached.'"
+  },
+  {
+    id: 18,
+    chapter: "Grammar: Voice",
+    question: "A doctor should examine him. (Choose the correct passive voice)",
+    options: ["He should be examined by a doctor", "A doctor must examine him", "Examined he must be by a doctor", "Doctor should be examining him."],
+    answer: 0,
+    explanation: "Active 'A doctor should examine him' ka passive hai 'He should be examined by a doctor.'"
+  },
+  {
+    id: 19,
+    chapter: "Grammar: Voice",
+    question: "Raju has helped Usha.",
+    options: ["Usha has been helped by Raju.", "Usha was help by Raju.", "Usha has been helping by Raju.", "Raju is helping Usha."],
+    answer: 0,
+    explanation: "Active 'Raju has helped Usha' ka passive hai 'Usha has been helped by Raju.'"
+  },
+  {
+    id: 20,
+    chapter: "Grammar: Voice",
+    question: "Suraj drives the truck. (Choose the correct passive sentence)",
+    options: ["The truck is driven by Suraj", "The truck will be driven by Suraj", "The truck was driven by Suraj", "The truck may be driven by Suraj"],
+    answer: 0,
+    explanation: "Active 'Suraj drives the truck' ka passive hai 'The truck is driven by Suraj.'"
+  },
+  {
+    id: 21,
+    chapter: "Grammar: Narration",
+    question: "My friend said, \"I am leaving today\". (Choose the best option)",
+    options: ["My friend said that he is leaving today.", "My friend said that he was leaving today.", "My friend said that he leaves today.", "My friend said that he was leaving that day."],
+    answer: 3,
+    explanation: "Direct speech ka correct indirect hai 'My friend said that he was leaving that day.'"
+  },
+  {
+    id: 22,
+    chapter: "Grammar: Narration",
+    question: "He asked the child if he wanted balloons. (Choose the best option)",
+    options: ["\"Did you want balloons?\", he said to the child.", "\"Do you want balloons?\", he asked the child.", "He shouted, \"Do you want balloons?", "He enquired, \"Did you want balloons?\""],
+    answer: 1,
+    explanation: "Indirect 'He asked the child if he wanted balloons' ka direct hai '\"Do you want balloons?\", he asked the child.'"
+  },
+  {
+    id: 23,
+    chapter: "Grammar: Narration",
+    question: "\"He is playing tennis,\" said Rita. (Choose the correct indirect speech)",
+    options: ["Rita may say that he plays tennis", "Rita said that he was playing tennis", "Rita says that he plays tennis", "Rita had said that he plays tennis"],
+    answer: 1,
+    explanation: "Direct '\"He is playing tennis,\" said Rita' ka indirect hai 'Rita said that he was playing tennis.'"
+  },
+  {
+    id: 24,
+    chapter: "Grammar: Narration",
+    question: "He said, \"Where is my bicycle ?\" (Choose the correct indirect speech)",
+    options: ["He says where is his bicycle", "He asked where his bicycle was", "He will ask where is my bicycle", "He may ask where is my bicycle"],
+    answer: 1,
+    explanation: "Direct 'He said, \"Where is my bicycle?\"' ka indirect hai 'He asked where his bicycle was.'"
+  },
+  {
+    id: 25,
+    chapter: "Grammar: Narration",
+    question: "He said, \"Be quiet and listen to my words\". (Choose the most suitable indirect speech)",
+    options: ["He urged them to be quiet and listen to his words", "He urged them and said be quiet and listen to words", "He said they should be quiet and listen to his words.", "He said you should be quiet and listen to my words"],
+    answer: 0,
+    explanation: "Direct 'He said, \"Be quiet and listen to my words\"' ka indirect hai 'He urged them to be quiet and listen to his words.'"
+  },
+  {
+    id: 26,
+    chapter: "Grammar: Narration",
+    question: "The teacher says, \"Rose smells sweet.\" (Choose the correct indirect narration)",
+    options: ["The teacher says that rose smells sweet.", "The teacher says that rose smelled sweet.", "The teacher said roses smell sweet.", "Roses smell sweet is said by the teacher."],
+    answer: 0,
+    explanation: "Universal truth hone ki wajah se 'The teacher says that rose smells sweet.'"
+  },
+  {
+    id: 27,
+    chapter: "Grammar: Narration",
+    question: "Ajay said to the girl, \"I know you.\" (Choose the correct indirect speech)",
+    options: ["The girl is said to be known to Ajay", "Ajay told the girl that he knew her", "Ajay says that he knows the girl", "Girl is known to Ajay."],
+    answer: 1,
+    explanation: "Direct 'Ajay said to the girl, \"I know you.\"' ka indirect hai 'Ajay told the girl that he knew her.'"
+  },
+  {
+    id: 28,
+    chapter: "Grammar: Narration",
+    question: "He asked, \"What is the time?\" (Choose the correct indirect narration)",
+    options: ["He asked what the time was", "He said to me what the time is", "He wanted to know what the time was", "He says that what the time is"],
+    answer: 0,
+    explanation: "Direct 'He asked, \"What is the time?\"' ka indirect hai 'He asked what the time was.'"
+  },
+  {
+    id: 29,
+    chapter: "Grammar: Narration",
+    question: "He said that he could do it himself. (Choose the correct direct narration)",
+    options: ["He said, \"I can do it myself.\"", "He says, \"I can do it myself.\"", "He is saying, \"I will do it myself.\"", "He was saying, \"I can do it myself.\""],
+    answer: 0,
+    explanation: "Indirect 'He said that he could do it himself' ka direct hai 'He said, \"I can do it myself.\"'"
+  },
+  {
+    id: 30,
+    chapter: "Grammar: Narration",
+    question: "He requested me to keep the door open. (Choose the correct direct narration)",
+    options: ["He said to me, \"Please keep the door open.\"", "He says, \"Keep the door open.\"", "He will say, \"Keep the door open.\"", "He said, \"Do not keep the door open.\""],
+    answer: 0,
+    explanation: "Indirect 'He requested me to keep the door open' ka direct hai 'He said to me, \"Please keep the door open.\"'"
+  },
+  {
+    id: 31,
+    chapter: "Grammar: Narration",
+    question: "Meeta said, \"She will sing a song.\" (Choose the correct indirect narration)",
+    options: ["Meeta says that she can sing a song", "Meeta said that she will be singing a song", "Meeta said that she would sing a song", "Meeta requested that she wanted to sing a song."],
+    answer: 2,
+    explanation: "Direct 'Meeta said, \"She will sing a song.\"' ka indirect hai 'Meeta said that she would sing a song.'"
+  },
+  {
+    id: 32,
+    chapter: "Grammar: Narration",
+    question: "She said to Moti, \"Don't move.\" (Choose the correct indirect speech)",
+    options: ["She told Moti not to move", "No move is what she told Moti.", "Moti says that she tells him not to move.", "Moti had said that she told him to move not."],
+    answer: 0,
+    explanation: "Direct 'She said to Moti, \"Don't move.\"' ka indirect hai 'She told Moti not to move.'"
+  },
+  {
+    id: 33,
+    chapter: "Grammar: Narration",
+    question: "Rohan said to him, \"Go away.\" (Choose the correct indirect narration)",
+    options: ["Rohan orders him to go away.", "Rohan ordered him to go away.", "Rohan will order him to go away.", "Rohan had ordered him to go away."],
+    answer: 1,
+    explanation: "Direct 'Rohan said to him, \"Go away.\"' ka indirect hai 'Rohan ordered him to go away.'"
+  },
+  {
+    id: 34,
+    chapter: "Grammar: Narration",
+    question: "Sonam said, \"What a beautiful park!\" (Choose the correct indirect speech)",
+    options: ["Sonam thought that it was a beautiful park", "Sonam said that it was a beautiful park", "Sonam exclaimed with joy that it was a beautiful park", "Sonam was happy to see a beautiful park"],
+    answer: 2,
+    explanation: "Direct 'Sonam said, \"What a beautiful park!\"' ka indirect hai 'Sonam exclaimed with joy that it was a beautiful park.'"
+  },
+  {
+    id: 35,
+    chapter: "Grammar: Narration",
+    question: "She said, \"How ugly I look in this dress !\" (Choose the correct indirect narration)",
+    options: ["She said that how ugly she was looking in that dress", "She exclaimed how ugly she looked in that dress", "She expressed how ugly she looked in that dress", "She exclaimed that she looked very ugly in that dress"],
+    answer: 3,
+    explanation: "Direct 'She said, \"How ugly I look in this dress!\"' ka indirect hai 'She exclaimed that she looked very ugly in that dress.'"
+  },
+  {
+    id: 36,
+    chapter: "Grammar: Tense",
+    question: "He promised that he .......... hard.(Choose the suitable form)",
+    options: ["would work", "can work", "has work", "did work"],
+    answer: 0,
+    explanation: "Past reporting verb ke saath 'would work' sahi hai."
+  },
+  {
+    id: 37,
+    chapter: "Grammar: Tense",
+    question: "It .......... during the rainy season.(Choose the suitable form)",
+    options: ["rain", "rains", "has rained", "had rain"],
+    answer: 1,
+    explanation: "Universal fact ke liye simple present 'rains' sahi hai."
+  },
+  {
+    id: 38,
+    chapter: "Grammar: Tense",
+    question: "The summons .......... issued.(Choose the suitable option)",
+    options: ["is", "was", "were", "haves"],
+    answer: 1,
+    explanation: "'Summons' singular hai, isliye 'was issued' sahi hai."
+  },
+  {
+    id: 39,
+    chapter: "Grammar: Tense",
+    question: "I always .......... the car twice a week.(Choose the correct options)",
+    options: ["Washes", "Wash", "Watch", "Watches"],
+    answer: 1,
+    explanation: "First person 'I' ke saath 'wash' sahi hai."
+  },
+  {
+    id: 40,
+    chapter: "Grammar: Tense",
+    question: "She is shocked because she .......... a terrible accident. (Choose the correct tense form)",
+    options: ["sees", "is seeing", "has seen", "is going to see"],
+    answer: 2,
+    explanation: "Present perfect 'has seen' sahi hai."
+  },
+  {
+    id: 41,
+    chapter: "Grammar: Tense",
+    question: "I'm really sorry .......... you. (Choose the meaningful expression)",
+    options: ["hit", "to hitting", "hitting", "for hitting"],
+    answer: 0,
+    explanation: "'sorry hit you' — meaningful expression."
+  },
+  {
+    id: 42,
+    chapter: "Grammar: Tense",
+    question: ".......... to London by train yesterday? (Choose the best option)",
+    options: ["Did Mary went", "Mary go", "Did Mary go", "Mary goes"],
+    answer: 2,
+    explanation: "Past tense question — 'Did Mary go to London by train yesterday?'"
+  },
+  {
+    id: 43,
+    chapter: "Grammar: Tense",
+    question: "He used to .......... in the country. (Choose the best option)",
+    options: ["had lived", "will live", "lived", "live"],
+    answer: 3,
+    explanation: "'used to' ke baad base form 'live' aata hai."
+  },
+  {
+    id: 44,
+    chapter: "Grammar: Tense",
+    question: "It cannot be denied .......... will produce good results. (Choose the best option)",
+    options: ["working hard", "working so hard", "working such hard", "hardly work"],
+    answer: 0,
+    explanation: "'working hard' sahi expression hai."
+  },
+  {
+    id: 45,
+    chapter: "Grammar: Tense",
+    question: "It's important .......... a seat if you want to be sure of it.(Choose the best option)",
+    options: ["to book", "booking", "booked", "book"],
+    answer: 0,
+    explanation: "'It's important to book a seat' sahi hai."
+  },
+  {
+    id: 46,
+    chapter: "Grammar: Tense",
+    question: "I .......... dance classes. (Choose the best option)",
+    options: ["not enjoy", "doesn't enjoy", "don't enjoy", "am not enjoying"],
+    answer: 2,
+    explanation: "'I don't enjoy dance classes' sahi hai."
+  },
+  {
+    id: 47,
+    chapter: "Grammar: Tense",
+    question: "He went .......... in the river nearby. (Choose the best option)",
+    options: ["fish", "fishing", "for fish", "to fish"],
+    answer: 1,
+    explanation: "'went fishing' sahi expression hai."
+  },
+  {
+    id: 48,
+    chapter: "Grammar: Tense",
+    question: "I enjoyed .......... them again. (Choose the best option)",
+    options: ["see", "to see", "seeing", "had seen"],
+    answer: 2,
+    explanation: "'enjoyed seeing them again' sahi hai."
+  },
+  {
+    id: 49,
+    chapter: "Grammar: Tense",
+    question: "What time ..........? (Choose the correct option)",
+    options: ["the train leaves?", "is the train leaving?", "leaves the train?", "does the train leave?"],
+    answer: 3,
+    explanation: "'What time does the train leave?' sahi question hai."
+  },
+  {
+    id: 50,
+    chapter: "Grammar: Tense",
+    question: "Did you remember .......... the letter? (Choose the most meaningful expression)",
+    options: ["post", "posting", "to post", "to posting"],
+    answer: 2,
+    explanation: "'remember to post' sahi expression hai."
+  },
+  {
+    id: 51,
+    chapter: "Grammar: Tense",
+    question: "He is .......... to buy a flat. (Choose the correct option)",
+    options: ["gone", "went", "going", "go"],
+    answer: 2,
+    explanation: "'He is going to buy a flat' sahi hai."
+  },
+  {
+    id: 52,
+    chapter: "Grammar: Tense",
+    question: "I do not .......... Rita any more. (Choose the correct option)",
+    options: ["seeing", "has see", "seen", "see"],
+    answer: 3,
+    explanation: "'do not see' sahi hai."
+  },
+  {
+    id: 53,
+    chapter: "Grammar: Tense",
+    question: "Meera .......... off the light and went to sleep. (Choose the correct option)",
+    options: ["turn", "turned", "turning", "turns"],
+    answer: 1,
+    explanation: "Past tense 'turned' sahi hai."
+  },
+  {
+    id: 54,
+    chapter: "Grammar: Tense",
+    question: "I am .......... English. (Choose the correct option)",
+    options: ["learning", "learn", "learned", "learn to"],
+    answer: 0,
+    explanation: "'I am learning English' sahi hai."
+  },
+  {
+    id: 55,
+    chapter: "Grammar: Tense",
+    question: "The farmer .......... the field. (Choose the correct option)",
+    options: ["ploughing", "plough", "ploughs", "will ploughing"],
+    answer: 2,
+    explanation: "'The farmer ploughs the field' sahi hai."
+  },
+  {
+    id: 56,
+    chapter: "Grammar: Tense",
+    question: "Most of the candidates .......... . (Choose the correct option)",
+    options: ["has passed", "having passed", "have passed", "will passed"],
+    answer: 2,
+    explanation: "'Most of the candidates have passed' sahi hai."
+  },
+  {
+    id: 57,
+    chapter: "Grammar: Tense",
+    question: "They were .......... a noise. (Choose the correct option)",
+    options: ["made", "making", "make", "to making"],
+    answer: 1,
+    explanation: "'They were making a noise' sahi hai."
+  },
+  {
+    id: 58,
+    chapter: "Grammar: Tense",
+    question: "It has just .......... ten. (Choose the correct option)",
+    options: ["strike", "struck", "struck", "striking"],
+    answer: 1,
+    explanation: "'It has just struck ten' sahi hai."
+  },
+  {
+    id: 59,
+    chapter: "Grammar: Tense",
+    question: "I wish I .......... a minister. (Choose the correct tense form)",
+    options: ["was", "had", "have", "were"],
+    answer: 3,
+    explanation: "'I wish I were a minister' — subjunctive mood."
+  },
+  {
+    id: 60,
+    chapter: "Grammar: Tense",
+    question: "What are you .......... about ? (Choose the correct tense form)",
+    options: ["talk", "talking", "will talk", "talked"],
+    answer: 1,
+    explanation: "'What are you talking about?' sahi hai."
+  },
+  {
+    id: 61,
+    chapter: "Grammar: Tense",
+    question: "The picture .......... on the wall. (Choose the correct option)",
+    options: ["hang", "hanging", "hanged", "was hung"],
+    answer: 3,
+    explanation: "'The picture was hung on the wall' sahi hai."
+  },
+  {
+    id: 62,
+    chapter: "Grammar: Tense",
+    question: "If you .......... , I will help you. (Choose the correct option)",
+    options: ["came", "will come", "come", "coming"],
+    answer: 2,
+    explanation: "Conditional sentence — 'If you come, I will help you.'"
+  },
+  {
+    id: 63,
+    chapter: "Grammar: Tense",
+    question: "Why .......... you come to the party yesterday ? (Choose the correct option)",
+    options: ["haven't", "didn't", "shouldn't", "wouldn't"],
+    answer: 1,
+    explanation: "Past tense question — 'Why didn't you come to the party yesterday?'"
+  },
+  {
+    id: 64,
+    chapter: "Grammar: Tense",
+    question: "I .......... like listening classical music. (Choose the best option)",
+    options: ["do not", "have not", "does not", "has not"],
+    answer: 0,
+    explanation: "'I do not like listening classical music' sahi hai."
+  },
+  {
+    id: 65,
+    chapter: "Grammar: Tense",
+    question: "Binita .......... know the answer. (Choose the correct option)",
+    options: ["don't", "doesn't", "hasn't", "haven't"],
+    answer: 1,
+    explanation: "'Binita doesn't know the answer' sahi hai."
+  },
+  {
+    id: 66,
+    chapter: "Grammar: Tense",
+    question: "It .......... when we went out. (Choose the correct tense form)",
+    options: ["rain", "was raining", "rained", "rains"],
+    answer: 1,
+    explanation: "'It was raining when we went out' — past continuous."
+  },
+  {
+    id: 67,
+    chapter: "Grammar: Tense",
+    question: "Don't disturb me, I .......... my homework. (Choose the correct tense form)",
+    options: ["do", "am doing", "did", "had did"],
+    answer: 1,
+    explanation: "'I am doing my homework' — present continuous."
+  },
+  {
+    id: 68,
+    chapter: "Grammar: Tense",
+    question: "The peon .......... the bell. (Choose the correct option)",
+    options: ["ringing", "had ringing", "rings", "will rings"],
+    answer: 2,
+    explanation: "'The peon rings the bell' — simple present."
+  },
+  {
+    id: 69,
+    chapter: "Grammar: Tense",
+    question: "Sixty people .......... a huge party. (Choose the correct option)",
+    options: ["mean", "means", "meaning", "will means"],
+    answer: 1,
+    explanation: "'Sixty people means a huge party' — singular verb."
+  },
+  {
+    id: 70,
+    chapter: "Grammar: Tense",
+    question: "Shah Jahan .......... the Taj Mahal. (Choose the correct option)",
+    options: ["built", "will build", "building", "built"],
+    answer: 0,
+    explanation: "'Shah Jahan built the Taj Mahal' — simple past."
+  },
+  {
+    id: 71,
+    chapter: "Grammar: Tense",
+    question: "My sister .......... as a steno in the past. (Choose the correct option)",
+    options: ["works", "working", "worked", "have worked"],
+    answer: 2,
+    explanation: "'My sister worked as a steno in the past' — simple past."
+  },
+  {
+    id: 72,
+    chapter: "Grammar: Tense",
+    question: "The moon has not yet .......... (Choose the correct option)",
+    options: ["appears", "will have appeared", "appearing", "appeared"],
+    answer: 3,
+    explanation: "'The moon has not yet appeared' — present perfect."
+  },
+  {
+    id: 73,
+    chapter: "Grammar: Tense",
+    question: "You and I .......... the obligations. (Choose the correct option)",
+    options: ["am fulfilled", "has been fulfilling", "have fulfilled", "has fulfilled"],
+    answer: 2,
+    explanation: "'You and I have fulfilled the obligations' — plural subject."
+  },
+  {
+    id: 74,
+    chapter: "Grammar: Tense",
+    question: "Do you .......... anything ? (Choose the correct option)",
+    options: ["needed", "needing", "need", "will need"],
+    answer: 2,
+    explanation: "'Do you need anything?' — base form after 'do'."
+  },
+  {
+    id: 75,
+    chapter: "Grammar: Tense",
+    question: "I have to .......... to the finish line and back. (Choose the correct option)",
+    options: ["run away", "run out of", "run", "run on"],
+    answer: 2,
+    explanation: "'I have to run to the finish line and back' sahi hai."
+  },
+  {
+    id: 76,
+    chapter: "Grammar: Combination of Sentences",
+    question: "Somebody came here. I do not know him. (Choose the suitable option of combination)",
+    options: ["I will not know who came here.", "I do not know who came here", "I cannot know who came here.", "I had not know who came here."],
+    answer: 1,
+    explanation: "'I do not know who came here' sahi combination hai."
+  },
+  {
+    id: 77,
+    chapter: "Grammar: Combination of Sentences",
+    question: "A man killed a girl. The police arrested him. (Choose the suitable combination)",
+    options: ["The police will arrest a man who killed a girl.", "The police can arrest a man who killed a girl.", "The police had arrested a man who kill a girl.", "The police arrested a man who killed a girl."],
+    answer: 3,
+    explanation: "'The police arrested a man who killed a girl' sahi hai."
+  },
+  {
+    id: 78,
+    chapter: "Grammar: Combination of Sentences",
+    question: "The train is very crowded. That is usual. (Choose the correct combination)",
+    options: ["The train is usually very crowded.", "The train will be very crowded.", "The train had been very crowded.", "The train can be very crowded."],
+    answer: 0,
+    explanation: "'The train is usually very crowded' sahi hai."
+  },
+  {
+    id: 79,
+    chapter: "Grammar: Combination of Sentences",
+    question: "He is strong. He can lift this box. (Choose the correct combination)",
+    options: ["He is strong enough to lift this box", "Strong is he enough to lift this box", "The box can be lifted by him", "Lifted by him can be the box."],
+    answer: 0,
+    explanation: "'He is strong enough to lift this box' sahi hai."
+  },
+  {
+    id: 80,
+    chapter: "Grammar: Combination of Sentences",
+    question: "He labours hard. He has to survive. (Choose the suitable combination of sentences)",
+    options: ["He labouring hard and has to survive", "He laboured hard and is surviving", "He is labouring hard and had to survive", "He labours hard to survive"],
+    answer: 3,
+    explanation: "'He labours hard to survive' sahi hai."
+  },
+  {
+    id: 81,
+    chapter: "Grammar: Combination of Sentences",
+    question: "He said something. I did not hear it. (Choose the correct combination)",
+    options: ["A) I said something which he did not hear", "B) He did not hear what I said", "C) I did not hear what he said", "D) I did hear what he said"],
+    answer: 2,
+    explanation: "'I did not hear what he said' sahi combination hai."
+  },
+  {
+    id: 82,
+    chapter: "Grammar: Combination of Sentences",
+    question: "I went to the market. I bought several things. (Choose the correct combination)",
+    options: ["I am going to the market for buying several things", "I was going to buy several things to the market", "I went to the market and bought several things", "I had gone to the market to bought several things"],
+    answer: 2,
+    explanation: "'I went to the market and bought several things' sahi hai."
+  },
+  {
+    id: 83,
+    chapter: "Grammar: Combination of Sentences",
+    question: "Study hard. You will not pass. (Choose the correct combination)",
+    options: ["If you do not study hard, you will pass not", "Pass you will not and so study hard", "Study hard otherwise you will not pass", "Hard you should study and so you will pass"],
+    answer: 2,
+    explanation: "'Study hard otherwise you will not pass' sahi hai."
+  },
+  {
+    id: 84,
+    chapter: "Grammar: Combination of Sentences",
+    question: "He hurt his foot. He stopped. (Choose the correct combination)",
+    options: ["He hurt his foot and stopped.", "Stopped because he had hurt his foot.", "Hurting his foot, he stopped", "Stopped as he hurt his foot."],
+    answer: 0,
+    explanation: "'He hurt his foot and stopped' sahi hai."
+  },
+  {
+    id: 85,
+    chapter: "Grammar: Combination of Sentences",
+    question: "I tried my best, I couldn't pass the test. (Choose the best combination)",
+    options: ["I tried my best; still I wasn't pass the test", "I tried my best; still I couldn't pass the test", "I tried my best; I still won't pass the test", "I tried my best; still I wouldn't pass the test"],
+    answer: 1,
+    explanation: "'I tried my best; still I couldn't pass the test' sahi hai."
+  },
+  {
+    id: 86,
+    chapter: "Grammar: Combination of Sentences",
+    question: "Sunita is rich enough. She can buy an expensive car. (Choose the correct combination)",
+    options: ["Sunita is enough rich to buy an expensive car.", "Sunita is rich enough to buy an expensive car.", "An expensive car can be bought by rich Sunita.", "Bought can be an expensive car by rich Sunita."],
+    answer: 1,
+    explanation: "'Sunita is rich enough to buy an expensive car' sahi hai."
+  },
+  {
+    id: 87,
+    chapter: "Grammar: Combination of Sentences",
+    question: "The train went by. It did not stop. (Choose the correct combination)",
+    options: ["The train will go by and will not stop", "The train went by because it will not stop", "The train goes by therefore it did not stop", "The train went by without stopping"],
+    answer: 3,
+    explanation: "'The train went by without stopping' sahi hai."
+  },
+  {
+    id: 88,
+    chapter: "Grammar: Combination of Sentences",
+    question: "Rani is ill. She is working hard. (Choose the correct option)",
+    options: ["Rani is ill and working hard", "Rani is ill yet she is working hard", "Ill is Rani but working hard", "Working hard is Rani and she is ill"],
+    answer: 1,
+    explanation: "'Rani is ill yet she is working hard' sahi hai."
+  },
+  {
+    id: 89,
+    chapter: "Grammar: Pronoun",
+    question: "Shweta .......... invited Vinita. (Choose the correct option)",
+    options: ["herself", "itself", "himself", "ourselves"],
+    answer: 0,
+    explanation: "'Shweta herself invited Vinita' sahi hai."
+  },
+  {
+    id: 90,
+    chapter: "Grammar: Pronoun",
+    question: "The girl .......... you saw was Sohan's sister. (Choose the correct option)",
+    options: ["whom", "what", "which", "when"],
+    answer: 0,
+    explanation: "'The girl whom you saw' sahi hai."
+  },
+  {
+    id: 91,
+    chapter: "Grammar: Pronoun",
+    question: "Can .......... talk for a minute ? (Choose the correct option)",
+    options: ["him", "her", "we", "them"],
+    answer: 2,
+    explanation: "'Can we talk for a minute?' sahi hai."
+  },
+  {
+    id: 92,
+    chapter: "Grammar: Pronoun",
+    question: "Ashish is the man .......... son won the scholarship. (Choose the correct option)",
+    options: ["who", "whose", "where", "whom"],
+    answer: 1,
+    explanation: "'the man whose son won the scholarship' sahi hai."
+  },
+  {
+    id: 93,
+    chapter: "Grammar: Pronoun",
+    question: "Gajendra's father asked .......... to repay the loan in time.(Choose the correct option)",
+    options: ["he", "him", "someone", "anyone"],
+    answer: 1,
+    explanation: "'asked him to repay' sahi hai."
+  },
+  {
+    id: 94,
+    chapter: "Grammar: Pronoun",
+    question: "I have friends .......... love me a lot. (Choose the correct option)",
+    options: ["who", "whom", "which", "whose"],
+    answer: 0,
+    explanation: "'friends who love me' sahi hai."
+  },
+  {
+    id: 95,
+    chapter: "Grammar: Pronoun",
+    question: "Please help .......... (Choose the correct option)",
+    options: ["itself", "himself", "herself", "yourself"],
+    answer: 3,
+    explanation: "'Please help yourself' sahi hai."
+  },
+  {
+    id: 96,
+    chapter: "Grammar: Pronoun",
+    question: ".......... doesn't know you? (Choose the correct option)",
+    options: ["What", "When", "Who", "Where"],
+    answer: 2,
+    explanation: "'Who doesn't know you?' sahi hai."
+  },
+  {
+    id: 97,
+    chapter: "Grammar: Pronoun",
+    question: "I bought.........flowers for my mother. (Choose the correct option)",
+    options: ["them", "these", "him", "their"],
+    answer: 1,
+    explanation: "'I bought these flowers for my mother' sahi hai."
+  },
+  {
+    id: 98,
+    chapter: "Grammar: Noun",
+    question: "When you feel exhausted, you should .......... (Choose the correct option)",
+    options: ["hurry", "run", "sleep", "eat"],
+    answer: 2,
+    explanation: "Exhausted hone par 'sleep' karna chahiye."
+  },
+  {
+    id: 99,
+    chapter: "Grammar: Noun",
+    question: "I had an apple and a .......... for lunch. (Choose the correct option)",
+    options: ["pear", "pair", "peace", "pierce"],
+    answer: 0,
+    explanation: "'apple and a pear' sahi hai."
+  },
+  {
+    id: 100,
+    chapter: "Grammar: Noun",
+    question: "I have to buy an .......... of Lord Ganesha. (Choose the correct option)",
+    options: ["idle", "idol", "ideal", "ideally"],
+    answer: 1,
+    explanation: "'an idol of Lord Ganesha' sahi hai."
+  },
+  {
+    id: 101,
+    chapter: "Grammar: Noun",
+    question: "My grandmother told me a .......... (Choose the correct option)",
+    options: ["tail", "pale", "stories", "tale"],
+    answer: 3,
+    explanation: "'told me a tale' sahi hai."
+  },
+  {
+    id: 102,
+    chapter: "Grammar: Noun",
+    question: "Mix the powder with ......... water. (Choose the correct option)",
+    options: ["a little", "a few", "little", "few"],
+    answer: 0,
+    explanation: "'a little water' sahi hai — uncountable noun ke saath."
+  }
